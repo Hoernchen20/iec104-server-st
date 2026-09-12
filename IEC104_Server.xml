@@ -1,0 +1,3686 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="www.iec.ch/public/TC65SC65BWG7TF10 IEC61131_10_Ed1_0.xsd" schemaVersion="1.0" xmlns="www.iec.ch/public/TC65SC65BWG7TF10">
+  <FileHeader companyName="PHOENIX CONTACT GmbH &amp; Co. KG" companyURL="https://www.phoenixcontact.com" productName="PLCnext Engineer" productVersion="2026.0.1" productRelease="ebb4583c796a07b573ef941c05b72dc9069699b7">
+    <AddData>
+      <Data name="fileHeaderData" handleUnknown="preserve">
+        <FileHeaderData>
+          <ExportKind>Simple</ExportKind>
+        </FileHeaderData>
+      </Data>
+    </AddData>
+  </FileHeader>
+  <ContentHeader name="IEC104_Server" version="1.0" creationDateTime="2026-08-04T00:00:00" modificationDateTime="2026-08-04T00:00:00">
+    <CoordinateInfo>
+      <FbdScaling x="5" y="4" />
+      <LdScaling x="5" y="4" />
+      <SfcScaling x="5" y="4" />
+    </CoordinateInfo>
+  </ContentHeader>
+  <Types>
+    <GlobalNamespace>
+      <FunctionBlock name="IEC104_Server">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>41bff5ff-b26c-4483-8748-9fddeb97de64</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>21fcd30f-9663-4847-84fc-e8e3c909c0f3</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>037a3d21-0943-44de-8e1a-e9ca2ad01cb3</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="bc506bbf-0c66-4e72-8684-a73319d54f0f" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="8255d7dd-2cbf-4777-ab44-18269fc3a70b" />
+              <VariableGroup name="Output" id="97850920-b445-454f-a7f9-e4ad2c09f576" />
+              <VariableGroup name="" id="a4f54641-9284-4e6c-9ef4-1757acf27165" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InputVars>
+            <Variable name="SinglePoints" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">Single point information, IOA = SP_IoaBase + index</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>08565c0e-e047-40f3-a7b4-5ca5ab294237</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_SP_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DoublePoints" orderWithinParamSet="1">
+              <Documentation xsi:type="SimpleText">Double point information, IOA = DP_IoaBase + index</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>092a2287-33d7-4b60-a9eb-4d6e3e55964a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_DP_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="MeasuredValues" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">Floating point measured values, IOA = MV_IoaBase + index</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>db2b296d-ffbc-4403-b111-384de0044bfb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_MV_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Totals" orderWithinParamSet="3">
+              <Documentation xsi:type="SimpleText">Integrated totals, sent cyclically every minute at second 0. IOA = IT_IoaBase + index</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a3595878-f534-42e3-acbc-85f8517cefde</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_IT_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ShortPulseDuration_ms" orderWithinParamSet="4">
+              <Documentation xsi:type="SimpleText">Single/double command QU=short pulse: how long the output is held before it is auto-reset and ACTTERM+ is sent (ms)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c4f02150-f258-4ef9-9d92-3cb7b205dbbc</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="LongPulseDuration_ms" orderWithinParamSet="5">
+              <Documentation xsi:type="SimpleText">Single/double command QU=long pulse: how long the output is held before it is auto-reset and ACTTERM+ is sent (ms)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>cc422668-8ac9-4f66-8265-3abf38ea8fc1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="5000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="Whitelist" orderWithinParamSet="7">
+              <Documentation xsi:type="SimpleText">Allowed client IPv4 addresses for both redundancy-group connections</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9d2fac82-b558-48d9-a040-0a9fbead7330</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_WHITELIST_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Rtc" orderWithinParamSet="8">
+              <Documentation xsi:type="SimpleText">Wall-clock date/time, supplied by the calling program (e.g. wired from the Controller node's RTC). A transition of Rtc.Seconds to 0 triggers periodic Integrated Totals transmission; also used to build CP56Time2a timestamps on spontaneous data</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d021e339-6acd-41f4-9722-09c10fd572e1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_RTC</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="IsDst" orderWithinParamSet="30">
+              <Documentation xsi:type="SimpleText">TRUE when Rtc is daylight saving time (CEST); sets the CP56Time2a SU bit on spontaneous data, e.g. wired from FB_RtcUtcToCentralEurope.IsDst</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6bd6c219-cafa-498d-8bf0-53378b4fd53c</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="BindIP" orderWithinParamSet="9">
+              <Documentation xsi:type="SimpleText">Local IP to listen on; empty = all adapters</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7ce2af69-d066-4ed2-85a1-736ee50411e4</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_IP_STRING</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="''" />
+              </InitialValue>
+            </Variable>
+            <Variable name="Port" orderWithinParamSet="10">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>92200629-680f-40f2-8633-85da4eda25a4</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="2404" />
+              </InitialValue>
+            </Variable>
+            <Variable name="CommonAddress" orderWithinParamSet="11">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a343dedc-3623-43a9-ba35-629f770337cd</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1" />
+              </InitialValue>
+            </Variable>
+            <Variable name="OriginatorAddress" orderWithinParamSet="12">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b696edc5-5616-4735-9d0a-8e8de44099ea</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="0" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COI" orderWithinParamSet="31">
+              <Documentation xsi:type="SimpleText">Cause of initialization sent in M_EI_NA_1 (end of initialization) on startup: bit 7 = 0 automatic / 1 manual (uninterpreted here), bits 0-6 = cause, 0 = local power switch on</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1d649cb4-b0c2-43b0-a92f-b036ed608212</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="0" />
+              </InitialValue>
+            </Variable>
+            <Variable name="SP_IoaBase" orderWithinParamSet="13">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b9fe4622-ad13-41d7-9266-fb6a89a3a80e</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1" />
+              </InitialValue>
+            </Variable>
+            <Variable name="DP_IoaBase" orderWithinParamSet="14">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6f7abc28-cfe0-48f5-8248-6cb4035e334d</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1001" />
+              </InitialValue>
+            </Variable>
+            <Variable name="MV_IoaBase" orderWithinParamSet="15">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d3196684-c8b0-4029-b3e2-5f6b8cd3b7fa</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="2001" />
+              </InitialValue>
+            </Variable>
+            <Variable name="IT_IoaBase" orderWithinParamSet="16">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0e018eb7-1b07-481a-a857-53fb740a806f</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="3001" />
+              </InitialValue>
+            </Variable>
+            <Variable name="SC_IoaBase" orderWithinParamSet="17">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>383560a9-f8af-4571-b20f-46bae79a12e1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="4001" />
+              </InitialValue>
+            </Variable>
+            <Variable name="DC_IoaBase" orderWithinParamSet="18">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>76156036-1916-4476-8644-72348eda6853</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="4101" />
+              </InitialValue>
+            </Variable>
+            <Variable name="SPCMD_IoaBase" orderWithinParamSet="19">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>51396276-f262-4042-b0d8-ba79d90e4141</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="4201" />
+              </InitialValue>
+            </Variable>
+            <Variable name="T1_ms" orderWithinParamSet="20">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>78f4c81d-a130-4ef9-b901-72614716051a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="15000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="T2_ms" orderWithinParamSet="21">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8d2ada63-7b62-424e-b7a7-0a94b82f46bb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="10000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="T3_ms" orderWithinParamSet="22">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>01f5135f-1c3f-481a-9246-41cf173e3910</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="20000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="K" orderWithinParamSet="23">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8cc53079-4d31-40cf-971c-4fa8f4d8cacb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="12" />
+              </InitialValue>
+            </Variable>
+            <Variable name="W" orderWithinParamSet="24">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b704e50e-736d-4a22-ad1b-1461f5f96cc2</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8255d7dd-2cbf-4777-ab44-18269fc3a70b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="8" />
+              </InitialValue>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="SingleCommands" orderWithinParamSet="25">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e782683a-ed01-4030-bb17-1632f32e159d</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'97850920-b445-454f-a7f9-e4ad2c09f576'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_SC_CMD_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DoubleCommands" orderWithinParamSet="26">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b5bb9da7-b7c4-409d-9457-83c4a65e8831</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'97850920-b445-454f-a7f9-e4ad2c09f576'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_DC_CMD_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SetpointCommands" orderWithinParamSet="27">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>dd179157-88ea-46e2-aeb2-635b089a59dd</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'97850920-b445-454f-a7f9-e4ad2c09f576'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_SP_CMD_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ConnectionStatus" orderWithinParamSet="28">
+              <Documentation xsi:type="SimpleText">[0]=connection slot 1, [1]=connection slot 2</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f7c232f9-1c6c-4ec4-a295-82b4b965c71e</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'97850920-b445-454f-a7f9-e4ad2c09f576'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_CONNSTATUS_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Error" orderWithinParamSet="29">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>594d2b7a-b3fb-4c57-8104-d00cc6a2121c</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'97850920-b445-454f-a7f9-e4ad2c09f576'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <Vars accessSpecifier="private">
+            <Variable name="Conn1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>dca7e7f5-112b-455a-b53a-6582d64d564c</Id>
+                  <SortOrder>30</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_Connection</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Conn2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>35fe06fb-9876-472b-b679-e1666f773323</Id>
+                  <SortOrder>31</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_Connection</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PrevSP">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c2e91d88-8843-40d7-84a8-85a9ec92ada3</Id>
+                  <SortOrder>32</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_SP_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PrevDP">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a42a1512-9802-473a-ba6e-fed56f4e958c</Id>
+                  <SortOrder>33</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_DP_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PrevMV">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0cae36b0-fb73-4640-8289-d7e7205f15ff</Id>
+                  <SortOrder>34</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_MV_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FirstScan">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>db45fdd7-9167-46a8-af82-46df6b6cc5da</Id>
+                  <SortOrder>35</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="TRUE" />
+              </InitialValue>
+            </Variable>
+            <Variable name="PendSpAsdu">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3a2603e4-e18c-49d2-9668-afb3fac54e23</Id>
+                  <SortOrder>36</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendSpLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b81e9dbe-6630-4031-9c46-b036eb3a1662</Id>
+                  <SortOrder>37</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendSpCount">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ba8eb5f3-40b8-4252-bd13-af196ec23698</Id>
+                  <SortOrder>38</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendSpIdx">
+              <Documentation xsi:type="SimpleText">Array indices of SinglePoints included in PendSpAsdu (batch may be a subset when &gt;22 changed at once, since each timestamped object now takes 11 bytes)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e6a1c2d3-4f5a-4b6c-8d7e-9f0a1b2c3d01</Id>
+                  <SortOrder>38</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_UINT_ARRAY_50</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendDpAsdu">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8d36549a-6380-4937-9132-dbd716e0db3a</Id>
+                  <SortOrder>39</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendDpLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3373e065-2dcd-494e-93ab-153758d34427</Id>
+                  <SortOrder>40</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendDpCount">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b35d0e7f-24b3-481c-8e2f-4d66595ace6a</Id>
+                  <SortOrder>41</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendDpIdx">
+              <Documentation xsi:type="SimpleText">Array indices of DoublePoints included in PendDpAsdu (batch may be a subset when &gt;22 changed at once, since each timestamped object now takes 11 bytes)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e6a1c2d3-4f5a-4b6c-8d7e-9f0a1b2c3d02</Id>
+                  <SortOrder>41</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_UINT_ARRAY_50</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendMvAsdu">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4b2575fc-572f-4319-bd57-08a2401c3976</Id>
+                  <SortOrder>42</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendMvLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>85628775-140d-4d32-a8b3-c1532325910e</Id>
+                  <SortOrder>43</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendMvCount">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a6601aa3-82f7-499a-b218-79c07e459f6f</Id>
+                  <SortOrder>44</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendMvIdx">
+              <Documentation xsi:type="SimpleText">Array indices of MeasuredValues included in PendMvAsdu (batch may be a subset when &gt;30 changed at once)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8afd3757-a26c-400d-9acc-fa246b2dd9b8</Id>
+                  <SortOrder>45</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_UINT_ARRAY_50</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendItAsdu">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7506aaac-34d5-49dc-8792-81e73e4c61f4</Id>
+                  <SortOrder>46</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PendItLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4f0a0c03-6c86-4a90-a216-839b557a04b1</Id>
+                  <SortOrder>47</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PrevSecond">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>957fd37d-a649-4161-95ec-f0f4f1e2529b</Id>
+                  <SortOrder>48</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="255" />
+              </InitialValue>
+            </Variable>
+            <Variable name="ActiveSlot">
+              <Documentation xsi:type="SimpleText">0 = none active, 1 = Conn1 active, 2 = Conn2 active</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>741fb18b-2bbc-43e3-93b1-004c70bc87ab</Id>
+                  <SortOrder>49</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="GiState1">
+              <Documentation xsi:type="SimpleText">0=idle 1=ActCon 2=SP 3=DP 4=MVpart1 5=MVpart2 6=IT 7=ActTerm</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e33e9d6a-90cf-4913-bd9b-1a0d3c417295</Id>
+                  <SortOrder>50</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="GiState2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>93abb2ac-533d-49df-9308-41c5c8f5f765</Id>
+                  <SortOrder>51</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SC_OriginConn">
+              <Documentation xsi:type="SimpleText">1 or 2 = originating connection slot, 0 = none pending</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8600601c-8f94-474d-b4a3-c0bbab2cc094</Id>
+                  <SortOrder>52</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SC_EchoIOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>53345574-f1a8-417a-b04a-96bc05e31cdc</Id>
+                  <SortOrder>53</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_UDINT_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SC_EchoByte">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a5d64048-cca5-4b5f-aa10-1218e2715b76</Id>
+                  <SortOrder>54</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SC_PulseAutoOff">
+              <Documentation xsi:type="SimpleText">TRUE = QU was short/long pulse, so Value is auto-reset to FALSE when SC_PulseDeadline elapses; FALSE = persistent output, held as commanded</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>cc59517f-6bfa-489c-9efb-a92fbfebdb96</Id>
+                  <SortOrder>55</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BOOL_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SC_PulseDeadline">
+              <Documentation xsi:type="SimpleText">GET_MICROSECONDS deadline (reception time for persistent outputs) at/after which ACTTERM+ is sent</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>98e901cb-d737-437b-b8dd-70062bf7d230</Id>
+                  <SortOrder>56</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_ULINT_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DC_OriginConn">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>94ab2afc-ffe5-4572-88f6-952c1c1fcb12</Id>
+                  <SortOrder>57</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DC_EchoIOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2c9a95cd-0fa8-4a72-9ccf-feaa372f0805</Id>
+                  <SortOrder>58</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_UDINT_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DC_EchoByte">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fcc7714e-774a-46c3-be2c-5a33901e8303</Id>
+                  <SortOrder>59</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DC_PulseAutoOff">
+              <Documentation xsi:type="SimpleText">TRUE = QU was short/long pulse, so Value is auto-reset to 0 (Intermediate) when DC_PulseDeadline elapses; FALSE = persistent output, held as commanded</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d0501dab-c26f-46b9-9db0-4728f7cc6585</Id>
+                  <SortOrder>60</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BOOL_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DC_PulseDeadline">
+              <Documentation xsi:type="SimpleText">GET_MICROSECONDS deadline (reception time for persistent outputs) at/after which ACTTERM+ is sent</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>62bc03b1-11f9-48db-81b9-e3eeb9f54be5</Id>
+                  <SortOrder>61</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_ULINT_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SP_OriginConn">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>38cbfd36-7a9a-4b17-84a7-c904be21dd7e</Id>
+                  <SortOrder>62</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SP_EchoIOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4a5464c5-a50b-4e8a-a3c2-a2e50d0c595c</Id>
+                  <SortOrder>63</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_UDINT_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SP_EchoValue">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d30cebda-ca41-4a62-a7ca-fecfea06f2fb</Id>
+                  <SortOrder>64</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_REAL_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SP_EchoByte">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b68f2378-1c05-4284-9c1a-588a8f3aaf7b</Id>
+                  <SortOrder>65</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SP_PulseDeadline">
+              <Documentation xsi:type="SimpleText">GET_MICROSECONDS deadline (set to reception time -- setpoints have no pulse) at/after which ACTTERM+ is sent</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9db74147-c4bd-4ab1-bbca-dca24c57f624</Id>
+                  <SortOrder>66</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_ULINT_ARRAY_20</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_Valid">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>68ab3019-08c5-40a2-b3e8-35055f533969</Id>
+                  <SortOrder>68</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_Kind">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2f45b4ec-e74b-46d4-bc45-fd3cb12ff862</Id>
+                  <SortOrder>69</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_Idx">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b18e7919-3194-4598-af9f-87781dc5ff00</Id>
+                  <SortOrder>70</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_Negative">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>29bdcb55-3250-41c3-90f3-2787f2d2dc73</Id>
+                  <SortOrder>71</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_IOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bcf1f38e-0119-4a19-b05b-e34c168b83c7</Id>
+                  <SortOrder>72</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_ValByte">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9588dde5-74e0-4dc8-ac16-509c2fd28253</Id>
+                  <SortOrder>73</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_REAL">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8fbd47ca-f88a-4b85-b8a5-7cd76e2de081</Id>
+                  <SortOrder>74</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>REAL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_Valid">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f83c5c77-6c26-4a73-8472-c3130445092d</Id>
+                  <SortOrder>75</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_Kind">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e682e3f3-0245-4e00-9cf2-301026b60d9e</Id>
+                  <SortOrder>76</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_Idx">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>758d2817-29bf-46e7-bce0-893e6e42fe27</Id>
+                  <SortOrder>77</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_Negative">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d408f74d-9a0b-4682-948f-bacb9866d137</Id>
+                  <SortOrder>78</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_IOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>632eb3a4-d4cc-401f-a3e9-2d27e3407959</Id>
+                  <SortOrder>79</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_ValByte">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4044e53f-543c-4fc4-a56a-7de7feaf5826</Id>
+                  <SortOrder>80</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_REAL">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8f025ea7-fa48-4794-b2fb-6ba925419c0e</Id>
+                  <SortOrder>81</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>REAL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SubBuf">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6e7dac2d-3d62-4fc6-8078-ff168ecf7eb0</Id>
+                  <SortOrder>82</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SubLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b48a913a-a6a9-43cb-8d8d-7cfd3d753f64</Id>
+                  <SortOrder>83</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SubReq">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2abe1d7b-7706-4b88-ac41-daa3946b566a</Id>
+                  <SortOrder>84</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SpCount">
+              <Documentation xsi:type="SimpleText">Number of SinglePoints elements, computed once from SIZEOF(SinglePoints)/SIZEOF(SinglePoints[0]) so the FB adapts automatically when the array is resized</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>881af9bb-4ff8-460f-8d13-e19bdb6a3597</Id>
+                  <SortOrder>120</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DpCount">
+              <Documentation xsi:type="SimpleText">Number of DoublePoints elements, computed once via SIZEOF</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6080fca5-7571-4a8d-93c3-8746c9b02544</Id>
+                  <SortOrder>121</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="MvCount">
+              <Documentation xsi:type="SimpleText">Number of MeasuredValues elements, computed once via SIZEOF</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>742452bf-1819-41f5-b9e3-b092d8c3a02b</Id>
+                  <SortOrder>122</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ItCount">
+              <Documentation xsi:type="SimpleText">Number of Totals elements, computed once via SIZEOF</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7beb2013-8571-431f-bd30-21f58645ecfb</Id>
+                  <SortOrder>123</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ScCount">
+              <Documentation xsi:type="SimpleText">Number of SingleCommands elements, computed once via SIZEOF</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d4ec9bf7-9c05-417a-8961-6948ee643997</Id>
+                  <SortOrder>124</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DcCount">
+              <Documentation xsi:type="SimpleText">Number of DoubleCommands elements, computed once via SIZEOF</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c3f2332b-2130-413f-b093-25d3b4b75b85</Id>
+                  <SortOrder>125</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SpcCount">
+              <Documentation xsi:type="SimpleText">Number of SetpointCommands elements, computed once via SIZEOF</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>94358160-1589-4b2e-8ef8-bbef72bb36e2</Id>
+                  <SortOrder>126</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="MvChunk">
+              <Documentation xsi:type="SimpleText">Max Measured Values per GI dump ASDU (protocol frame-size budget, not datamodel size: floor((253-byte APDU - 6-byte APCI - 6-byte ASDU header) / 8 bytes-per-object)); the full MV dump is split across two ASDUs (GiState 4/5) of up to MvChunk elements each, so GI dump supports up to 2*MvChunk MeasuredValues -- growing beyond that needs a third GI state</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>21f7279a-0d71-4a07-8563-3fbc0eff7ba6</Id>
+                  <SortOrder>127</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="30" />
+              </InitialValue>
+            </Variable>
+            <Variable name="MvCount1">
+              <Documentation xsi:type="SimpleText">MeasuredValues sent in GI dump part 1 (index 0..MvCount1-1): MIN(MvChunk, MvCount)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e6db9cd4-6c3d-41f9-a783-02d4d597e1b1</Id>
+                  <SortOrder>128</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="MvCount2">
+              <Documentation xsi:type="SimpleText">MeasuredValues sent in GI dump part 2 (index MvChunk..MvCount-1): MvCount - MvCount1, zero if MvCount &lt;= MvChunk</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7b45fcf8-c18a-4c9d-969f-3ea9f78c8dd5</Id>
+                  <SortOrder>129</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="i">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>37c9b18b-9959-4f66-901b-02593f47a366</Id>
+                  <SortOrder>85</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="j">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0ee3a685-0fb4-4f15-bcd2-7d3b81d759fd</Id>
+                  <SortOrder>86</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="kIdx">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ce1c1ffe-74d6-4367-b150-0a3b78ea9522</Id>
+                  <SortOrder>87</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="WrIdx">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>440ccabf-1d90-4734-8b60-5f650c5dedfd</Id>
+                  <SortOrder>88</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Ioa">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>804a9a4a-5f4f-4ff9-922a-ee831ed7245c</Id>
+                  <SortOrder>89</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="IoaOfs">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>51eee0cc-7684-41de-a8df-3a4d1fae21eb</Id>
+                  <SortOrder>90</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TypeId">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>555f8a31-0935-452e-a9e1-03df25529e1e</Id>
+                  <SortOrder>91</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="NumObj">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6f1c7e6b-6682-44f4-af04-d5824abf382f</Id>
+                  <SortOrder>92</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Sco">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2792d0a0-56b1-491a-a31a-486cfce3e759</Id>
+                  <SortOrder>93</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Dco">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8d6bf8bc-2a97-42e8-ad32-34e1e2bc625c</Id>
+                  <SortOrder>94</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Qos">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bb23e2b7-755c-4c86-8622-4878d7323842</Id>
+                  <SortOrder>95</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Qoi">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0b9593c7-a60d-4d2d-abf8-cf01332b639f</Id>
+                  <SortOrder>96</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="QualByte">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6a35b43b-5945-4114-b614-1cf17c1de03e</Id>
+                  <SortOrder>97</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SetpointVal">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4c21797b-f90b-4896-9ace-c16766d3b90d</Id>
+                  <SortOrder>98</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>REAL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Conn1WasConnected">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>cf70e264-fbef-48be-8063-9ddaed4ee563</Id>
+                  <SortOrder>99</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Conn2WasConnected">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>973c43b1-ab5f-4464-8b30-314ab53491ac</Id>
+                  <SortOrder>100</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Conn1_EoiPending">
+              <Documentation xsi:type="SimpleText">TRUE until M_EI_NA_1 (end of initialization) has been sent once on this connection since station startup</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b46d6fb6-0754-4a4b-afdb-ff0f90e55eff</Id>
+                  <SortOrder>101</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="TRUE" />
+              </InitialValue>
+            </Variable>
+            <Variable name="Conn2_EoiPending">
+              <Documentation xsi:type="SimpleText">TRUE until M_EI_NA_1 (end of initialization) has been sent once on this connection since station startup</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bdd4ced5-dd1a-41fb-a5d4-2e9f73d990b5</Id>
+                  <SortOrder>102</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="TRUE" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TermFound">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b4ba81fe-a9b6-460b-a9cd-1ca9b8ac45bd</Id>
+                  <SortOrder>101</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TermKind">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>950524be-93d5-4f39-866d-c346e044fc4c</Id>
+                  <SortOrder>102</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TermIdx">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f0d87ab3-f059-4cae-8540-2984281479e7</Id>
+                  <SortOrder>103</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Qu">
+              <Documentation xsi:type="SimpleText">Qualifier of command (QU), bits 2-6 of the received SCO/DCO byte: 1=short pulse, 2=long pulse, others (incl. 0, 3)=persistent output</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c74439ed-5d2f-4a09-80e5-6d9063626cb7</Id>
+                  <SortOrder>104</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Now">
+              <Documentation xsi:type="SimpleText">GET_MICROSECONDS timestamp, refreshed once per scan; drives pulse-duration and ACTTERM timing</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a1f0f6d1-6d5a-4b1e-8a1a-2a9f6b6c6a01</Id>
+                  <SortOrder>105</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbPutU8">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7a6e3d1a-6b6d-4e2b-9f3a-1a0d2c7c9b01</Id>
+                  <SortOrder>105</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_PutU8</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbPutU16LE">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7a6e3d1a-6b6d-4e2b-9f3a-1a0d2c7c9b02</Id>
+                  <SortOrder>106</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_PutU16LE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbPutDINT_LE">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7a6e3d1a-6b6d-4e2b-9f3a-1a0d2c7c9b03</Id>
+                  <SortOrder>107</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_PutDINT_LE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbPutREAL_LE">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7a6e3d1a-6b6d-4e2b-9f3a-1a0d2c7c9b04</Id>
+                  <SortOrder>108</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_PutREAL_LE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbPutIOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7a6e3d1a-6b6d-4e2b-9f3a-1a0d2c7c9b05</Id>
+                  <SortOrder>109</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_PutIOA</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbPutCP56Time2a">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7a6e3d1a-6b6d-4e2b-9f3a-1a0d2c7c9b06</Id>
+                  <SortOrder>110</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_PutCP56Time2a</TypeName>
+              </Type>
+            </Variable>
+        </Vars>
+        <Vars constant="true" accessSpecifier="private">
+            <Variable name="TID_MSP">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f8e1a59e-f4a4-4ee8-8124-0f92c1855f8b</Id>
+                  <SortOrder>105</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MDP">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>07b7a870-7896-4bcc-8cb3-dabed61a4213</Id>
+                  <SortOrder>106</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="3" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MME">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f4e92497-196d-4cc7-b3c0-4ab116e8c657</Id>
+                  <SortOrder>107</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="13" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MSP_TB">
+              <Documentation xsi:type="SimpleText">M_SP_TB_1: single point with CP56Time2a, used for spontaneous transmission</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3d1a5f2e-1b7a-4b3a-9c5a-7e6b8f2a1c01</Id>
+                  <SortOrder>108</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="30" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MDP_TB">
+              <Documentation xsi:type="SimpleText">M_DP_TB_1: double point with CP56Time2a, used for spontaneous transmission</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3d1a5f2e-1b7a-4b3a-9c5a-7e6b8f2a1c02</Id>
+                  <SortOrder>108</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="31" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MME_TB">
+              <Documentation xsi:type="SimpleText">M_ME_TF_1: short floating point with CP56Time2a, used for spontaneous transmission</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3d1a5f2e-1b7a-4b3a-9c5a-7e6b8f2a1c03</Id>
+                  <SortOrder>108</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="36" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MIT_TB">
+              <Documentation xsi:type="SimpleText">M_IT_TB_1: integrated totals with CP56Time2a, used for periodic transmission</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3d1a5f2e-1b7a-4b3a-9c5a-7e6b8f2a1c04</Id>
+                  <SortOrder>108</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="37" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_MEI">
+              <Documentation xsi:type="SimpleText">M_EI_NA_1: end of initialization, sent once after startup on each connection</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1da6fad1-b94f-4a6b-bd11-5cf057f9c638</Id>
+                  <SortOrder>108</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="70" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_CSC">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d9a5a83a-58d4-4a5c-8abb-88fb25f0a807</Id>
+                  <SortOrder>109</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="45" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_CDC">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fe7e104a-7334-4948-a6a3-fc7c23ad1344</Id>
+                  <SortOrder>110</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="46" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_CSE">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9edc0fc9-713b-4812-95bc-5219cddd239d</Id>
+                  <SortOrder>111</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="50" />
+              </InitialValue>
+            </Variable>
+            <Variable name="TID_CIC">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0a8656b4-0dfe-48a8-9f98-16db8653da9f</Id>
+                  <SortOrder>112</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="100" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_PERIODIC">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f56d145d-4ff1-4c56-b1a3-20d85fbd0cc9</Id>
+                  <SortOrder>113</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_SPONT">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c356bcb4-e45c-44d0-851d-28168637376a</Id>
+                  <SortOrder>114</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="3" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_ACTCON">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>5b2afdb1-3b3c-4447-adff-1caa43a7ebf8</Id>
+                  <SortOrder>115</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="7" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_ACTTERM">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>08b4ca53-f97d-4458-bd6d-ad48954f493a</Id>
+                  <SortOrder>116</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="10" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_GI">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4529886d-6742-46c3-a638-c00b510b8553</Id>
+                  <SortOrder>117</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="20" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_UNKIOA">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4341088b-099e-4237-9c51-96290ac4724c</Id>
+                  <SortOrder>118</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="47" />
+              </InitialValue>
+            </Variable>
+            <Variable name="COT_INIT">
+              <Documentation xsi:type="SimpleText">Cause of transmission for M_EI_NA_1 (always 4, "initialized", per IEC 60870-5-101/104)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>5e6d5616-d9cd-4fbf-b26e-30f5070dd654</Id>
+                  <SortOrder>118</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="4" />
+              </InitialValue>
+            </Variable>
+            <Variable name="NEG_BIT">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2eabd293-f4af-498f-885e-9a4b0b865305</Id>
+                  <SortOrder>119</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#40" />
+              </InitialValue>
+            </Variable>
+        </Vars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* =====================================================================
+   IEC104_Server -- public IEC 60870-5-104 controlled station FB.
+   Owns two IEC104_Connection instances (redundancy group of 2 clients),
+   maps SP/DP/MV/IT arrays and SC/DC/setpoint command arrays to/from
+   ASDUs, handles General Interrogation (QOI=20; Integrated Totals are
+   excluded from the GI response -- there is no counter interrogation
+   support, so totals are only ever seen via the periodic report below)
+   and periodic Integrated Totals (every minute at Rtc.Seconds = 0).
+   Sends M_EI_NA_1 (end of initialization, COT=4, IOA=0, COI input) once
+   per connection as its first ASDU after that connection's STARTDT.
+   IOA = &lt;Type&gt;_IoaBase + index.
+   ===================================================================== *)
+
+Now := GET_MICROSECONDS(TRUE);
+
+(* ------------------------------------------------------------------
+   One-time datamodel sizing: array element counts are derived from
+   SIZEOF instead of hard-coded, so resizing SinglePoints/DoublePoints/
+   MeasuredValues/Totals/SingleCommands/DoubleCommands/SetpointCommands
+   in the DataTypes (IndexRange upper bound) is enough -- no loop bound
+   or ASDU object-count literal in this code needs editing.
+   NOTE: the SC_/DC_/SP_ bookkeeping arrays (OriginConn, EchoIOA, ...)
+   are separate fixed-size types (IEC104_*_ARRAY_20) that must still be
+   resized by hand to match SingleCommands/DoubleCommands/SetpointCommands.
+   GI full dumps of SinglePoints/DoublePoints go out as a single ASDU
+   and must stay within the 253-byte APDU budget (~61 objects max);
+   MeasuredValues GI dump is split across two ASDUs of up to MvChunk
+   objects each, supporting up to 2*MvChunk (60) MeasuredValues -- a
+   third GI state would be needed beyond that.
+   ------------------------------------------------------------------ *)
+IF FirstScan THEN
+    SpCount  := TO_UINT(SIZEOF(SinglePoints)     / SIZEOF(SinglePoints[0]));
+    DpCount  := TO_UINT(SIZEOF(DoublePoints)     / SIZEOF(DoublePoints[0]));
+    MvCount  := TO_UINT(SIZEOF(MeasuredValues)   / SIZEOF(MeasuredValues[0]));
+    ItCount  := TO_UINT(SIZEOF(Totals)           / SIZEOF(Totals[0]));
+    ScCount  := TO_UINT(SIZEOF(SingleCommands)   / SIZEOF(SingleCommands[0]));
+    DcCount  := TO_UINT(SIZEOF(DoubleCommands)   / SIZEOF(DoubleCommands[0]));
+    SpcCount := TO_UINT(SIZEOF(SetpointCommands) / SIZEOF(SetpointCommands[0]));
+    MvCount1 := MIN(MvChunk, MvCount);
+    MvCount2 := MvCount - MvCount1;
+END_IF;
+
+(* ------------------------------------------------------------------
+   Select/execute (S/E bit) is not supported: every SC/DC/SP command is
+   applied directly on reception. ACTCON is always sent immediately
+   (below); ACTTERM is generated automatically -- for SC/DC, once the
+   QU-selected pulse duration has elapsed (persistent outputs have no
+   duration, so their deadline is reception time and ACTTERM follows on
+   the next scan); for SP, immediately since there is no output pulse.
+   Auto-off pulsed outputs here, once per scan regardless of which
+   connection they originated from.
+   ------------------------------------------------------------------ *)
+FOR i := 0 TO MAX(ScCount, DcCount) - 1 DO
+    IF (i &lt;= ScCount - 1) AND (SC_OriginConn[i] &lt;&gt; 0) AND SC_PulseAutoOff[i] AND (Now &gt;= SC_PulseDeadline[i]) THEN
+        SingleCommands[i].Value := FALSE;
+    END_IF;
+    IF (i &lt;= DcCount - 1) AND (DC_OriginConn[i] &lt;&gt; 0) AND DC_PulseAutoOff[i] AND (Now &gt;= DC_PulseDeadline[i]) THEN
+        DoubleCommands[i].Value := 0;
+    END_IF;
+END_FOR;
+
+(* ------------------------------------------------------------------
+   Spontaneous change detection: Single Points (COT=3, CP56Time2a-tagged).
+   Capped at 22 objects/ASDU (11 bytes/object incl. timestamp fits the
+   253-byte APDU budget); any overflow is simply picked up on the next
+   scan since PrevSP is only updated for the points actually included.
+   ------------------------------------------------------------------ *)
+PendSpCount := 0;
+WrIdx := 6;
+IF NOT FirstScan THEN
+    FOR i := 0 TO SpCount - 1 DO
+        IF PendSpCount &lt; 22 THEN
+            IF (SinglePoints[i].Value &lt;&gt; PrevSP[i].Value) OR (SinglePoints[i].Invalid &lt;&gt; PrevSP[i].Invalid) THEN
+                FbPutIOA(Buf := PendSpAsdu, Idx := WrIdx, Ioa := SP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                QualByte := 0;
+                IF SinglePoints[i].Value THEN QualByte := 1; END_IF;
+                IF SinglePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                FbPutU8(Buf := PendSpAsdu, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+                FbPutCP56Time2a(Buf := PendSpAsdu, Idx := WrIdx, Rtc := Rtc, IsDst := IsDst); WrIdx := FbPutCP56Time2a.NextIdx;
+                PendSpIdx[PendSpCount] := i;
+                PendSpCount := PendSpCount + 1;
+            END_IF;
+        END_IF;
+    END_FOR;
+END_IF;
+IF PendSpCount &gt; 0 THEN
+    PendSpLen := WrIdx;
+ELSE
+    PendSpLen := 0;
+END_IF;
+IF PendSpLen &gt; 0 THEN
+    FbPutU8(Buf := PendSpAsdu, Idx := 0, Value := TID_MSP_TB); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendSpAsdu, Idx := 1, Value := TO_BYTE(TO_WORD(PendSpCount) AND WORD#16#007F)); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendSpAsdu, Idx := 2, Value := COT_SPONT); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendSpAsdu, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+    FbPutU16LE(Buf := PendSpAsdu, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+END_IF;
+
+(* ------------------------------------------------------------------
+   Spontaneous change detection: Double Points (COT=3, CP56Time2a-tagged).
+   Capped at 22 objects/ASDU (11 bytes/object incl. timestamp fits the
+   253-byte APDU budget); any overflow is simply picked up on the next
+   scan since PrevDP is only updated for the points actually included.
+   ------------------------------------------------------------------ *)
+PendDpCount := 0;
+WrIdx := 6;
+IF NOT FirstScan THEN
+    FOR i := 0 TO DpCount - 1 DO
+        IF PendDpCount &lt; 22 THEN
+            IF (DoublePoints[i].Value &lt;&gt; PrevDP[i].Value) OR (DoublePoints[i].Invalid &lt;&gt; PrevDP[i].Invalid) THEN
+                FbPutIOA(Buf := PendDpAsdu, Idx := WrIdx, Ioa := DP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                QualByte := DoublePoints[i].Value AND BYTE#16#03;
+                IF DoublePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                FbPutU8(Buf := PendDpAsdu, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+                FbPutCP56Time2a(Buf := PendDpAsdu, Idx := WrIdx, Rtc := Rtc, IsDst := IsDst); WrIdx := FbPutCP56Time2a.NextIdx;
+                PendDpIdx[PendDpCount] := i;
+                PendDpCount := PendDpCount + 1;
+            END_IF;
+        END_IF;
+    END_FOR;
+END_IF;
+IF PendDpCount &gt; 0 THEN
+    PendDpLen := WrIdx;
+ELSE
+    PendDpLen := 0;
+END_IF;
+IF PendDpLen &gt; 0 THEN
+    FbPutU8(Buf := PendDpAsdu, Idx := 0, Value := TID_MDP_TB); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendDpAsdu, Idx := 1, Value := TO_BYTE(TO_WORD(PendDpCount) AND WORD#16#007F)); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendDpAsdu, Idx := 2, Value := COT_SPONT); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendDpAsdu, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+    FbPutU16LE(Buf := PendDpAsdu, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+END_IF;
+
+(* ------------------------------------------------------------------
+   Spontaneous change detection: Measured Values (COT=3, CP56Time2a-tagged).
+   Capped at 16 objects/ASDU (15 bytes/object incl. timestamp fits the
+   253-byte APDU budget); any overflow is simply picked up on the next
+   scan since PrevMV is only updated for the points actually included
+   in this ASDU.
+   ------------------------------------------------------------------ *)
+PendMvCount := 0;
+WrIdx := 6;
+IF NOT FirstScan THEN
+    FOR i := 0 TO MvCount - 1 DO
+        IF PendMvCount &lt; 16 THEN
+            IF (MeasuredValues[i].Value &lt;&gt; PrevMV[i].Value) OR (MeasuredValues[i].Invalid &lt;&gt; PrevMV[i].Invalid) OR (MeasuredValues[i].Overflow &lt;&gt; PrevMV[i].Overflow) THEN
+                FbPutIOA(Buf := PendMvAsdu, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                FbPutREAL_LE(Buf := PendMvAsdu, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
+                QualByte := 0;
+                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
+                FbPutU8(Buf := PendMvAsdu, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+                FbPutCP56Time2a(Buf := PendMvAsdu, Idx := WrIdx, Rtc := Rtc, IsDst := IsDst); WrIdx := FbPutCP56Time2a.NextIdx;
+                PendMvIdx[PendMvCount] := i;
+                PendMvCount := PendMvCount + 1;
+            END_IF;
+        END_IF;
+    END_FOR;
+END_IF;
+IF PendMvCount &gt; 0 THEN
+    PendMvLen := WrIdx;
+ELSE
+    PendMvLen := 0;
+END_IF;
+IF PendMvLen &gt; 0 THEN
+    FbPutU8(Buf := PendMvAsdu, Idx := 0, Value := TID_MME_TB); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendMvAsdu, Idx := 1, Value := TO_BYTE(TO_WORD(PendMvCount) AND WORD#16#007F)); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendMvAsdu, Idx := 2, Value := COT_SPONT); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendMvAsdu, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+    FbPutU16LE(Buf := PendMvAsdu, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+END_IF;
+FirstScan := FALSE;
+
+(* ------------------------------------------------------------------
+   Periodic Integrated Totals: all 10 points in one ASDU, COT=spontaneous,
+   CP56Time2a-tagged (M_IT_TB_1), transmitted once per minute when
+   Rtc.Seconds transitions to 0. Not sent as part of General Interrogation
+   and not available on request -- counter interrogation (C_CI_NA_1) is
+   not implemented, so this periodic report is the only way totals are
+   ever transmitted.
+   ------------------------------------------------------------------ *)
+PendItLen := 0;
+IF (Rtc.Seconds = 0) AND (PrevSecond &lt;&gt; 0) THEN
+    WrIdx := 6;
+    FOR i := 0 TO ItCount - 1 DO
+        FbPutIOA(Buf := PendItAsdu, Idx := WrIdx, Ioa := IT_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+        FbPutDINT_LE(Buf := PendItAsdu, Idx := WrIdx, Value := Totals[i].Value); WrIdx := FbPutDINT_LE.NextIdx;
+        QualByte := 0;
+        IF Totals[i].Invalid THEN QualByte := BYTE#16#80; END_IF;
+        FbPutU8(Buf := PendItAsdu, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+        FbPutCP56Time2a(Buf := PendItAsdu, Idx := WrIdx, Rtc := Rtc, IsDst := IsDst); WrIdx := FbPutCP56Time2a.NextIdx;
+    END_FOR;
+    PendItLen := WrIdx;
+    FbPutU8(Buf := PendItAsdu, Idx := 0, Value := TID_MIT_TB); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendItAsdu, Idx := 1, Value := TO_BYTE(ItCount)); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendItAsdu, Idx := 2, Value := COT_SPONT); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendItAsdu, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+    FbPutU16LE(Buf := PendItAsdu, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+END_IF;
+PrevSecond := Rtc.Seconds;
+
+(* ------------------------------------------------------------------
+   Redundancy arbitration: exactly one connection is Active at a time.
+   Uses each connection's Status.Started (STARTDT completed, ready for
+   data) as of the end of the previous cycle (one-scan latency, harmless
+   for this purpose). Status.Connected is deliberately NOT used here: it
+   also covers CHECKING/STOPPED, and a merely-TCP-connected or STOPDT'd
+   peer must not become the data-receiving Active slot.
+   ------------------------------------------------------------------ *)
+IF ActiveSlot = 0 THEN
+    IF Conn1.Status.Started THEN
+        ActiveSlot := 1;
+    ELSIF Conn2.Status.Started THEN
+        ActiveSlot := 2;
+    END_IF;
+ELSIF ActiveSlot = 1 THEN
+    IF NOT Conn1.Status.Started THEN
+        IF Conn2.Status.Started THEN ActiveSlot := 2; ELSE ActiveSlot := 0; END_IF;
+    END_IF;
+ELSE
+    IF NOT Conn2.Status.Started THEN
+        IF Conn1.Status.Started THEN ActiveSlot := 1; ELSE ActiveSlot := 0; END_IF;
+    END_IF;
+END_IF;
+
+(* ================= Connection 1 ================= *)
+IF Conn1WasConnected AND (NOT Conn1.Status.Connected) THEN
+    GiState1 := 0;
+    PAC1_Valid := FALSE;
+END_IF;
+Conn1WasConnected := Conn1.Status.Connected;
+
+IF Conn1.Rx_NDR THEN
+    TypeId := Conn1.Rx_Data[0];
+    CASE TO_UINT(TypeId) OF
+    100: (* C_IC_NA_1 general interrogation *)
+        Qoi := Conn1.Rx_Data[9];
+        IF Qoi = 20 THEN
+            GiState1 := 1;
+        ELSE
+            PAC1_Valid := TRUE; PAC1_Kind := 4; PAC1_Negative := TRUE;
+            PAC1_IOA := 0; PAC1_ValByte := Qoi;
+        END_IF;
+
+    45: (* C_SC_NA_1 single command -- executed directly, no select/execute.
+           QU (SCO bits 2-6) selects pulse timing: 1=short, 2=long (auto
+           off + ACTTERM after the configured duration); anything else
+           (incl. 0, 3) is a persistent output, held until the next
+           command, with ACTTERM following immediately *)
+        Ioa := F_GetIOA(Conn1.Rx_Data, 6);
+        Sco := Conn1.Rx_Data[9];
+        Qu := SHR(Sco, 2) AND BYTE#16#1F;
+        IF Ioa &gt;= SC_IoaBase THEN IoaOfs := Ioa - SC_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
+        IF IoaOfs &lt;= TO_UDINT(ScCount - 1) THEN
+            j := TO_UINT(IoaOfs);
+            SingleCommands[j].Value := (Sco AND BYTE#1) &lt;&gt; 0;
+            SC_OriginConn[j] := 1;
+            SC_EchoIOA[j] := Ioa;
+            SC_EchoByte[j] := Sco;
+            CASE TO_UINT(Qu) OF
+            1: SC_PulseAutoOff[j] := TRUE; SC_PulseDeadline[j] := Now + (TO_ULINT(ShortPulseDuration_ms) * 1000);
+            2: SC_PulseAutoOff[j] := TRUE; SC_PulseDeadline[j] := Now + (TO_ULINT(LongPulseDuration_ms) * 1000);
+            ELSE SC_PulseAutoOff[j] := FALSE; SC_PulseDeadline[j] := Now;
+            END_CASE;
+            PAC1_Valid := TRUE; PAC1_Kind := 1; PAC1_Idx := j; PAC1_Negative := FALSE;
+            PAC1_IOA := Ioa; PAC1_ValByte := Sco;
+        ELSE
+            PAC1_Valid := TRUE; PAC1_Kind := 1; PAC1_Negative := TRUE;
+            PAC1_IOA := Ioa; PAC1_ValByte := Sco;
+        END_IF;
+
+    46: (* C_DC_NA_1 double command -- same QU-based pulse timing as SC *)
+        Ioa := F_GetIOA(Conn1.Rx_Data, 6);
+        Dco := Conn1.Rx_Data[9];
+        Qu := SHR(Dco, 2) AND BYTE#16#1F;
+        IF Ioa &gt;= DC_IoaBase THEN IoaOfs := Ioa - DC_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
+        IF IoaOfs &lt;= TO_UDINT(DcCount - 1) THEN
+            j := TO_UINT(IoaOfs);
+            DoubleCommands[j].Value := Dco AND BYTE#16#03;
+            DC_OriginConn[j] := 1;
+            DC_EchoIOA[j] := Ioa;
+            DC_EchoByte[j] := Dco;
+            CASE TO_UINT(Qu) OF
+            1: DC_PulseAutoOff[j] := TRUE; DC_PulseDeadline[j] := Now + (TO_ULINT(ShortPulseDuration_ms) * 1000);
+            2: DC_PulseAutoOff[j] := TRUE; DC_PulseDeadline[j] := Now + (TO_ULINT(LongPulseDuration_ms) * 1000);
+            ELSE DC_PulseAutoOff[j] := FALSE; DC_PulseDeadline[j] := Now;
+            END_CASE;
+            PAC1_Valid := TRUE; PAC1_Kind := 2; PAC1_Idx := j; PAC1_Negative := FALSE;
+            PAC1_IOA := Ioa; PAC1_ValByte := Dco;
+        ELSE
+            PAC1_Valid := TRUE; PAC1_Kind := 2; PAC1_Negative := TRUE;
+            PAC1_IOA := Ioa; PAC1_ValByte := Dco;
+        END_IF;
+
+    50: (* C_SE_NC_1 short floating point setpoint command -- executed
+           directly, no select/execute; no pulse, ACTTERM follows ACTCON
+           on the next scan *)
+        Ioa := F_GetIOA(Conn1.Rx_Data, 6);
+        SetpointVal := F_GetREAL_LE(Conn1.Rx_Data, 9);
+        Qos := Conn1.Rx_Data[13];
+        IF Ioa &gt;= SPCMD_IoaBase THEN IoaOfs := Ioa - SPCMD_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
+        IF IoaOfs &lt;= TO_UDINT(SpcCount - 1) THEN
+            j := TO_UINT(IoaOfs);
+            SetpointCommands[j].Value := SetpointVal;
+            SP_OriginConn[j] := 1;
+            SP_EchoIOA[j] := Ioa;
+            SP_EchoValue[j] := SetpointVal;
+            SP_EchoByte[j] := Qos;
+            SP_PulseDeadline[j] := Now;
+            PAC1_Valid := TRUE; PAC1_Kind := 3; PAC1_Idx := j; PAC1_Negative := FALSE;
+            PAC1_IOA := Ioa; PAC1_REAL := SetpointVal; PAC1_ValByte := Qos;
+        ELSE
+            PAC1_Valid := TRUE; PAC1_Kind := 3; PAC1_Negative := TRUE;
+            PAC1_IOA := Ioa; PAC1_REAL := SetpointVal; PAC1_ValByte := Qos;
+        END_IF;
+    ELSE
+        ; (* unsupported ASDU type -- ignore *)
+    END_CASE;
+END_IF;
+
+(* -- find pending ACTTERM belonging to this connection: priority SC, DC, SP.
+   ACTTERM is always positive: automated commands cannot observe a real
+   execution failure, only a routing failure (handled as ACTCON- above) -- *)
+TermFound := FALSE; TermKind := 0; TermIdx := 0;
+FOR i := 0 TO ScCount - 1 DO
+    IF (NOT TermFound) AND (SC_OriginConn[i] = 1) AND (Now &gt;= SC_PulseDeadline[i]) THEN
+        TermFound := TRUE; TermKind := 1; TermIdx := i;
+    END_IF;
+END_FOR;
+FOR i := 0 TO DcCount - 1 DO
+    IF (NOT TermFound) AND (DC_OriginConn[i] = 1) AND (Now &gt;= DC_PulseDeadline[i]) THEN
+        TermFound := TRUE; TermKind := 2; TermIdx := i;
+    END_IF;
+END_FOR;
+FOR i := 0 TO SpcCount - 1 DO
+    IF (NOT TermFound) AND (SP_OriginConn[i] = 1) AND (Now &gt;= SP_PulseDeadline[i]) THEN
+        TermFound := TRUE; TermKind := 3; TermIdx := i;
+    END_IF;
+END_FOR;
+
+(* -- priority scheduler: at most one outgoing ASDU per connection per cycle -- *)
+SubReq := FALSE;
+SubLen := 0;
+IF NOT Conn1.Submit_Busy THEN
+    IF Conn1_EoiPending AND Conn1.Status.Started THEN
+        (* M_EI_NA_1 end of initialization -- sent once per connection, as
+           the first ASDU after that connection's STARTDT completes, ahead
+           of GI/commands/spontaneous data; not repeated on later
+           reconnects of the same connection since the station itself has
+           not reinitialized *)
+        FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MEI); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_INIT); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+        FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+        FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := COI); WrIdx := FbPutU8.NextIdx;
+        SubLen := WrIdx;
+        SubReq := TRUE;
+        Conn1_EoiPending := FALSE;
+
+    ELSIF PAC1_Valid THEN
+        CASE TO_UINT(PAC1_Kind) OF
+        1: FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSC); j := FbPutU8.NextIdx;
+        2: FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CDC); j := FbPutU8.NextIdx;
+        3: FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSE); j := FbPutU8.NextIdx;
+        ELSE FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx;
+        END_CASE;
+        FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
+        IF PAC1_Negative THEN
+            IF PAC1_Kind = 4 THEN
+                FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON OR NEG_BIT); j := FbPutU8.NextIdx;
+            ELSE
+                FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_UNKIOA OR NEG_BIT); j := FbPutU8.NextIdx;
+            END_IF;
+        ELSE
+            FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
+        END_IF;
+        FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+        FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+        FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := PAC1_IOA); WrIdx := FbPutIOA.NextIdx;
+        IF PAC1_Kind = 3 THEN
+            FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := PAC1_REAL); WrIdx := FbPutREAL_LE.NextIdx;
+        END_IF;
+        FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := PAC1_ValByte); WrIdx := FbPutU8.NextIdx;
+        SubLen := WrIdx;
+        SubReq := TRUE;
+        PAC1_Valid := FALSE;
+
+    ELSIF TermFound THEN
+        CASE TO_UINT(TermKind) OF
+        1:
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSC); j := FbPutU8.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := SC_EchoIOA[TermIdx]); WrIdx := FbPutIOA.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := SC_EchoByte[TermIdx]); WrIdx := FbPutU8.NextIdx;
+        2:
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CDC); j := FbPutU8.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := DC_EchoIOA[TermIdx]); WrIdx := FbPutIOA.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := DC_EchoByte[TermIdx]); WrIdx := FbPutU8.NextIdx;
+        ELSE
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSE); j := FbPutU8.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := SP_EchoIOA[TermIdx]); WrIdx := FbPutIOA.NextIdx;
+            FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := SP_EchoValue[TermIdx]); WrIdx := FbPutREAL_LE.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := SP_EchoByte[TermIdx]); WrIdx := FbPutU8.NextIdx;
+        END_CASE;
+        FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTTERM); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+        FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+        SubLen := WrIdx;
+        SubReq := TRUE;
+        CASE TO_UINT(TermKind) OF
+        1: SC_OriginConn[TermIdx] := 0;
+        2: DC_OriginConn[TermIdx] := 0;
+        ELSE SP_OriginConn[TermIdx] := 0;
+        END_CASE;
+
+    ELSIF GiState1 &gt; 0 THEN
+        CASE TO_UINT(GiState1) OF
+        1: (* ActCon for general interrogation *)
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
+            SubLen := WrIdx;
+        2: (* full Single Point dump *)
+            WrIdx := 6;
+            FOR i := 0 TO SpCount - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := SP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                QualByte := 0;
+                IF SinglePoints[i].Value THEN QualByte := 1; END_IF;
+                IF SinglePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MSP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(SpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        3: (* full Double Point dump *)
+            WrIdx := 6;
+            FOR i := 0 TO DpCount - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := DP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                QualByte := DoublePoints[i].Value AND BYTE#16#03;
+                IF DoublePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MDP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(DpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        4: (* Measured Value dump, part 1: index 0..MvCount1-1 *)
+            WrIdx := 6;
+            FOR i := 0 TO MvCount1 - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
+                QualByte := 0;
+                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount1)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        5: (* Measured Value dump, part 2: index MvChunk..MvCount-1 (empty if MvCount &lt;= MvChunk) *)
+            WrIdx := 6;
+            FOR i := MvChunk TO MvCount - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
+                QualByte := 0;
+                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount2)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        ELSE (* 6: ActTerm for general interrogation -- Integrated Totals are
+                deliberately not part of the GI response and cannot be
+                requested on demand (no counter interrogation support);
+                see the periodic Integrated Totals report instead *)
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTTERM); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
+            SubLen := WrIdx;
+        END_CASE;
+        SubReq := NOT ((TO_UINT(GiState1) = 5) AND (MvCount2 = 0));
+        GiState1 := TO_BYTE(TO_UINT(GiState1) + 1);
+        IF GiState1 &gt; 6 THEN GiState1 := 0; END_IF;
+
+    ELSIF ActiveSlot = 1 THEN
+        IF PendItLen &gt; 0 THEN
+            SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE;
+        ELSIF PendSpLen &gt; 0 THEN
+            SubBuf := PendSpAsdu; SubLen := PendSpLen; SubReq := TRUE;
+            FOR kIdx := 0 TO PendSpCount - 1 DO
+                PrevSP[PendSpIdx[kIdx]] := SinglePoints[PendSpIdx[kIdx]];
+            END_FOR;
+        ELSIF PendDpLen &gt; 0 THEN
+            SubBuf := PendDpAsdu; SubLen := PendDpLen; SubReq := TRUE;
+            FOR kIdx := 0 TO PendDpCount - 1 DO
+                PrevDP[PendDpIdx[kIdx]] := DoublePoints[PendDpIdx[kIdx]];
+            END_FOR;
+        ELSIF PendMvLen &gt; 0 THEN
+            SubBuf := PendMvAsdu; SubLen := PendMvLen; SubReq := TRUE;
+            FOR kIdx := 0 TO PendMvCount - 1 DO
+                PrevMV[PendMvIdx[kIdx]] := MeasuredValues[PendMvIdx[kIdx]];
+            END_FOR;
+        END_IF;
+    END_IF;
+END_IF;
+
+Conn1(
+    BindIP    := BindIP,
+    BindPort  := Port,
+    Whitelist := Whitelist,
+    T1_ms := T1_ms, T2_ms := T2_ms, T3_ms := T3_ms, K := K, W := W,
+    SetActive := (ActiveSlot = 1),
+    Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf);
+
+ConnectionStatus[0] := Conn1.Status;
+
+(* ================= Connection 2 ================= *)
+IF Conn2WasConnected AND (NOT Conn2.Status.Connected) THEN
+    GiState2 := 0;
+    PAC2_Valid := FALSE;
+END_IF;
+Conn2WasConnected := Conn2.Status.Connected;
+
+IF Conn2.Rx_NDR THEN
+    TypeId := Conn2.Rx_Data[0];
+    CASE TO_UINT(TypeId) OF
+    100: (* C_IC_NA_1 general interrogation *)
+        Qoi := Conn2.Rx_Data[9];
+        IF Qoi = 20 THEN
+            GiState2 := 1;
+        ELSE
+            PAC2_Valid := TRUE; PAC2_Kind := 4; PAC2_Negative := TRUE;
+            PAC2_IOA := 0; PAC2_ValByte := Qoi;
+        END_IF;
+
+    45: (* C_SC_NA_1 single command -- executed directly, no select/execute.
+           QU (SCO bits 2-6) selects pulse timing: 1=short, 2=long (auto
+           off + ACTTERM after the configured duration); anything else
+           (incl. 0, 3) is a persistent output, held until the next
+           command, with ACTTERM following immediately *)
+        Ioa := F_GetIOA(Conn2.Rx_Data, 6);
+        Sco := Conn2.Rx_Data[9];
+        Qu := SHR(Sco, 2) AND BYTE#16#1F;
+        IF Ioa &gt;= SC_IoaBase THEN IoaOfs := Ioa - SC_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
+        IF IoaOfs &lt;= TO_UDINT(ScCount - 1) THEN
+            j := TO_UINT(IoaOfs);
+            SingleCommands[j].Value := (Sco AND BYTE#1) &lt;&gt; 0;
+            SC_OriginConn[j] := 2;
+            SC_EchoIOA[j] := Ioa;
+            SC_EchoByte[j] := Sco;
+            CASE TO_UINT(Qu) OF
+            1: SC_PulseAutoOff[j] := TRUE; SC_PulseDeadline[j] := Now + (TO_ULINT(ShortPulseDuration_ms) * 1000);
+            2: SC_PulseAutoOff[j] := TRUE; SC_PulseDeadline[j] := Now + (TO_ULINT(LongPulseDuration_ms) * 1000);
+            ELSE SC_PulseAutoOff[j] := FALSE; SC_PulseDeadline[j] := Now;
+            END_CASE;
+            PAC2_Valid := TRUE; PAC2_Kind := 1; PAC2_Idx := j; PAC2_Negative := FALSE;
+            PAC2_IOA := Ioa; PAC2_ValByte := Sco;
+        ELSE
+            PAC2_Valid := TRUE; PAC2_Kind := 1; PAC2_Negative := TRUE;
+            PAC2_IOA := Ioa; PAC2_ValByte := Sco;
+        END_IF;
+
+    46: (* C_DC_NA_1 double command -- same QU-based pulse timing as SC *)
+        Ioa := F_GetIOA(Conn2.Rx_Data, 6);
+        Dco := Conn2.Rx_Data[9];
+        Qu := SHR(Dco, 2) AND BYTE#16#1F;
+        IF Ioa &gt;= DC_IoaBase THEN IoaOfs := Ioa - DC_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
+        IF IoaOfs &lt;= TO_UDINT(DcCount - 1) THEN
+            j := TO_UINT(IoaOfs);
+            DoubleCommands[j].Value := Dco AND BYTE#16#03;
+            DC_OriginConn[j] := 2;
+            DC_EchoIOA[j] := Ioa;
+            DC_EchoByte[j] := Dco;
+            CASE TO_UINT(Qu) OF
+            1: DC_PulseAutoOff[j] := TRUE; DC_PulseDeadline[j] := Now + (TO_ULINT(ShortPulseDuration_ms) * 1000);
+            2: DC_PulseAutoOff[j] := TRUE; DC_PulseDeadline[j] := Now + (TO_ULINT(LongPulseDuration_ms) * 1000);
+            ELSE DC_PulseAutoOff[j] := FALSE; DC_PulseDeadline[j] := Now;
+            END_CASE;
+            PAC2_Valid := TRUE; PAC2_Kind := 2; PAC2_Idx := j; PAC2_Negative := FALSE;
+            PAC2_IOA := Ioa; PAC2_ValByte := Dco;
+        ELSE
+            PAC2_Valid := TRUE; PAC2_Kind := 2; PAC2_Negative := TRUE;
+            PAC2_IOA := Ioa; PAC2_ValByte := Dco;
+        END_IF;
+
+    50: (* C_SE_NC_1 short floating point setpoint command -- executed
+           directly, no select/execute; no pulse, ACTTERM follows ACTCON
+           on the next scan *)
+        Ioa := F_GetIOA(Conn2.Rx_Data, 6);
+        SetpointVal := F_GetREAL_LE(Conn2.Rx_Data, 9);
+        Qos := Conn2.Rx_Data[13];
+        IF Ioa &gt;= SPCMD_IoaBase THEN IoaOfs := Ioa - SPCMD_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
+        IF IoaOfs &lt;= TO_UDINT(SpcCount - 1) THEN
+            j := TO_UINT(IoaOfs);
+            SetpointCommands[j].Value := SetpointVal;
+            SP_OriginConn[j] := 2;
+            SP_EchoIOA[j] := Ioa;
+            SP_EchoValue[j] := SetpointVal;
+            SP_EchoByte[j] := Qos;
+            SP_PulseDeadline[j] := Now;
+            PAC2_Valid := TRUE; PAC2_Kind := 3; PAC2_Idx := j; PAC2_Negative := FALSE;
+            PAC2_IOA := Ioa; PAC2_REAL := SetpointVal; PAC2_ValByte := Qos;
+        ELSE
+            PAC2_Valid := TRUE; PAC2_Kind := 3; PAC2_Negative := TRUE;
+            PAC2_IOA := Ioa; PAC2_REAL := SetpointVal; PAC2_ValByte := Qos;
+        END_IF;
+    ELSE
+        ; (* unsupported ASDU type -- ignore *)
+    END_CASE;
+END_IF;
+
+(* -- find pending ACTTERM belonging to this connection: priority SC, DC, SP.
+   ACTTERM is always positive: automated commands cannot observe a real
+   execution failure, only a routing failure (handled as ACTCON- above) -- *)
+TermFound := FALSE; TermKind := 0; TermIdx := 0;
+FOR i := 0 TO ScCount - 1 DO
+    IF (NOT TermFound) AND (SC_OriginConn[i] = 2) AND (Now &gt;= SC_PulseDeadline[i]) THEN
+        TermFound := TRUE; TermKind := 1; TermIdx := i;
+    END_IF;
+END_FOR;
+FOR i := 0 TO DcCount - 1 DO
+    IF (NOT TermFound) AND (DC_OriginConn[i] = 2) AND (Now &gt;= DC_PulseDeadline[i]) THEN
+        TermFound := TRUE; TermKind := 2; TermIdx := i;
+    END_IF;
+END_FOR;
+FOR i := 0 TO SpcCount - 1 DO
+    IF (NOT TermFound) AND (SP_OriginConn[i] = 2) AND (Now &gt;= SP_PulseDeadline[i]) THEN
+        TermFound := TRUE; TermKind := 3; TermIdx := i;
+    END_IF;
+END_FOR;
+
+(* -- priority scheduler: at most one outgoing ASDU per connection per cycle -- *)
+SubReq := FALSE;
+SubLen := 0;
+IF NOT Conn2.Submit_Busy THEN
+    IF Conn2_EoiPending AND Conn2.Status.Started THEN
+        (* M_EI_NA_1 end of initialization -- see Connection 1 above *)
+        FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MEI); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_INIT); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+        FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+        FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := COI); WrIdx := FbPutU8.NextIdx;
+        SubLen := WrIdx;
+        SubReq := TRUE;
+        Conn2_EoiPending := FALSE;
+
+    ELSIF PAC2_Valid THEN
+        CASE TO_UINT(PAC2_Kind) OF
+        1: FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSC); j := FbPutU8.NextIdx;
+        2: FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CDC); j := FbPutU8.NextIdx;
+        3: FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSE); j := FbPutU8.NextIdx;
+        ELSE FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx;
+        END_CASE;
+        FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
+        IF PAC2_Negative THEN
+            IF PAC2_Kind = 4 THEN
+                FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON OR NEG_BIT); j := FbPutU8.NextIdx;
+            ELSE
+                FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_UNKIOA OR NEG_BIT); j := FbPutU8.NextIdx;
+            END_IF;
+        ELSE
+            FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
+        END_IF;
+        FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+        FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+        FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := PAC2_IOA); WrIdx := FbPutIOA.NextIdx;
+        IF PAC2_Kind = 3 THEN
+            FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := PAC2_REAL); WrIdx := FbPutREAL_LE.NextIdx;
+        END_IF;
+        FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := PAC2_ValByte); WrIdx := FbPutU8.NextIdx;
+        SubLen := WrIdx;
+        SubReq := TRUE;
+        PAC2_Valid := FALSE;
+
+    ELSIF TermFound THEN
+        CASE TO_UINT(TermKind) OF
+        1:
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSC); j := FbPutU8.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := SC_EchoIOA[TermIdx]); WrIdx := FbPutIOA.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := SC_EchoByte[TermIdx]); WrIdx := FbPutU8.NextIdx;
+        2:
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CDC); j := FbPutU8.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := DC_EchoIOA[TermIdx]); WrIdx := FbPutIOA.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := DC_EchoByte[TermIdx]); WrIdx := FbPutU8.NextIdx;
+        ELSE
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CSE); j := FbPutU8.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := SP_EchoIOA[TermIdx]); WrIdx := FbPutIOA.NextIdx;
+            FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := SP_EchoValue[TermIdx]); WrIdx := FbPutREAL_LE.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := SP_EchoByte[TermIdx]); WrIdx := FbPutU8.NextIdx;
+        END_CASE;
+        FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTTERM); j := FbPutU8.NextIdx;
+        FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
+        FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+        SubLen := WrIdx;
+        SubReq := TRUE;
+        CASE TO_UINT(TermKind) OF
+        1: SC_OriginConn[TermIdx] := 0;
+        2: DC_OriginConn[TermIdx] := 0;
+        ELSE SP_OriginConn[TermIdx] := 0;
+        END_CASE;
+
+    ELSIF GiState2 &gt; 0 THEN
+        CASE TO_UINT(GiState2) OF
+        1: (* ActCon for general interrogation *)
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
+            SubLen := WrIdx;
+        2: (* full Single Point dump *)
+            WrIdx := 6;
+            FOR i := 0 TO SpCount - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := SP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                QualByte := 0;
+                IF SinglePoints[i].Value THEN QualByte := 1; END_IF;
+                IF SinglePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MSP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(SpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        3: (* full Double Point dump *)
+            WrIdx := 6;
+            FOR i := 0 TO DpCount - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := DP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                QualByte := DoublePoints[i].Value AND BYTE#16#03;
+                IF DoublePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MDP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(DpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        4: (* Measured Value dump, part 1: index 0..MvCount1-1 *)
+            WrIdx := 6;
+            FOR i := 0 TO MvCount1 - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
+                QualByte := 0;
+                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount1)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        5: (* Measured Value dump, part 2: index MvChunk..MvCount-1 (empty if MvCount &lt;= MvChunk) *)
+            WrIdx := 6;
+            FOR i := MvChunk TO MvCount - 1 DO
+                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
+                FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
+                QualByte := 0;
+                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
+                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
+                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
+            END_FOR;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount2)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            SubLen := WrIdx;
+        ELSE (* 6: ActTerm for general interrogation -- Integrated Totals are
+                deliberately not part of the GI response and cannot be
+                requested on demand (no counter interrogation support);
+                see the periodic Integrated Totals report instead *)
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTTERM); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+            FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
+            SubLen := WrIdx;
+        END_CASE;
+        SubReq := NOT ((TO_UINT(GiState2) = 5) AND (MvCount2 = 0));
+        GiState2 := TO_BYTE(TO_UINT(GiState2) + 1);
+        IF GiState2 &gt; 6 THEN GiState2 := 0; END_IF;
+
+    ELSIF ActiveSlot = 2 THEN
+        IF PendItLen &gt; 0 THEN
+            SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE;
+        ELSIF PendSpLen &gt; 0 THEN
+            SubBuf := PendSpAsdu; SubLen := PendSpLen; SubReq := TRUE;
+            FOR kIdx := 0 TO PendSpCount - 1 DO
+                PrevSP[PendSpIdx[kIdx]] := SinglePoints[PendSpIdx[kIdx]];
+            END_FOR;
+        ELSIF PendDpLen &gt; 0 THEN
+            SubBuf := PendDpAsdu; SubLen := PendDpLen; SubReq := TRUE;
+            FOR kIdx := 0 TO PendDpCount - 1 DO
+                PrevDP[PendDpIdx[kIdx]] := DoublePoints[PendDpIdx[kIdx]];
+            END_FOR;
+        ELSIF PendMvLen &gt; 0 THEN
+            SubBuf := PendMvAsdu; SubLen := PendMvLen; SubReq := TRUE;
+            FOR kIdx := 0 TO PendMvCount - 1 DO
+                PrevMV[PendMvIdx[kIdx]] := MeasuredValues[PendMvIdx[kIdx]];
+            END_FOR;
+        END_IF;
+    END_IF;
+END_IF;
+
+Conn2(
+    BindIP    := BindIP,
+    BindPort  := Port,
+    Whitelist := Whitelist,
+    T1_ms := T1_ms, T2_ms := T2_ms, T3_ms := T3_ms, K := K, W := W,
+    SetActive := (ActiveSlot = 2),
+    Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf);
+
+ConnectionStatus[1] := Conn2.Status;
+
+Error := ((Conn1.Status.LastError AND WORD#16#F000) = 16#C000) OR ((Conn2.Status.LastError AND WORD#16#F000) = 16#C000);
+</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+    </GlobalNamespace>
+  </Types>
+  <Instances />
+</Project>

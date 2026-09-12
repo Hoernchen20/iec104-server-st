@@ -1,0 +1,2522 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="www.iec.ch/public/TC65SC65BWG7TF10 IEC61131_10_Ed1_0.xsd" schemaVersion="1.0" xmlns="www.iec.ch/public/TC65SC65BWG7TF10">
+  <FileHeader companyName="PHOENIX CONTACT GmbH &amp; Co. KG" companyURL="https://www.phoenixcontact.com" productName="PLCnext Engineer" productVersion="2026.0.1" productRelease="ebb4583c796a07b573ef941c05b72dc9069699b7">
+    <AddData>
+      <Data name="fileHeaderData" handleUnknown="preserve">
+        <FileHeaderData>
+          <ExportKind>Simple</ExportKind>
+        </FileHeaderData>
+      </Data>
+    </AddData>
+  </FileHeader>
+  <ContentHeader name="IEC104_Functions" version="1.0" creationDateTime="2026-08-04T00:00:00" modificationDateTime="2026-08-13T00:00:00">
+    <CoordinateInfo>
+      <FbdScaling x="5" y="4" />
+      <LdScaling x="5" y="4" />
+      <SfcScaling x="5" y="4" />
+    </CoordinateInfo>
+  </ContentHeader>
+  <Types>
+    <GlobalNamespace>
+      <FunctionBlock name="FB_PutU8">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>5d7e01fc-ae93-4a1a-b6be-8319a3f349cb</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>50058529-7a84-4fe6-8c1c-2169db5f273c</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>17f55281-c914-4e8b-9ffa-8278ef67aa4a</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="28e0645e-8332-4049-a0f9-05fea9974b47" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="08aac2ff-0421-421f-9ccc-42eba86ce690" />
+              <VariableGroup name="" id="8a11f5c3-a0a5-4433-8c6e-524145b38e22" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>21464b07-a0b5-499d-94a2-49a65e8a5ad4</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'08aac2ff-0421-421f-9ccc-42eba86ce690'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>57fd725b-8305-4495-89ff-ae6a2c6748df</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'08aac2ff-0421-421f-9ccc-42eba86ce690'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Value" orderWithinParamSet="2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7da59309-c262-4442-b29b-32304c521dac</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'08aac2ff-0421-421f-9ccc-42eba86ce690'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="NextIdx" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>95fa5f64-7d98-427f-ac3e-047af9ba2c8e</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8a11f5c3-a0a5-4433-8c6e-524145b38e22'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>Buf[Idx] := Value;
+NextIdx := Idx + 1;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_PutU16LE">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>d1fbca92-b862-40cc-8cd1-630ca3b05d8f</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>a6b00aae-37b4-45b7-a933-8d916f855ec2</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>55a18232-59ce-4350-9faa-e772e62aaa95</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="25a6a78e-587c-4116-b579-1a77f57b8472" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="e8a3d4e3-001a-45aa-8e14-fbc07d2e9386" />
+              <VariableGroup name="" id="616b1876-a130-4382-bfcb-e40910ef6e0f" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d22ea204-1d0f-4dc1-b8c4-a2ee3bde5f64</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e8a3d4e3-001a-45aa-8e14-fbc07d2e9386'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>106dae63-06eb-4621-947a-d8ec5ad0d786</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e8a3d4e3-001a-45aa-8e14-fbc07d2e9386'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Value" orderWithinParamSet="2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fc5f35b4-618f-4123-bd20-cca588d78a1a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e8a3d4e3-001a-45aa-8e14-fbc07d2e9386'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="NextIdx" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7518f16f-8066-48c7-aead-15373d5aa4b1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'616b1876-a130-4382-bfcb-e40910ef6e0f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>Buf[Idx]   := TO_BYTE(TO_WORD(Value) AND WORD#16#00FF);
+Buf[Idx+1] := TO_BYTE(SHR(TO_WORD(Value), 8) AND WORD#16#00FF);
+NextIdx := Idx + 2;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_PutDINT_LE">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>bd490eba-6a82-40e0-977d-42ab520e80ec</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>e3d9e821-113c-4a21-b496-7c210628cbfb</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>5623d66f-232e-4394-b01a-49ed24aa029e</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="27162538-da30-4299-9fac-ed3d574d1674" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="3851e606-9397-4d54-bb5f-7f2887e5ce64" />
+              <VariableGroup name="" id="96ba6a48-eafb-46de-aa64-f2140a93409f" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a8fdf661-e630-4e4e-9aa7-1d81592de858</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'3851e606-9397-4d54-bb5f-7f2887e5ce64'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9a9d8561-4fc1-407d-bef7-c12782e1022a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'3851e606-9397-4d54-bb5f-7f2887e5ce64'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Value" orderWithinParamSet="2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>5a1a2f70-d52c-4092-b2d4-d7f1c33c722a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'3851e606-9397-4d54-bb5f-7f2887e5ce64'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>DINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="NextIdx" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>eab93b9c-8def-4c74-a659-3ffa8b2e848d</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'96ba6a48-eafb-46de-aa64-f2140a93409f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <TempVars>
+            <Variable name="TempDW">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>090f79cc-a18b-482b-be74-5053ad9c4555</Id>
+                  <SortOrder>0</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'96ba6a48-eafb-46de-aa64-f2140a93409f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>DWORD</TypeName>
+              </Type>
+            </Variable>
+        </TempVars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>TempDW := TO_DWORD(Value);
+Buf[Idx]   := TO_BYTE(TempDW AND DWORD#16#000000FF);
+Buf[Idx+1] := TO_BYTE(SHR(TempDW, 8) AND DWORD#16#000000FF);
+Buf[Idx+2] := TO_BYTE(SHR(TempDW, 16) AND DWORD#16#000000FF);
+Buf[Idx+3] := TO_BYTE(SHR(TempDW, 24) AND DWORD#16#000000FF);
+NextIdx := Idx + 4;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_PutREAL_LE">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>62fcfbe8-88b5-40a9-b2a6-05c165756451</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>f21fb0a0-1f8d-46b3-b09d-2dccb3e0948d</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>9f9be0c3-2902-486d-9649-91f3579abcea</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="f16b602b-6c0b-4bcd-9a70-4a3c126722da" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="5892268f-a4d8-49ab-8691-598ec0bad515" />
+              <VariableGroup name="" id="e092f638-9560-4b09-bd7c-1a5fd8a33561" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7cff6a31-56b3-4a2f-9144-951bdce07618</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5892268f-a4d8-49ab-8691-598ec0bad515'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>43ec82b0-b386-4f5e-abf7-11a12e1f0f27</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5892268f-a4d8-49ab-8691-598ec0bad515'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Value" orderWithinParamSet="2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b975758a-e94c-4717-b094-e7a1c9bfebde</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5892268f-a4d8-49ab-8691-598ec0bad515'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>REAL</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="NextIdx" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9e936738-3547-48d3-92ad-f8f4eb281cd7</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e092f638-9560-4b09-bd7c-1a5fd8a33561'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <TempVars>
+            <Variable name="TempDW">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ef15789a-5a3d-4bd8-b45e-0498786c15e1</Id>
+                  <SortOrder>0</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e092f638-9560-4b09-bd7c-1a5fd8a33561'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>DWORD</TypeName>
+              </Type>
+            </Variable>
+        </TempVars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* TO_DWORD (from REAL) is a bitwise IEC 60559/IEEE-754 reinterpretation on this
+platform (binary transfer, not a numeric value conversion). *)
+TempDW := TO_DWORD(Value);
+Buf[Idx]   := TO_BYTE(TempDW AND DWORD#16#000000FF);
+Buf[Idx+1] := TO_BYTE(SHR(TempDW, 8) AND DWORD#16#000000FF);
+Buf[Idx+2] := TO_BYTE(SHR(TempDW, 16) AND DWORD#16#000000FF);
+Buf[Idx+3] := TO_BYTE(SHR(TempDW, 24) AND DWORD#16#000000FF);
+NextIdx := Idx + 4;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_PutIOA">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>5d5a9006-de58-4215-a29f-1ffe247f2a42</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>540881f9-32f2-4113-b614-8190d0c68375</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>018417b6-a898-43f2-81e3-6f61f20922ed</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="55ec670f-5d3d-48c6-8783-0c2cf55846ff" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="e353074e-1b7f-44fb-b330-096edefdce09" />
+              <VariableGroup name="" id="a8e1b4e7-aa90-46cc-9cb1-c11f7b7ac7c3" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d17f57d5-8273-487b-bcfa-8e2c44acdf5a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e353074e-1b7f-44fb-b330-096edefdce09'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>29c6a4d0-8c20-477d-9d4f-8ba5347ff4d9</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e353074e-1b7f-44fb-b330-096edefdce09'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Ioa" orderWithinParamSet="2">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f771acea-6540-4965-8337-65670034cb38</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'e353074e-1b7f-44fb-b330-096edefdce09'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="NextIdx" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f7468a62-4800-42af-b720-733083efbe29</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a8e1b4e7-aa90-46cc-9cb1-c11f7b7ac7c3'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>Buf[Idx]   := TO_BYTE(TO_DWORD(Ioa) AND DWORD#16#000000FF);
+Buf[Idx+1] := TO_BYTE(SHR(TO_DWORD(Ioa), 8) AND DWORD#16#000000FF);
+Buf[Idx+2] := TO_BYTE(SHR(TO_DWORD(Ioa), 16) AND DWORD#16#000000FF);
+NextIdx := Idx + 3;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_PutCP56Time2a">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>195a05e8-49e4-4481-a3c3-3bb9cc6bccd3</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>86cb604f-28f1-47fa-a550-6e7b478fdfb4</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>1632ef64-76d5-4617-87e5-019832153e35</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="cc250195-a3e6-4787-84e4-9e35ba744ec3" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="fa2e4bc3-49c9-4dc4-911a-c59f57ea229f" />
+              <VariableGroup name="" id="f326faaa-f021-4212-933a-2f7d877543d1" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8ab496e7-495d-484b-8806-0749e794624b</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'fa2e4bc3-49c9-4dc4-911a-c59f57ea229f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a668a475-f5c5-48c6-b69b-35b4919e3266</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'fa2e4bc3-49c9-4dc4-911a-c59f57ea229f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Rtc" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">Wall-clock date/time used to build the CP56Time2a timestamp (milliseconds field is Rtc.Seconds*1000, sub-second resolution is not available)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bd5b6043-dd68-4dff-ae72-5b9a440246cf</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'fa2e4bc3-49c9-4dc4-911a-c59f57ea229f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_RTC</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="IsDst" orderWithinParamSet="4">
+              <Documentation xsi:type="SimpleText">TRUE when Rtc represents daylight saving time (CEST); sets the SU bit (bit 7 of the hour byte) in the CP56Time2a timestamp, e.g. from FB_RtcUtcToCentralEurope.IsDst</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2912c7bf-1b66-4d9c-b5ec-d64ad9c3ceea</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'fa2e4bc3-49c9-4dc4-911a-c59f57ea229f'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="NextIdx" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b3556fee-9c52-4de3-9b18-d655e3c080b1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f326faaa-f021-4212-933a-2f7d877543d1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <TempVars>
+            <Variable name="Ms">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>87bfe378-23eb-45ac-ad98-b050848bda08</Id>
+                  <SortOrder>0</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f326faaa-f021-4212-933a-2f7d877543d1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+        </TempVars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* IEC 60870-5-101 CP56Time2a: ms-of-minute(u16 LE), min|IV, hour|SU, day|DOW, month, year.
+   Day-of-week is not tracked by the controller RTC, so it is encoded as 0 (unused).
+   SU (bit7 of the hour byte) is set when IsDst = TRUE, i.e. Rtc represents CEST rather than CET. *)
+Ms := TO_UINT(Rtc.Seconds) * 1000;
+Buf[Idx]   := TO_BYTE(TO_WORD(Ms) AND WORD#16#00FF);
+Buf[Idx+1] := TO_BYTE(SHR(TO_WORD(Ms), 8) AND WORD#16#00FF);
+Buf[Idx+2] := TO_BYTE(Rtc.Minutes) AND BYTE#16#3F;
+Buf[Idx+3] := (TO_BYTE(Rtc.Hours) AND BYTE#16#1F) OR SEL(IsDst, BYTE#16#00, BYTE#16#80);
+Buf[Idx+4] := TO_BYTE(Rtc.Day) AND BYTE#16#1F;
+Buf[Idx+5] := TO_BYTE(Rtc.Month) AND BYTE#16#0F;
+Buf[Idx+6] := TO_BYTE(Rtc.Year MOD 100) AND BYTE#16#7F;
+NextIdx := Idx + 7;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_BuildIFrameHeader">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>f3084024-dafe-4f59-bdef-9fe5a227862c</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>0602a03c-68be-4bac-bd57-35caafc3fe6b</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>1344b9dc-19c6-46ae-b3ca-0a67e9af7fb0</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="461d5243-3eb6-4644-840d-2ce45e7ba596" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="b8325155-2744-46fb-8f14-8e871ec26d3c" />
+              <VariableGroup name="" id="a773d7cb-7b5f-496f-b2ed-c063c28250d1" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="4">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>90882588-e140-4eb9-bb2b-ad194d56e5be</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'b8325155-2744-46fb-8f14-8e871ec26d3c'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Ns" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">send sequence number V(S), 0..32767</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>98dc8f50-b883-40a4-9f07-0bfa9b2ea8d4</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'b8325155-2744-46fb-8f14-8e871ec26d3c'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Nr" orderWithinParamSet="1">
+              <Documentation xsi:type="SimpleText">receive sequence number V(R), 0..32767</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>afcb80a5-d2d4-4a5a-8469-a1a2fff3dae3</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'b8325155-2744-46fb-8f14-8e871ec26d3c'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="AsduLen" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">length of the ASDU already placed at Buf[6..]</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6584c489-9e12-417b-82eb-b568f5554308</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'b8325155-2744-46fb-8f14-8e871ec26d3c'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="FrameLen" orderWithinParamSet="3">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c0be3686-200b-478a-b61b-0fcdd3d64c1f</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a773d7cb-7b5f-496f-b2ed-c063c28250d1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* Writes the 6-byte APCI header for an I-format frame at Buf[0..5]. The
+ASDU payload must already be present at Buf[6 .. 6+AsduLen-1]. Returns the
+total frame length (header + ASDU) to hand to TLS_SEND_2. *)
+Buf[0] := 16#68;
+Buf[1] := TO_BYTE(AsduLen + 4);
+Buf[2] := TO_BYTE(SHL(TO_WORD(Ns), 1) AND WORD#16#FE);
+Buf[3] := TO_BYTE(SHR(TO_WORD(Ns), 7) AND WORD#16#FF);
+Buf[4] := TO_BYTE(SHL(TO_WORD(Nr), 1) AND WORD#16#FE);
+Buf[5] := TO_BYTE(SHR(TO_WORD(Nr), 7) AND WORD#16#FF);
+FrameLen := AsduLen + 6;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_BuildSFrame">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>7d28c58e-c320-438a-93e0-359b4fdd5228</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>080a9f81-9f70-4d16-96a6-4c1195855726</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>17dd670e-68ba-40aa-9f88-621977548252</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="3c20faa0-2ef4-4954-beab-0dd27fffcd01" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="175293a7-b053-4dd1-8414-3028fc2ae5f6" />
+              <VariableGroup name="" id="955432c0-4fad-4852-884e-cb05b53e3d3b" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>db25ded3-e3c2-477e-87aa-733aef364089</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'175293a7-b053-4dd1-8414-3028fc2ae5f6'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Nr" orderWithinParamSet="0">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ea1830f8-e0b8-4fa6-a542-e25f4ba7b6a4</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'175293a7-b053-4dd1-8414-3028fc2ae5f6'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="FrameLen" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>222198ea-2775-42b7-b22c-157b0a5833cb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'955432c0-4fad-4852-884e-cb05b53e3d3b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>Buf[0] := 16#68;
+Buf[1] := 16#04;
+Buf[2] := 16#01;
+Buf[3] := 16#00;
+Buf[4] := TO_BYTE(SHL(TO_WORD(Nr), 1) AND WORD#16#FE);
+Buf[5] := TO_BYTE(SHR(TO_WORD(Nr), 7) AND WORD#16#FF);
+FrameLen := 6;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <FunctionBlock name="FB_BuildUFrame">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>4238f514-5ced-47ef-a06c-26a7be5ad099</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>8c79c21c-8bc3-455f-b7e0-e147b026870d</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>4d8c923c-538a-4439-8bf4-2dc1fc6e3a4d</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="ceb29f53-569b-442e-ab96-49b72a4e4fc8" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="25f3d656-f734-465a-b2ae-4455618f6c9b" />
+              <VariableGroup name="" id="8b7f2436-04e3-4a21-828c-185ea489e8fd" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Buf" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d1e37a19-6db0-439e-b62e-ed58380c4f7e</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'25f3d656-f734-465a-b2ae-4455618f6c9b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="FuncByte" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">one of the U-frame function constants, e.g. 16#07=STARTDT act</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2f4f6ac9-3f8f-45b9-8184-422789b6f0bf</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'25f3d656-f734-465a-b2ae-4455618f6c9b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="FrameLen" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ea21a4d0-d134-45c6-aa6b-6897942567c4</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8b7f2436-04e3-4a21-828c-185ea489e8fd'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>Buf[0] := 16#68;
+Buf[1] := 16#04;
+Buf[2] := FuncByte;
+Buf[3] := 16#00;
+Buf[4] := 16#00;
+Buf[5] := 16#00;
+FrameLen := 6;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+      <Function name="F_GetREAL_LE">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>Function</ContentType>
+                    <Kind>Function</Kind>
+                    <Usings></Usings>
+                    <Id>bf51f0eb-b23f-42a0-acb4-f3992d37a178</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>4f92f7bb-b80b-4085-a141-695b26ed3b04</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>414f79f1-abc2-4a06-8fd8-4b701244509b</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="d89bfa9a-319a-461d-b5e0-16bc835a23ee" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="4f6ae2de-71a5-42ff-bee0-cef7c0b262f6" />
+              <VariableGroup name="" id="4383f9ea-8c30-4968-87bd-4f6148c33b14" />
+            </PouData>
+          </Data>
+        </AddData>
+        <ResultType>
+          <TypeName>REAL</TypeName>
+        </ResultType>
+        <Parameters>
+          <InputVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>14152f6a-6af5-49af-8ddb-1f948dbf2689</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4f6ae2de-71a5-42ff-bee0-cef7c0b262f6'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>49344c71-f3c8-427d-aa45-d077e39acbab</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4f6ae2de-71a5-42ff-bee0-cef7c0b262f6'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+        </Parameters>
+        <TempVars>
+            <Variable name="TempDW">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0d68e195-800f-4995-98e0-677860eb8c9b</Id>
+                  <SortOrder>0</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4383f9ea-8c30-4968-87bd-4f6148c33b14'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>DWORD</TypeName>
+              </Type>
+            </Variable>
+        </TempVars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>TempDW := TO_DWORD(Buf[Idx])
+    OR SHL(TO_DWORD(Buf[Idx+1]), 8)
+    OR SHL(TO_DWORD(Buf[Idx+2]), 16)
+    OR SHL(TO_DWORD(Buf[Idx+3]), 24);
+(* TO_REAL (from DWORD) is a bitwise IEC 60559/IEEE-754 reinterpretation on this
+platform (binary transfer, not a numeric value conversion). *)
+F_GetREAL_LE := TO_REAL(TempDW);</ST>
+          </BodyContent>
+        </MainBody>
+      </Function>
+      <Function name="F_GetIOA">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>Function</ContentType>
+                    <Kind>Function</Kind>
+                    <Usings></Usings>
+                    <Id>72834a98-8745-46b9-a2bb-834c0bafc66c</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>3bbf76af-f874-426e-8127-65577662b483</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>72534c18-ae0b-4cac-a806-960e436923b1</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="0f481dca-d208-48bd-821e-2120be944ea7" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="5c7cdca1-ceaa-4f10-a464-3705a7547e3b" />
+              <VariableGroup name="" id="73b88a68-b0ab-40c5-be7b-2a955819b4bb" />
+            </PouData>
+          </Data>
+        </AddData>
+        <ResultType>
+          <TypeName>UDINT</TypeName>
+        </ResultType>
+        <Parameters>
+          <InputVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>69df0e00-8706-4a8c-8508-09f2aa962ece</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5c7cdca1-ceaa-4f10-a464-3705a7547e3b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Idx" orderWithinParamSet="1">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6d6a4254-4df9-42d5-8d06-a3439741dce9</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5c7cdca1-ceaa-4f10-a464-3705a7547e3b'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>F_GetIOA := TO_UDINT(TO_DWORD(Buf[Idx])
+    OR SHL(TO_DWORD(Buf[Idx+1]), 8)
+    OR SHL(TO_DWORD(Buf[Idx+2]), 16));</ST>
+          </BodyContent>
+        </MainBody>
+      </Function>
+      <Function name="F_GetFrameType">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>Function</ContentType>
+                    <Kind>Function</Kind>
+                    <Usings></Usings>
+                    <Id>163b1484-9f97-473a-b6d2-4aec3f53255c</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>a7b56e23-8c47-4788-9322-66ce89444d58</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>daef1608-d7a1-4d0a-b702-561507d26ad7</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="64e1b5de-7375-43c9-bcdd-a91399e5c20a" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="d4996cbf-5b66-40b4-9bc7-1024104c36db" />
+              <VariableGroup name="" id="698b46ff-1ef3-435d-a41d-0ccd9bcf132b" />
+            </PouData>
+          </Data>
+        </AddData>
+        <ResultType>
+          <TypeName>BYTE</TypeName>
+        </ResultType>
+        <Parameters>
+          <InputVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1e5d7e49-5914-4640-93df-51eaa412f95c</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'d4996cbf-5b66-40b4-9bc7-1024104c36db'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* 0 = I-format, 1 = S-format, 2 = U-format *)
+IF (Buf[2] AND BYTE#16#01) = 0 THEN
+    F_GetFrameType := 0;
+ELSIF (Buf[2] AND BYTE#16#03) = 16#01 THEN
+    F_GetFrameType := 1;
+ELSE
+    F_GetFrameType := 2;
+END_IF;</ST>
+          </BodyContent>
+        </MainBody>
+      </Function>
+      <Function name="F_GetSendSeq">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>Function</ContentType>
+                    <Kind>Function</Kind>
+                    <Usings></Usings>
+                    <Id>73f8f4a2-2810-49b9-ab35-489c6157f733</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>7a3bc12a-8fce-43f2-965e-c84a48638cce</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>2144ace5-04ec-48f1-bd19-ae6db03db64d</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="08f40e38-a842-438a-a3fb-c73d8ef77f74" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="5eb7db6d-8ab4-4c2b-a449-b813928983c1" />
+              <VariableGroup name="" id="069d3a67-c092-4f73-8188-fe94620c7495" />
+            </PouData>
+          </Data>
+        </AddData>
+        <ResultType>
+          <TypeName>UINT</TypeName>
+        </ResultType>
+        <Parameters>
+          <InputVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9e7893fd-5a38-4b86-b15a-3ddf5d170eda</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5eb7db6d-8ab4-4c2b-a449-b813928983c1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>F_GetSendSeq := TO_UINT(SHR(TO_WORD(Buf[2]), 1) OR SHL(TO_WORD(Buf[3]), 7));</ST>
+          </BodyContent>
+        </MainBody>
+      </Function>
+      <Function name="F_GetRecvSeq">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>Function</ContentType>
+                    <Kind>Function</Kind>
+                    <Usings></Usings>
+                    <Id>9a605502-986a-4c4f-85db-5cd368423f9c</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>b2036bfd-5898-4d36-8fdf-92eaaeca096e</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>9748419a-cf6c-4751-b8dd-b32d1310f43d</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="db73d8d9-76c6-4850-b635-ac0d3bb61762" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="0fb5ed32-8245-4cb4-959f-07abeebfda4a" />
+              <VariableGroup name="" id="b6d08879-429b-4f5c-a8dd-181dd272c45e" />
+            </PouData>
+          </Data>
+        </AddData>
+        <ResultType>
+          <TypeName>UINT</TypeName>
+        </ResultType>
+        <Parameters>
+          <InputVars>
+            <Variable name="Buf" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">APDU frame buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6fbf219a-c211-4896-bf78-810d9bc1b03c</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'0fb5ed32-8245-4cb4-959f-07abeebfda4a'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>F_GetRecvSeq := TO_UINT(SHR(TO_WORD(Buf[4]), 1) OR SHL(TO_WORD(Buf[5]), 7));</ST>
+          </BodyContent>
+        </MainBody>
+      </Function>
+      <FunctionBlock name="FB_RtcUtcToCentralEurope">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>d62b9cdc-d809-4f31-b3b2-8f63a2e627ff</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>b36ce270-968b-4ff3-9b43-a1c6bfbe05cc</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>c1716a65-e711-4e3e-b138-676b21165305</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="7b7528e8-bd79-4369-bb3d-e08d94e27552" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="5588297e-e622-43db-a809-fe53de3c19d5" />
+              <VariableGroup name="" id="4cd95c8b-3f9f-49d7-b815-ee620296fcd1" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InputVars>
+            <Variable name="Year" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">Full year (UTC), e.g. wired from the Controller node's RTC.YEAR</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>667f18d6-c73d-4fda-9413-65879bd9dca3</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5588297e-e622-43db-a809-fe53de3c19d5'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Month" orderWithinParamSet="1">
+              <Documentation xsi:type="SimpleText">Month 1..12 (UTC), e.g. wired from the Controller node's RTC.MONTH</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f096eeb9-f1d0-4eef-9fca-082940ebb3df</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5588297e-e622-43db-a809-fe53de3c19d5'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Day" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">Day of month 1..31 (UTC), e.g. wired from the Controller node's RTC.DAY</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2c136ef2-d4d0-491f-8906-3c5cce8f15c1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5588297e-e622-43db-a809-fe53de3c19d5'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Hours" orderWithinParamSet="3">
+              <Documentation xsi:type="SimpleText">Hour 0..23 (UTC), e.g. wired from the Controller node's RTC.HOURS</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f139fc1d-78e9-4b81-9e99-0bd0508d1d57</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5588297e-e622-43db-a809-fe53de3c19d5'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Minutes" orderWithinParamSet="4">
+              <Documentation xsi:type="SimpleText">Minute 0..59 (UTC), e.g. wired from the Controller node's RTC.MINUTES</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ffdeca60-897f-41c1-9829-9449b8c397e0</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5588297e-e622-43db-a809-fe53de3c19d5'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Seconds" orderWithinParamSet="5">
+              <Documentation xsi:type="SimpleText">Second 0..59 (UTC), e.g. wired from the Controller node's RTC.SECONDS</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>49549d0e-109a-4327-92af-79f50c08e2e1</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'5588297e-e622-43db-a809-fe53de3c19d5'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="LocalRtc" orderWithinParamSet="6">
+              <Documentation xsi:type="SimpleText">Wall-clock date/time converted to Central European local time (CET/CEST), ready to feed FB_PutCP56Time2a / IEC104_Server</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0c131438-ca93-490b-9abe-53f84c1d5945</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_RTC</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="IsDst" orderWithinParamSet="7">
+              <Documentation xsi:type="SimpleText">TRUE while daylight saving (CEST, UTC+2) is in effect; FALSE for standard time (CET, UTC+1)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>76074be5-3926-4b00-9e9f-828b4c3a63c7</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <TempVars>
+            <Variable name="Y">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>86f08054-c225-45f7-920e-991b90fe03d5</Id>
+                  <SortOrder>0</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>DINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="YTerm">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f2c6a7df-9b18-46b5-bd80-99d478fbc039</Id>
+                  <SortOrder>1</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>DINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DowMar">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fce4035b-c1d4-475c-aa55-5fd8cfb6c5cc</Id>
+                  <SortOrder>2</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DowOct">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>98c50c2e-f840-4910-8ab8-602a003f7ed3</Id>
+                  <SortOrder>3</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="LastSunMar">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b5510f4b-902f-446d-a765-6c4054afdf38</Id>
+                  <SortOrder>4</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="LastSunOct">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ae66271e-1ced-450f-9bb2-d1b43cfe76c7</Id>
+                  <SortOrder>5</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Offset">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6e069ffb-4aaf-4c6c-a876-548e25cb9249</Id>
+                  <SortOrder>6</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="NewHours">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2ec19eed-fecb-46dd-992f-f5535e22ee5e</Id>
+                  <SortOrder>7</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="NewDay">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>76a884ee-c94d-4c09-96b1-33f816c83ed0</Id>
+                  <SortOrder>8</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="NewMonth">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6b52e325-7c82-4ce5-8a57-cd870b2d1afc</Id>
+                  <SortOrder>9</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="NewYear">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>852dde2e-8079-4c4c-a586-fe7a8116d760</Id>
+                  <SortOrder>10</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="IsLeap">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>22b867b8-4e37-4c6a-982e-02f5bc08ca8d</Id>
+                  <SortOrder>11</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DaysInMonth">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>25ebc981-d9eb-4039-9212-4eaaa236fcdc</Id>
+                  <SortOrder>12</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'4cd95c8b-3f9f-49d7-b815-ee620296fcd1'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>USINT</TypeName>
+              </Type>
+            </Variable>
+        </TempVars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* EU rule (Directive 2000/84/EC): CEST (UTC+2) runs from the last Sunday of
+   March 01:00 UTC to the last Sunday of October 01:00 UTC; otherwise CET (UTC+1).
+   Day-of-week (0=Sunday) via Sakamoto's algorithm locates each year's last Sunday. *)
+Y := TO_DINT(Year);
+YTerm := Y + Y / 4 - Y / 100 + Y / 400;
+DowMar := TO_USINT((YTerm + 2 + 31) MOD 7);
+DowOct := TO_USINT((YTerm + 6 + 31) MOD 7);
+LastSunMar := 31 - USINT#DowMar;
+LastSunOct := 31 - USINT#DowOct;
+
+IsDst := FALSE;
+IF (Month &gt; 3) AND (Month &lt; 10) THEN
+    IsDst := TRUE;
+ELSIF Month = 3 THEN
+    IF (Day &gt; LastSunMar) OR ((Day = LastSunMar) AND (Hours &gt;= 1)) THEN
+        IsDst := TRUE;
+    END_IF;
+ELSIF Month = 10 THEN
+    IF (Day &lt; LastSunOct) OR ((Day = LastSunOct) AND (Hours &lt; 1)) THEN
+        IsDst := TRUE;
+    END_IF;
+END_IF;
+
+IF IsDst THEN
+    Offset := 2; (* CEST *)
+ELSE
+    Offset := 1; (* CET *)
+END_IF;
+
+NewHours := Hours + Offset;
+NewDay := Day;
+NewMonth := Month;
+NewYear := Year;
+IF NewHours &gt;= 24 THEN
+    NewHours := NewHours - USINT#24;
+    NewDay := NewDay + USINT#1;
+    IsLeap := ((NewYear MOD 4 = 0) AND (NewYear MOD 100 &lt;&gt; 0)) OR (NewYear MOD 400 = 0);
+    CASE NewMonth OF
+        1, 3, 5, 7, 8, 10, 12: DaysInMonth := 31;
+        4, 6, 9, 11:           DaysInMonth := 30;
+        2:                     IF IsLeap THEN DaysInMonth := 29; ELSE DaysInMonth := 28; END_IF;
+    ELSE
+        DaysInMonth := 31;
+    END_CASE;
+    IF NewDay &gt; DaysInMonth THEN
+        NewDay := 1;
+        NewMonth := NewMonth + USINT#1;
+        IF NewMonth &gt; 12 THEN
+            NewMonth := 1;
+            NewYear := NewYear + 1;
+        END_IF;
+    END_IF;
+END_IF;
+
+LocalRtc.Hours   := NewHours;
+LocalRtc.Minutes := Minutes;
+LocalRtc.Seconds := Seconds;
+LocalRtc.Day     := NewDay;
+LocalRtc.Month   := NewMonth;
+LocalRtc.Year    := NewYear;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+    </GlobalNamespace>
+  </Types>
+  <Instances />
+</Project>

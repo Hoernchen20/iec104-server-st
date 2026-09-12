@@ -1,0 +1,18 @@
+# Claude Code local settings (personal, machine-specific)
+.claude/settings.local.json
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+
+# PLCnext Engineer build/temp output
+*.tmp
+*.bak
+*.log

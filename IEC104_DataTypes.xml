@@ -1,0 +1,627 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="www.iec.ch/public/TC65SC65BWG7TF10 IEC61131_10_Ed1_0.xsd" schemaVersion="1.0" xmlns="www.iec.ch/public/TC65SC65BWG7TF10">
+  <FileHeader companyName="PHOENIX CONTACT GmbH &amp; Co. KG" companyURL="https://www.phoenixcontact.com" productName="PLCnext Engineer" productVersion="2026.0.1" productRelease="ebb4583c796a07b573ef941c05b72dc9069699b7">
+    <AddData>
+      <Data name="fileHeaderData" handleUnknown="preserve">
+        <FileHeaderData>
+          <ExportKind>Simple</ExportKind>
+        </FileHeaderData>
+      </Data>
+    </AddData>
+  </FileHeader>
+  <ContentHeader name="IEC104_DataTypes" version="1.0" creationDateTime="2026-08-04T00:00:00" modificationDateTime="2026-08-04T00:00:00">
+    <CoordinateInfo>
+      <FbdScaling x="5" y="4" />
+      <LdScaling x="5" y="4" />
+      <SfcScaling x="5" y="4" />
+    </CoordinateInfo>
+  </ContentHeader>
+  <Types>
+    <GlobalNamespace>
+      <DataTypeDecl name="IEC104_IP_STRING">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="DirectlyDerivedTypeSpec">
+          <BaseType>
+            <TypeName>STRING[15]</TypeName>
+          </BaseType>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_BYTE_APDU_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>BYTE</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="254" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_BYTE_RXBUF_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>BYTE</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="2047" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_SP_INFO">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Process value of the single point</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+          <Member name="Invalid">
+            <Documentation xsi:type="SimpleText">Quality: TRUE = value is invalid (IEC104 IV bit)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_DP_INFO">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Double point state: 0=Intermediate,1=Off,2=On,3=Indeterminate (IEC104 DPI)</Documentation>
+            <Type>
+              <TypeName>BYTE</TypeName>
+            </Type>
+          </Member>
+          <Member name="Invalid">
+            <Documentation xsi:type="SimpleText">Quality: TRUE = value is invalid (IEC104 IV bit)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_MV_INFO">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Measured value (IEEE 754 single precision)</Documentation>
+            <Type>
+              <TypeName>REAL</TypeName>
+            </Type>
+          </Member>
+          <Member name="Invalid">
+            <Documentation xsi:type="SimpleText">Quality: TRUE = value is invalid (IEC104 IV bit)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+          <Member name="Overflow">
+            <Documentation xsi:type="SimpleText">Quality: TRUE = value is out of a valid measurement range (IEC104 OV bit)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_RTC">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Hours">
+            <Documentation xsi:type="SimpleText">Wall-clock hour (0..23), e.g. wired from the Controller node's RTC.HOURS</Documentation>
+            <Type>
+              <TypeName>USINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Minutes">
+            <Documentation xsi:type="SimpleText">Wall-clock minute (0..59), e.g. wired from the Controller node's RTC.MINUTES</Documentation>
+            <Type>
+              <TypeName>USINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Seconds">
+            <Documentation xsi:type="SimpleText">Wall-clock second (0..59), e.g. wired from the Controller node's RTC.SECONDS</Documentation>
+            <Type>
+              <TypeName>USINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Day">
+            <Documentation xsi:type="SimpleText">Day of month (1..31), e.g. wired from the Controller node's RTC.DAY</Documentation>
+            <Type>
+              <TypeName>USINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Month">
+            <Documentation xsi:type="SimpleText">Month (1..12), e.g. wired from the Controller node's RTC.MONTH</Documentation>
+            <Type>
+              <TypeName>USINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Year">
+            <Documentation xsi:type="SimpleText">Full year (e.g. 2026), e.g. wired from the Controller node's RTC.YEAR</Documentation>
+            <Type>
+              <TypeName>UINT</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_IT_INFO">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Integrated total / binary counter reading</Documentation>
+            <Type>
+              <TypeName>DINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Invalid">
+            <Documentation xsi:type="SimpleText">Quality: TRUE = value is invalid (IEC104 IV bit)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_SC_CMD">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Commanded state (IEC104 SCS). Applied directly on reception (no select/execute); for QU=short/long pulse, held for ShortPulseDuration_ms/LongPulseDuration_ms and then auto-reset to FALSE</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_DC_CMD">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Commanded state: 0=Intermediate,1=Off,2=On,3=Indeterminate (IEC104 DCS). Applied directly on reception (no select/execute); for QU=short/long pulse, held for ShortPulseDuration_ms/LongPulseDuration_ms and then auto-reset to 0 (Intermediate)</Documentation>
+            <Type>
+              <TypeName>BYTE</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_SP_CMD">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Value">
+            <Documentation xsi:type="SimpleText">Commanded setpoint value. Applied directly on reception (no select/execute)</Documentation>
+            <Type>
+              <TypeName>REAL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_WHITELIST_ENTRY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="IPAddress">
+            <Documentation xsi:type="SimpleText">Allowed client IPv4 address, dotted decimal. Empty = unused slot</Documentation>
+            <Type>
+              <TypeName>IEC104_IP_STRING</TypeName>
+            </Type>
+          </Member>
+          <Member name="Enabled">
+            <Documentation xsi:type="SimpleText">TRUE = this entry is active and allowed to connect</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_CONNECTION_STATUS">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Connected">
+            <Documentation xsi:type="SimpleText">TRUE = a whitelisted client has an open TCP connection on this slot, regardless of STARTDT/STOPDT state. See Started for data-transfer readiness and Active for redundancy-group selection.</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+          <Member name="Started">
+            <Documentation xsi:type="SimpleText">TRUE = STARTDT has completed and this connection is in the data-transfer state (goes FALSE again on STOPDT, without dropping Connected). Drives redundancy arbitration.</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+          <Member name="Active">
+            <Documentation xsi:type="SimpleText">TRUE = this connection is the redundancy-group Active connection (receives cyclic/spontaneous data)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+          <Member name="PeerIP">
+            <Documentation xsi:type="SimpleText">IP address of the connected client</Documentation>
+            <Type>
+              <TypeName>IEC104_IP_STRING</TypeName>
+            </Type>
+          </Member>
+          <Member name="LastError">
+            <Documentation xsi:type="SimpleText">Diagnostic status/error code of the underlying socket (see TLS_SOCKET_2/TLS_SEND_2/TLS_RECEIVE_2 STATUS)</Documentation>
+            <Type>
+              <TypeName>WORD</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_TX_FRAME">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Length">
+            <Documentation xsi:type="SimpleText">Number of valid ASDU payload bytes in Data (APCI header not included)</Documentation>
+            <Type>
+              <TypeName>UINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="Data">
+            <Documentation xsi:type="SimpleText">ASDU payload bytes (TypeId..objects), APCI header is added at send time</Documentation>
+            <Type>
+              <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_SP_INFO_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_SP_INFO</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="49" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_DP_INFO_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_DP_INFO</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="49" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_MV_INFO_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_MV_INFO</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="49" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_IT_INFO_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_IT_INFO</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="9" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_SC_CMD_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_SC_CMD</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_DC_CMD_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_DC_CMD</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_SP_CMD_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_SP_CMD</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_WHITELIST_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_WHITELIST_ENTRY</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="7" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_CONNSTATUS_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_CONNECTION_STATUS</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="1" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_TX_QUEUE_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_TX_FRAME</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="127" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_UINT_ARRAY_50">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>UINT</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="49" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_UDINT_ARRAY_20">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>UDINT</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_REAL_ARRAY_20">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>REAL</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_BYTE_ARRAY_20">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>BYTE</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_BOOL_ARRAY_20">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>BOOL</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_ULINT_ARRAY_20">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>ULINT</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="19" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+    </GlobalNamespace>
+  </Types>
+  <Instances />
+</Project>

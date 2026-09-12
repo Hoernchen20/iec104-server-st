@@ -1,0 +1,1968 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="www.iec.ch/public/TC65SC65BWG7TF10 IEC61131_10_Ed1_0.xsd" schemaVersion="1.0" xmlns="www.iec.ch/public/TC65SC65BWG7TF10">
+  <FileHeader companyName="PHOENIX CONTACT GmbH &amp; Co. KG" companyURL="https://www.phoenixcontact.com" productName="PLCnext Engineer" productVersion="2026.0.1" productRelease="ebb4583c796a07b573ef941c05b72dc9069699b7">
+    <AddData>
+      <Data name="fileHeaderData" handleUnknown="preserve">
+        <FileHeaderData>
+          <ExportKind>Simple</ExportKind>
+        </FileHeaderData>
+      </Data>
+    </AddData>
+  </FileHeader>
+  <ContentHeader name="IEC104_Connection" version="1.0" creationDateTime="2026-08-04T00:00:00" modificationDateTime="2026-08-04T00:00:00">
+    <CoordinateInfo>
+      <FbdScaling x="5" y="4" />
+      <LdScaling x="5" y="4" />
+      <SfcScaling x="5" y="4" />
+    </CoordinateInfo>
+  </ContentHeader>
+  <Types>
+    <GlobalNamespace>
+      <FunctionBlock name="IEC104_Connection">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>3b283885-56d6-46b6-bd1c-43117589d7a1</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>70abba0d-907b-4aa9-99c4-645988f04cf3</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>049419a0-ba87-41ba-83b5-f546ed23219d</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="35110b6e-10ca-4fae-b6d8-34a96b5024f3" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="12c66475-e7cb-4696-963c-c3b0f50fd098" />
+              <VariableGroup name="Output" id="f1491069-5011-4f42-83cd-5dc2c7da33ed" />
+              <VariableGroup name="" id="8452834e-9b72-40d7-be21-c61abf5a9050" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InputVars>
+            <Variable name="BindIP" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">Local IP to listen on; empty = all adapters</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c3f6d6f7-dbb0-4428-bc33-df7ed63ea492</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_IP_STRING</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="''" />
+              </InitialValue>
+            </Variable>
+            <Variable name="BindPort" orderWithinParamSet="1">
+              <Documentation xsi:type="SimpleText">TCP listen port</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d39d27f7-5d1c-4998-b8ad-757df30a7ea0</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="2404" />
+              </InitialValue>
+            </Variable>
+            <Variable name="Whitelist" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">Allowed client IPv4 addresses</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>cad08e3d-98c9-47a4-b92e-8135c9c712f0</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_WHITELIST_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="T1_ms" orderWithinParamSet="3">
+              <Documentation xsi:type="SimpleText">t1: max time to wait for an acknowledgement (ms)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>48e34c29-2242-4108-8fa2-3880466f5eff</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="15000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="T2_ms" orderWithinParamSet="4">
+              <Documentation xsi:type="SimpleText">t2: max time before a lone S-frame ack is sent (ms)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a97d1856-207e-4e53-b0f6-cca6f5fcf188</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="10000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="T3_ms" orderWithinParamSet="5">
+              <Documentation xsi:type="SimpleText">t3: max idle time before a TESTFR is sent (ms)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0200f7a3-5b87-495a-a340-a3306fbcbb48</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="20000" />
+              </InitialValue>
+            </Variable>
+            <Variable name="K" orderWithinParamSet="6">
+              <Documentation xsi:type="SimpleText">Max number of unacknowledged outstanding I-frames</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bb229f20-ce7a-45cb-bfb1-eaf1da9c4989</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="12" />
+              </InitialValue>
+            </Variable>
+            <Variable name="W" orderWithinParamSet="7">
+              <Documentation xsi:type="SimpleText">Latest acknowledge after receiving W I-frames</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0700ec8c-9430-4285-a0e8-2bc7e063193c</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="8" />
+              </InitialValue>
+            </Variable>
+            <Variable name="SetActive" orderWithinParamSet="8">
+              <Documentation xsi:type="SimpleText">Set by IEC104_Server: TRUE if this is the redundancy-group Active connection</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3909632e-f967-4d73-845a-566d0d4b99fa</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Submit_REQ" orderWithinParamSet="9">
+              <Documentation xsi:type="SimpleText">Rising edge: enqueue Submit_Data as an outgoing ASDU (I-frame)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7aeb086a-d561-46ac-95bf-a9bf3ef32542</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Submit_Len" orderWithinParamSet="10">
+              <Documentation xsi:type="SimpleText">Number of valid bytes in Submit_Data</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>048e055e-b3fb-4d14-9dcf-cfe82bc74c7b</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Submit_Data" orderWithinParamSet="11">
+              <Documentation xsi:type="SimpleText">ASDU bytes to send (TypeId..objects), APCI header added internally</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>31e91c03-70a4-4fb5-8fb4-80ce1a241a6f</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+          <OutputVars>
+            <Variable name="Status" orderWithinParamSet="12">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bbd5f898-5873-4b1e-b9b2-e8ecde236aeb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f1491069-5011-4f42-83cd-5dc2c7da33ed'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_CONNECTION_STATUS</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Submit_Busy" orderWithinParamSet="13">
+              <Documentation xsi:type="SimpleText">TRUE = cannot accept a submission right now (not started / queue full / k-window full)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f729acd7-825d-462a-8239-28a885b36b6f</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f1491069-5011-4f42-83cd-5dc2c7da33ed'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Submit_Done" orderWithinParamSet="14">
+              <Documentation xsi:type="SimpleText">Pulsed TRUE for one cycle when Submit_Data was accepted into the send queue</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2593f5dd-a83c-4622-8045-80fa558cec5e</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f1491069-5011-4f42-83cd-5dc2c7da33ed'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Rx_NDR" orderWithinParamSet="15">
+              <Documentation xsi:type="SimpleText">Pulsed TRUE for one cycle when a new ASDU is available in Rx_Data</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ec05e975-05f3-42a2-a9e9-7208d6f056eb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f1491069-5011-4f42-83cd-5dc2c7da33ed'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Rx_Len" orderWithinParamSet="16">
+              <Documentation xsi:type="SimpleText">Number of valid bytes in Rx_Data</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>60944a20-4c1c-4410-9898-820e99a5a86c</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f1491069-5011-4f42-83cd-5dc2c7da33ed'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Rx_Data" orderWithinParamSet="17">
+              <Documentation xsi:type="SimpleText">Received ASDU bytes (TypeId..objects), APCI header already stripped</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f8fa1a7c-0d74-466e-a261-df1fa89997af</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'f1491069-5011-4f42-83cd-5dc2c7da33ed'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+          </OutputVars>
+        </Parameters>
+        <Vars accessSpecifier="private">
+            <Variable name="Socket">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6dda1add-d5d4-44c3-9274-ecfeb3e26db9</Id>
+                  <SortOrder>18</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>TLS_SOCKET_2</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Snd">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>55f39b62-d5b1-46fe-b033-83c0f135e4fd</Id>
+                  <SortOrder>19</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>TLS_SEND_2</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Rcv">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>31bbaadd-1d4d-4e03-8b49-098f75b26f2d</Id>
+                  <SortOrder>20</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>TLS_RECEIVE_2</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TlsInfo">
+              <Documentation xsi:type="SimpleText">Unused: plain TCP only (START_TLS := FALSE)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d00d9cb7-f3b6-4637-9237-e9bd3d42c30f</Id>
+                  <SortOrder>21</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ConnectInfo</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RxBuf">
+              <Documentation xsi:type="SimpleText">TCP byte-stream reassembly buffer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>db1d5e76-550d-406b-861a-025284ed2501</Id>
+                  <SortOrder>22</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_RXBUF_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RxBufLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1997f25e-c8be-4056-a6f8-7a01df5b43d3</Id>
+                  <SortOrder>23</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RxChunk">
+              <Documentation xsi:type="SimpleText">Scratch buffer for one TLS_RECEIVE_2 call</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9a8b29ad-8378-47ba-8864-12af143692bf</Id>
+                  <SortOrder>24</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_RXBUF_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RxChunkLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>02e1d871-7e37-4135-aa77-8072cd583f16</Id>
+                  <SortOrder>25</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UDINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RxFrame">
+              <Documentation xsi:type="SimpleText">Scratch: one extracted complete APDU frame</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>cf824dce-6ac4-4816-aa7d-e404de9cd3a7</Id>
+                  <SortOrder>26</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SrcIp">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c9d23d3a-1ea4-411d-beb7-76d80cc2d9d3</Id>
+                  <SortOrder>27</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>STRING[15]</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SrcPort">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>5bd3b599-1016-4d39-b2e4-de7e9858218d</Id>
+                  <SortOrder>28</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxQueue">
+              <Documentation xsi:type="SimpleText">Outgoing frame FIFO (fully framed: APCI header + content)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1354071b-8186-4226-bd76-b66f587a0e44</Id>
+                  <SortOrder>29</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_TX_QUEUE_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxHead">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>9e244780-c7ea-44e3-bd83-382a9b57b1a7</Id>
+                  <SortOrder>30</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxTail">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3a06eb82-2beb-4bf9-aef1-7429a811ff45</Id>
+                  <SortOrder>31</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxCount">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2ca25f2f-d438-4686-bd27-7ba1d68c6b4f</Id>
+                  <SortOrder>32</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxFrame">
+              <Documentation xsi:type="SimpleText">Scratch: frame currently being handed to TLS_SEND_2</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>287fc169-7249-4a54-aa34-03075d6eb7ba</Id>
+                  <SortOrder>33</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxFrameLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0bda3177-02d5-44f1-bfb4-d8f123e92429</Id>
+                  <SortOrder>34</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxInFlight">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>94c4fbf5-8ce9-4bcf-930d-9ffc227e8abe</Id>
+                  <SortOrder>35</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SendReqPulse">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b8bf4ff9-ad09-466c-a1c3-63f80bf85890</Id>
+                  <SortOrder>36</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SubmitReqPrev">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>75ec8f41-4615-4af7-a6e9-0eabbc42d636</Id>
+                  <SortOrder>37</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Vs">
+              <Documentation xsi:type="SimpleText">Send sequence number V(S)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>577fbd19-0da4-41e4-82a4-d82d1f8e7e30</Id>
+                  <SortOrder>38</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Vr">
+              <Documentation xsi:type="SimpleText">Receive sequence number V(R)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d225e0fe-4782-4e70-b999-20a4fe3c7c85</Id>
+                  <SortOrder>39</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="UnackedSent">
+              <Documentation xsi:type="SimpleText">Number of I-frames sent but not yet acknowledged by the peer</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>0bc29d7f-4c41-4c18-afb2-a3a2731f9045</Id>
+                  <SortOrder>40</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="UnackedRecv">
+              <Documentation xsi:type="SimpleText">Number of I-frames received but not yet acknowledged by us</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a733e656-d058-47ef-b907-e9ed5cdb77a9</Id>
+                  <SortOrder>41</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="AckedNr">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2fb8b0e8-a474-46cb-81a3-602446e037ca</Id>
+                  <SortOrder>42</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RecvNs">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>90090f5c-c952-4149-9035-0c9ede81d7cf</Id>
+                  <SortOrder>43</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ConnState">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d80377eb-1b7b-4d6d-a101-93196dd38852</Id>
+                  <SortOrder>44</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SocketWasActive">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8dcfa47c-2b64-4f1d-bc52-b12df2160125</Id>
+                  <SortOrder>45</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="WhitelistChecked">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fe89a900-219a-4eb6-aa7d-197849cdb069</Id>
+                  <SortOrder>46</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="WhitelistOk">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>5515a2b5-f8e2-48ff-8244-a3b41254d51f</Id>
+                  <SortOrder>47</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RejectPending">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>48f58fe4-d587-4bd0-bd40-49b9e8063e8a</Id>
+                  <SortOrder>48</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="CloseRequested">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>cc9aa715-a77c-4117-9a5e-613b31936870</Id>
+                  <SortOrder>49</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SocketActivate">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>981893a7-ff23-4e57-9903-332856bca734</Id>
+                  <SortOrder>50</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="TRUE" />
+              </InitialValue>
+            </Variable>
+            <Variable name="WaitTestFrCon">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fedba541-9410-4005-b5f2-0daf30746f2b</Id>
+                  <SortOrder>51</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Now">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3c23cc8e-cf04-482d-a862-f14521a840e6</Id>
+                  <SortOrder>52</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="LastActivity">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>d87ed194-bfb5-4078-8249-9e605d5f743d</Id>
+                  <SortOrder>53</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="T1Deadline">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>02199e9d-0651-44a7-8375-55d70f179c99</Id>
+                  <SortOrder>54</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="T1Running">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c7c6fecc-addc-4b91-bff2-91008829f215</Id>
+                  <SortOrder>55</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="T2Deadline">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3d506dd3-0724-496f-be6f-9c91fa3cc496</Id>
+                  <SortOrder>56</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="T2Running">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>30ecbfc2-2730-4ba5-a8ba-3609f549c672</Id>
+                  <SortOrder>57</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="i">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4f4cb34b-8352-4b43-b471-6275ca5d1bc0</Id>
+                  <SortOrder>58</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FrameLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>41fd9e51-0168-4252-a4c5-cbfa4611f6a6</Id>
+                  <SortOrder>59</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FrameType">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>5e90f811-3f7f-4be2-90e9-7f05053079d6</Id>
+                  <SortOrder>60</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="IFrameDeliveredThisCycle">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>07ba8040-fea0-4d7b-80b9-a4f42edf9cd2</Id>
+                  <SortOrder>61</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbBuildIFrameHeader">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3c9d5e2a-8b0f-4a7d-9c1e-2f6a8d0b4c11</Id>
+                  <SortOrder>62</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_BuildIFrameHeader</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbBuildSFrame">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3c9d5e2a-8b0f-4a7d-9c1e-2f6a8d0b4c12</Id>
+                  <SortOrder>63</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_BuildSFrame</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="FbBuildUFrame">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3c9d5e2a-8b0f-4a7d-9c1e-2f6a8d0b4c13</Id>
+                  <SortOrder>64</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_BuildUFrame</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="TxSendDeadline">
+              <Documentation xsi:type="SimpleText">Watchdog: if TLS_SEND_2 never signals DONE/ERROR for the in-flight frame within T1, force a reconnect instead of wedging the link forever</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7f1e6b3d-4a2c-4e9f-8b0a-9c3d5e7f1a2b</Id>
+                  <SortOrder>65</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RcvEnable">
+              <Documentation xsi:type="SimpleText">EN_R fed to TLS_RECEIVE_2. Deliberately routed through a one-scan-low re-arm pulse instead of tying it straight to Socket.ACTIVE (see RcvRearmLow)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1a2b3c4d-5e6f-4708-9a1b-2c3d4e5f6a7b</Id>
+                  <SortOrder>66</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RcvRearmLow">
+              <Documentation xsi:type="SimpleText">One-shot: forces EN_R low for exactly one scan right after a complete frame has been fully drained from RxBuf, so the next rising edge freshly re-arms TLS_RECEIVE_2 for the next frame instead of relying on it to keep delivering NDR pulses indefinitely on a continuously-held EN_R</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2b3c4d5e-6f70-4819-ab2c-3d4e5f6a7b8c</Id>
+                  <SortOrder>67</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RxBufLenAtSectionStart">
+              <Documentation xsi:type="SimpleText">RxBufLen snapshot taken before frame extraction, used to detect the "buffer went from non-empty to fully drained" edge that triggers RcvRearmLow</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3c4d5e6f-7081-492a-bc3d-4e5f6a7b8c9d</Id>
+                  <SortOrder>68</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+        </Vars>
+        <Vars constant="true" accessSpecifier="private">
+            <Variable name="CONNSTATE_LISTENING">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>430b71dd-f49e-4f5f-bc23-3d19e1fdad21</Id>
+                  <SortOrder>62</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="0" />
+              </InitialValue>
+            </Variable>
+            <Variable name="CONNSTATE_CHECKING">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>958c9035-6c37-46f6-93fe-20d8364d9a8e</Id>
+                  <SortOrder>63</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="1" />
+              </InitialValue>
+            </Variable>
+            <Variable name="CONNSTATE_STOPPED">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>29691415-7459-479e-8a26-dd4035614d41</Id>
+                  <SortOrder>64</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="2" />
+              </InitialValue>
+            </Variable>
+            <Variable name="CONNSTATE_STARTED">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>b7c5c446-4c36-4a63-b0fd-738d443f316a</Id>
+                  <SortOrder>65</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="3" />
+              </InitialValue>
+            </Variable>
+            <Variable name="UF_STARTDT_ACT">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ef3790e6-b20b-464c-9c09-d9280c5822db</Id>
+                  <SortOrder>66</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#07" />
+              </InitialValue>
+            </Variable>
+            <Variable name="UF_STARTDT_CON">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4904f82e-d3b2-446c-b393-75389093124d</Id>
+                  <SortOrder>67</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#0B" />
+              </InitialValue>
+            </Variable>
+            <Variable name="UF_STOPDT_ACT">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>794f0257-8821-460f-8f55-15c2e44391e7</Id>
+                  <SortOrder>68</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#13" />
+              </InitialValue>
+            </Variable>
+            <Variable name="UF_STOPDT_CON">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>1b891d7d-dc04-4a1d-bd1e-e55371a0b470</Id>
+                  <SortOrder>69</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#23" />
+              </InitialValue>
+            </Variable>
+            <Variable name="UF_TESTFR_ACT">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>68598ef5-ca40-4650-8e3f-d42617092a18</Id>
+                  <SortOrder>70</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#43" />
+              </InitialValue>
+            </Variable>
+            <Variable name="UF_TESTFR_CON">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a1d4ad71-479f-4d6d-a63d-ff199b917b9a</Id>
+                  <SortOrder>71</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16#83" />
+              </InitialValue>
+            </Variable>
+        </Vars>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* =====================================================================
+   IEC104_Connection -- one redundancy-group TCP connection slot.
+   Owns one TLS_SOCKET_2 (server mode, plain TCP), performs whitelist
+   enforcement, APCI (U/S/I-frame) framing, sequence-number and
+   t1/t2/t3/k/w flow control. Carries only raw ASDU bytes in/out --
+   no knowledge of point types (SP/DP/MV/IT) lives here.
+   ===================================================================== *)
+
+Now := GET_MICROSECONDS(TRUE);
+IFrameDeliveredThisCycle := FALSE;
+Submit_Done := FALSE;
+(* Rx_NDR is documented as "pulsed TRUE for one cycle" but was never
+   reset -- once any I-frame was delivered it latched TRUE forever,
+   causing IEC104_Server to re-parse the same stale Rx_Data as a brand
+   new request on every subsequent scan (e.g. re-forcing GiState1 back
+   to its initial state indefinitely instead of letting it advance). *)
+Rx_NDR := FALSE;
+
+(* ------------------------------------------------------------------
+   1) Socket lifecycle: (re)listen, detect new connection, force-close
+      on whitelist rejection or protocol failure (t1 timeout / seq error)
+   ------------------------------------------------------------------ *)
+IF RejectPending OR CloseRequested THEN
+    SocketActivate := FALSE;
+    IF NOT Socket.ACTIVE AND NOT Socket.BUSY THEN
+        ConnState := CONNSTATE_LISTENING;
+        WhitelistChecked := FALSE;
+        WhitelistOk := FALSE;
+        RxBufLen := 0;
+        TxHead := 0; TxTail := 0; TxCount := 0;
+        Vs := 0; Vr := 0; UnackedSent := 0; UnackedRecv := 0;
+        T1Running := FALSE; T2Running := FALSE; WaitTestFrCon := FALSE;
+        TxInFlight := FALSE; SendReqPulse := FALSE;
+        RcvRearmLow := FALSE;
+        RejectPending := FALSE; CloseRequested := FALSE;
+        SocketActivate := TRUE;
+    END_IF;
+ELSE
+    SocketActivate := TRUE;
+END_IF;
+
+Socket(
+    ACTIVATE    := SocketActivate,
+    IS_SRV      := TRUE,
+    BIND_IP     := BindIP,
+    BIND_PORT   := BindPort,
+    DEST_IP     := '',
+    DEST_PORT   := 0,
+    CONNECT_INFO:= TlsInfo,
+    START_TLS   := FALSE,
+    OPTIONS     := '');
+
+IF Socket.ACTIVE AND NOT SocketWasActive THEN
+    (* fresh client just connected -- reset per-connection protocol state *)
+    ConnState := CONNSTATE_CHECKING;
+    WhitelistChecked := FALSE;
+    WhitelistOk := FALSE;
+    RxBufLen := 0;
+    TxHead := 0; TxTail := 0; TxCount := 0;
+    Vs := 0; Vr := 0; UnackedSent := 0; UnackedRecv := 0;
+    T1Running := FALSE; T2Running := FALSE; WaitTestFrCon := FALSE;
+    TxInFlight := FALSE; SendReqPulse := FALSE;
+    RcvRearmLow := FALSE;
+    LastActivity := Now;
+END_IF;
+IF NOT Socket.ACTIVE AND SocketWasActive THEN
+    ConnState := CONNSTATE_LISTENING;
+END_IF;
+SocketWasActive := Socket.ACTIVE;
+
+Status.Connected := (ConnState &lt;&gt; CONNSTATE_LISTENING);
+Status.Started := (ConnState = CONNSTATE_STARTED);
+Status.Active := SetActive;
+Status.LastError := Socket.STATUS;
+
+(* ------------------------------------------------------------------
+   2) Receive raw bytes, append to reassembly buffer.
+      EN_R is deliberately NOT tied straight to Socket.ACTIVE: holding it
+      permanently high for the whole connection lifetime has been
+      observed to stop yielding NDR pulses for later frames on this FB
+      family (TLS_RECEIVE_2), even though a single frame right after
+      connect is received fine. RcvRearmLow forces a one-scan-low pulse
+      after every fully-drained frame so each new message gets a fresh
+      rising edge instead of relying on a continuously-held level.
+   ------------------------------------------------------------------ *)
+IF RcvRearmLow THEN
+    RcvEnable := FALSE;
+    RcvRearmLow := FALSE;
+ELSE
+    RcvEnable := Socket.ACTIVE;
+END_IF;
+
+Rcv(
+    EN_R           := RcvEnable,
+    HANDLE         := Socket.HANDLE,
+    EXP_DATA_CNT   := 0,
+    RECEIVE_SECURE := FALSE,
+    DATA           := RxChunk);
+RxChunkLen := Rcv.DATA_CNT;
+SrcIp := Rcv.SOURCE_IP;
+SrcPort := Rcv.SOURCE_PORT;
+
+IF Rcv.NDR THEN
+    IF NOT WhitelistChecked THEN
+        WhitelistChecked := TRUE;
+        Status.PeerIP := SrcIp;
+        WhitelistOk := FALSE;
+        FOR i := 0 TO 7 DO
+            IF Whitelist[i].Enabled AND (Whitelist[i].IPAddress = SrcIp) THEN
+                WhitelistOk := TRUE;
+            END_IF;
+        END_FOR;
+        IF NOT WhitelistOk THEN
+            RejectPending := TRUE;
+        END_IF;
+    END_IF;
+
+    IF WhitelistOk AND (RxChunkLen &gt; 0) THEN
+        FOR i := 0 TO TO_UINT(RxChunkLen) - 1 DO
+            IF RxBufLen &lt; 2048 THEN
+                RxBuf[RxBufLen] := RxChunk[i];
+                RxBufLen := RxBufLen + 1;
+            END_IF;
+        END_FOR;
+        LastActivity := Now;
+    END_IF;
+END_IF;
+
+IF (RxBufLen &gt; 0) AND (RxBuf[0] &lt;&gt; 16#68) THEN
+    (* stream desync -- drop the connection rather than loop forever *)
+    CloseRequested := TRUE;
+    RxBufLen := 0;
+END_IF;
+
+(* ------------------------------------------------------------------
+   3) Extract and process complete APDUs from the reassembly buffer.
+      At most one I-frame is handed to Rx_Data per PLC cycle; U/S
+      frames are always processed immediately since they do not
+      compete for the single Rx_Data slot.
+   ------------------------------------------------------------------ *)
+RxBufLenAtSectionStart := RxBufLen;
+WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
+    FrameLen := TO_UINT(RxBuf[1]) + 2;
+    IF RxBufLen &lt; FrameLen THEN
+        EXIT; (* wait for more bytes *)
+    END_IF;
+
+    FOR i := 0 TO FrameLen - 1 DO
+        RxFrame[i] := RxBuf[i];
+    END_FOR;
+
+    FrameType := F_GetFrameType(RxFrame);
+
+    IF FrameType = 2 THEN
+        (* ---- U-format ---- *)
+        LastActivity := Now;
+        CASE TO_UINT(RxFrame[2]) OF
+        16#07: (* STARTDT act *)
+            ConnState := CONNSTATE_STARTED;
+            (* V(S)/V(R) persist across STOPDT/STARTDT within the same TCP
+               connection per the standard -- only a fresh connect resets
+               them (see CONNSTATE_CHECKING entry above). Resetting them
+               here desyncs the peer's expected sequence numbering. *)
+            UnackedSent := 0; UnackedRecv := 0;
+            T1Running := FALSE; T2Running := FALSE;
+            IF TxCount &lt; 128 THEN
+                FbBuildUFrame(FuncByte := UF_STARTDT_CON, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
+                TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
+            END_IF;
+        16#13: (* STOPDT act *)
+            ConnState := CONNSTATE_STOPPED;
+            (* peer is telling us it's done for now -- stop supervising any
+               pre-STOPDT sends it may never bother to ack; otherwise a stale
+               t1 deadline silently closes the link while idle in STOPDT *)
+            T1Running := FALSE; WaitTestFrCon := FALSE; UnackedSent := 0;
+            IF TxCount &lt; 128 THEN
+                FbBuildUFrame(FuncByte := UF_STOPDT_CON, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
+                TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
+            END_IF;
+        16#43: (* TESTFR act *)
+            IF TxCount &lt; 128 THEN
+                FbBuildUFrame(FuncByte := UF_TESTFR_CON, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
+                TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
+            END_IF;
+        16#83: (* TESTFR con *)
+            WaitTestFrCon := FALSE;
+        ELSE
+            ; (* STARTDT_CON / STOPDT_CON: not expected in server role, ignore *)
+        END_CASE;
+
+        IF RxBufLen &gt; FrameLen THEN
+            FOR i := 0 TO RxBufLen - FrameLen - 1 DO
+                RxBuf[i] := RxBuf[i + FrameLen];
+            END_FOR;
+        END_IF;
+        RxBufLen := RxBufLen - FrameLen;
+
+    ELSIF FrameType = 1 THEN
+        (* ---- S-format: standalone acknowledgement ---- *)
+        LastActivity := Now;
+        AckedNr := F_GetRecvSeq(RxFrame);
+        UnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
+
+        IF RxBufLen &gt; FrameLen THEN
+            FOR i := 0 TO RxBufLen - FrameLen - 1 DO
+                RxBuf[i] := RxBuf[i + FrameLen];
+            END_FOR;
+        END_IF;
+        RxBufLen := RxBufLen - FrameLen;
+
+    ELSE
+        (* ---- I-format: application data ---- *)
+        IF ConnState &lt;&gt; CONNSTATE_STARTED THEN
+            (* protocol violation: I-frame while not in STARTED state -- drop it *)
+            IF RxBufLen &gt; FrameLen THEN
+                FOR i := 0 TO RxBufLen - FrameLen - 1 DO
+                    RxBuf[i] := RxBuf[i + FrameLen];
+                END_FOR;
+            END_IF;
+            RxBufLen := RxBufLen - FrameLen;
+        ELSIF IFrameDeliveredThisCycle THEN
+            EXIT; (* deliver the remaining frame(s) next cycle *)
+        ELSE
+            LastActivity := Now;
+            AckedNr := F_GetRecvSeq(RxFrame);
+            UnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
+            RecvNs := F_GetSendSeq(RxFrame);
+            IF RecvNs &lt;&gt; Vr THEN
+                CloseRequested := TRUE; (* sequence number mismatch *)
+                EXIT;
+            ELSE
+                Vr := TO_UINT((Vr + 1) MOD 32768);
+                UnackedRecv := UnackedRecv + 1;
+                Rx_Len := FrameLen - 6;
+                IF Rx_Len &gt; 0 THEN
+                    FOR i := 0 TO Rx_Len - 1 DO
+                        Rx_Data[i] := RxFrame[i + 6];
+                    END_FOR;
+                END_IF;
+                Rx_NDR := TRUE;
+                IFrameDeliveredThisCycle := TRUE;
+
+                IF RxBufLen &gt; FrameLen THEN
+                    FOR i := 0 TO RxBufLen - FrameLen - 1 DO
+                        RxBuf[i] := RxBuf[i + FrameLen];
+                    END_FOR;
+                END_IF;
+                RxBufLen := RxBufLen - FrameLen;
+            END_IF;
+        END_IF;
+    END_IF;
+END_WHILE;
+
+IF (RxBufLenAtSectionStart &gt; 0) AND (RxBufLen = 0) THEN
+    RcvRearmLow := TRUE; (* fully drained -- re-arm TLS_RECEIVE_2 for the next frame *)
+END_IF;
+
+(* ------------------------------------------------------------------
+   4) t1 / t2 / t3 timers
+   ------------------------------------------------------------------ *)
+IF WaitTestFrCon OR (UnackedSent &gt; 0) THEN
+    IF NOT T1Running THEN
+        T1Running := TRUE;
+        T1Deadline := Now + (TO_ULINT(T1_ms) * 1000);
+    END_IF;
+ELSE
+    T1Running := FALSE;
+END_IF;
+IF T1Running AND (Now &gt; T1Deadline) THEN
+    CloseRequested := TRUE; (* t1 timeout: peer failed to acknowledge in time *)
+END_IF;
+
+IF UnackedRecv &gt; 0 THEN
+    IF NOT T2Running THEN
+        T2Running := TRUE;
+        T2Deadline := Now + (TO_ULINT(T2_ms) * 1000);
+    END_IF;
+ELSE
+    T2Running := FALSE;
+END_IF;
+IF (UnackedRecv &gt;= W) OR (T2Running AND (Now &gt; T2Deadline)) THEN
+    IF (UnackedRecv &gt; 0) AND (TxCount &lt; 128) THEN
+        FbBuildSFrame(Nr := Vr, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildSFrame.FrameLen;
+        TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
+        UnackedRecv := 0;
+        T2Running := FALSE;
+    END_IF;
+END_IF;
+
+IF (ConnState &lt;&gt; CONNSTATE_LISTENING) AND (NOT WaitTestFrCon)
+   AND ((Now - LastActivity) &gt; (TO_ULINT(T3_ms) * 1000)) THEN
+    IF TxCount &lt; 128 THEN
+        FbBuildUFrame(FuncByte := UF_TESTFR_ACT, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
+        TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
+        WaitTestFrCon := TRUE;
+        LastActivity := Now;
+    END_IF;
+END_IF;
+
+(* ------------------------------------------------------------------
+   5) Accept a new outgoing ASDU from IEC104_Server (I-frame submit)
+   ------------------------------------------------------------------ *)
+Submit_Busy := (ConnState &lt;&gt; CONNSTATE_STARTED) OR (TxCount &gt;= 128) OR (UnackedSent &gt;= K);
+(* Level-triggered, not edge-triggered: IEC104_Server drives a fresh
+   Submit_Data/Submit_Len every cycle it has something to send (e.g. each
+   step of a 7-state GI dump, or back-to-back spontaneous changes), often
+   with Submit_REQ staying TRUE across consecutive scans since nothing
+   ever lowers it in between. Requiring a rising edge here silently
+   dropped every submission after the first in any such run. *)
+IF Submit_REQ AND (NOT Submit_Busy) THEN
+    IF Submit_Len &gt; 0 THEN
+        FOR i := 0 TO Submit_Len - 1 DO
+            TxQueue[TxTail].Data[i + 6] := Submit_Data[i];
+        END_FOR;
+    END_IF;
+    FbBuildIFrameHeader(Ns := Vs, Nr := Vr, AsduLen := Submit_Len, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildIFrameHeader.FrameLen;
+    Vs := TO_UINT((Vs + 1) MOD 32768);
+    UnackedSent := UnackedSent + 1;
+    UnackedRecv := 0; T2Running := FALSE;
+    TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
+    LastActivity := Now;
+    Submit_Done := TRUE;
+END_IF;
+
+(* ------------------------------------------------------------------
+   6) Drain the outgoing FIFO through TLS_SEND_2, one frame at a time
+   ------------------------------------------------------------------ *)
+SendReqPulse := FALSE;
+IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE THEN
+    TxFrameLen := TxQueue[TxHead].Length;
+    IF TxFrameLen &gt; 0 THEN
+        FOR i := 0 TO TxFrameLen - 1 DO
+            TxFrame[i] := TxQueue[TxHead].Data[i];
+        END_FOR;
+    END_IF;
+    TxHead := (TxHead + 1) MOD 128;
+    TxCount := TxCount - 1;
+    TxInFlight := TRUE;
+    SendReqPulse := TRUE;
+    TxSendDeadline := Now + 2000000; (* 2s: a real TCP send completes in ms, not seconds *)
+END_IF;
+
+Snd(
+    REQ         := SendReqPulse,
+    HANDLE      := Socket.HANDLE,
+    DATA_CNT    := TO_UDINT(TxFrameLen),
+    SEND_SECURE := FALSE,
+    DATA        := TxFrame);
+
+IF Snd.DONE OR Snd.ERROR THEN
+    TxInFlight := FALSE;
+    IF Snd.ERROR THEN
+        Status.LastError := Snd.STATUS;
+    END_IF;
+ELSIF TxInFlight AND (NOT SendReqPulse) AND (NOT Snd.BUSY) THEN
+    (* Confirmed on the wire: TLS_SEND_2's DONE/ERROR pulse does not
+       reliably fire even after the frame has genuinely been transmitted
+       (capture showed the peer ACK the bytes, yet DONE never came,
+       wedging TxInFlight forever). BUSY dropping back to FALSE is a
+       level signal, not a one-shot pulse that can be missed -- use it
+       as the authoritative "send finished" indicator. Guarded by
+       NOT SendReqPulse so we never sample BUSY on the very same scan
+       we just raised REQ, before the FB has had a chance to go BUSY. *)
+    TxInFlight := FALSE;
+END_IF;
+
+(* watchdog: belt-and-braces in case neither of the above ever clears
+   TxInFlight. If it never does (frame stuck "in flight" forever), the
+   link goes silently deaf -- nothing more is ever transmitted, including
+   TESTFR_CON replies -- until the peer gives up on its own t1 and
+   disconnects. Force a clean reconnect instead of waiting on that. *)
+IF TxInFlight AND (Now &gt; TxSendDeadline) THEN
+    CloseRequested := TRUE;
+END_IF;
+</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
+    </GlobalNamespace>
+  </Types>
+  <Instances />
+</Project>
