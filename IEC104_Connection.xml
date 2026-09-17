@@ -315,6 +315,24 @@
                 <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
               </Type>
             </Variable>
+            <Variable name="Rtc" orderWithinParamSet="18">
+              <Documentation xsi:type="SimpleText">Wall-clock time used to timestamp Status.ErrorLog entries</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a1193783-3e0b-4373-a6ec-691d6e80c47a</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'12c66475-e7cb-4696-963c-c3b0f50fd098'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_RTC</TypeName>
+              </Type>
+            </Variable>
           </InputVars>
           <OutputVars>
             <Variable name="Status" orderWithinParamSet="12">
@@ -1362,6 +1380,25 @@
                 <TypeName>UINT</TypeName>
               </Type>
             </Variable>
+            <Variable name="LogErr">
+              <Documentation xsi:type="SimpleText">Appends one entry to Status.ErrorLog / Status.ErrorLogCount</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>e8f7131d-ea16-4197-94dd-75571a980e30</Id>
+                  <SortOrder>69</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>FB_LogError</TypeName>
+              </Type>
+            </Variable>
         </Vars>
         <Vars constant="true" accessSpecifier="private">
             <Variable name="CONNSTATE_LISTENING">
@@ -1651,6 +1688,11 @@ IF Socket.ACTIVE AND NOT SocketWasActive THEN
 END_IF;
 IF NOT Socket.ACTIVE AND SocketWasActive THEN
     ConnState := CONNSTATE_LISTENING;
+    IF NOT (CloseRequested OR RejectPending) THEN
+        (* socket dropped on its own -- not something we requested above, so
+           the peer (or the network) closed it *)
+        LogErr(Rtc := Rtc, Msg := 'connection closed by remote host', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+    END_IF;
 END_IF;
 SocketWasActive := Socket.ACTIVE;
 
@@ -1697,6 +1739,7 @@ IF Rcv.NDR THEN
             END_IF;
         END_FOR;
         IF NOT WhitelistOk THEN
+            LogErr(Rtc := Rtc, Msg := CONCAT('connection rejected: ', CONCAT(SrcIp, ' not in whitelist')), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
             RejectPending := TRUE;
         END_IF;
     END_IF;
@@ -1714,6 +1757,7 @@ END_IF;
 
 IF (RxBufLen &gt; 0) AND (RxBuf[0] &lt;&gt; 16#68) THEN
     (* stream desync -- drop the connection rather than loop forever *)
+    LogErr(Rtc := Rtc, Msg := 'stream desync: frame does not start with 0x68', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     CloseRequested := TRUE;
     RxBufLen := 0;
 END_IF;
@@ -1812,6 +1856,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
             UnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
             RecvNs := F_GetSendSeq(RxFrame);
             IF RecvNs &lt;&gt; Vr THEN
+                LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('received sequence number is ', TO_STRING(RecvNs)), ' but expected '), TO_STRING(Vr)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
                 CloseRequested := TRUE; (* sequence number mismatch *)
                 EXIT;
             ELSE
@@ -1853,6 +1898,7 @@ ELSE
     T1Running := FALSE;
 END_IF;
 IF T1Running AND (Now &gt; T1Deadline) THEN
+    LogErr(Rtc := Rtc, Msg := 't1 timeout: peer failed to acknowledge in time', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     CloseRequested := TRUE; (* t1 timeout: peer failed to acknowledge in time *)
 END_IF;
 
@@ -1956,6 +2002,7 @@ END_IF;
    TESTFR_CON replies -- until the peer gives up on its own t1 and
    disconnects. Force a clean reconnect instead of waiting on that. *)
 IF TxInFlight AND (Now &gt; TxSendDeadline) THEN
+    LogErr(Rtc := Rtc, Msg := 'send watchdog timeout: TLS_SEND_2 did not complete', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     CloseRequested := TRUE;
 END_IF;
 </ST>

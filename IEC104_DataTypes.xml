@@ -285,6 +285,46 @@
           </Member>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
+      <DataTypeDecl name="IEC104_ERROR_LOG_ENTRY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Timestamp">
+            <Documentation xsi:type="SimpleText">Wall-clock time (from the connection's Rtc input) at which this error was logged</Documentation>
+            <Type>
+              <TypeName>IEC104_RTC</TypeName>
+            </Type>
+          </Member>
+          <Member name="Message">
+            <Documentation xsi:type="SimpleText">Diagnostic text, e.g. "connection closed by remote host" or "received sequence number is 10 but expected 13"</Documentation>
+            <Type>
+              <TypeName>STRING[80]</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
+      <DataTypeDecl name="IEC104_ERROR_LOG_ARRAY">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>IEC104_ERROR_LOG_ENTRY</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="9" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
       <DataTypeDecl name="IEC104_CONNECTION_STATUS">
         <AddData>
           <Data name="worksheetData" handleUnknown="preserve">
@@ -322,6 +362,18 @@
             <Documentation xsi:type="SimpleText">Diagnostic status/error code of the underlying socket (see TLS_SOCKET_2/TLS_SEND_2/TLS_RECEIVE_2 STATUS)</Documentation>
             <Type>
               <TypeName>WORD</TypeName>
+            </Type>
+          </Member>
+          <Member name="ErrorLog">
+            <Documentation xsi:type="SimpleText">Rolling log of the last 10 connection errors on this slot (disconnects, sequence-number mismatches, timeouts, whitelist rejections). Entry N (0-based, counting from the first error ever logged) lives at ErrorLog[N MOD 10]; see ErrorLogCount to find the newest/oldest valid entry.</Documentation>
+            <Type>
+              <TypeName>IEC104_ERROR_LOG_ARRAY</TypeName>
+            </Type>
+          </Member>
+          <Member name="ErrorLogCount">
+            <Documentation xsi:type="SimpleText">Total number of errors logged on this slot since station startup (not capped at 10). The slot that will be overwritten next is ErrorLog[ErrorLogCount MOD 10]; once ErrorLogCount &gt;= 10 the log has rolled and only the most recent 10 entries remain.</Documentation>
+            <Type>
+              <TypeName>UINT</TypeName>
             </Type>
           </Member>
         </UserDefinedTypeSpec>

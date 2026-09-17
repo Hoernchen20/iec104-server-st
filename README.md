@@ -89,7 +89,7 @@ default IOA map and a step-by-step commissioning procedure against WinPP104.
 | Output | Type | Purpose |
 |---|---|---|
 | `SingleCommands` / `DoubleCommands` / `SetpointCommands` | array | command values written by the master, applied directly (no select/execute) |
-| `ConnectionStatus[0..1]` | `IEC104_CONNSTATUS_ARRAY` | per-slot `Connected`/`Started`/`Active`/`PeerIP`/`LastError` |
+| `ConnectionStatus[0..1]` | `IEC104_CONNSTATUS_ARRAY` | per-slot `Connected`/`Started`/`Active`/`PeerIP`/`LastError`, plus a 10-entry rolling `ErrorLog`/`ErrorLogCount` (timestamp + message, e.g. "connection closed by remote host" or "received sequence number is 10 but expected 13") |
 | `Error` | `BOOL` | TRUE if either connection's underlying socket reports a fatal (0xCxxx-class) error |
 
 ## Behavior summary

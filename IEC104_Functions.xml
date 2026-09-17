@@ -1457,6 +1457,160 @@ FrameLen := 6;</ST>
           </BodyContent>
         </MainBody>
       </FunctionBlock>
+      <FunctionBlock name="FB_LogError">
+        <AddData>
+          <Data name="pouData" handleUnknown="preserve">
+            <PouData>
+              <ContentNode name="Metadata.meta" nodeType="MetadataDocument" displayName="Metadata">
+                <Xml xmlns="">
+                  <Metadata>
+                    <FolderType>PouFolder</FolderType>
+                    <ContentType>FunctionBlock</ContentType>
+                    <Kind>FunctionBlock</Kind>
+                    <Usings></Usings>
+                    <Id>44afbab9-85a6-4707-8514-1a7ffc46c41c</Id>
+                    <ItemGroup>
+                      <VariableWorksheet>
+                        <Id>8f052486-f025-44eb-be0e-ccc9ac7d300e</Id>
+                      </VariableWorksheet>
+                      <CodeWorksheet Include="Code.st">
+                        <Id>0c4f82da-1c4b-4318-b24b-fb67c7ad617e</Id>
+                        <Extension>.st</Extension>
+                        <Type>.st</Type>
+                        <ParentIndex>0</ParentIndex>
+                      </CodeWorksheet>
+                    </ItemGroup>
+                  </Metadata>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="VersionHistory.usermeta" nodeType="UserMetadata" displayName="Beschreibung">
+                <Xml xmlns="">
+                  <UserMetadataDoc xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+                    <UserMetadata Id="e15a934c-ed7b-4a36-a1bb-c275c91403f5" xmlns="">
+                      <dcec>
+                        <dc:identifier></dc:identifier>
+                        <dc:title></dc:title>
+                      </dcec>
+                      <revTable />
+                      <DescriptionCollection>
+                        <Description relativePath=".\Description.html" format="HTML" />
+                        <Description relativePath=".\Description.rtf" format="RTF" />
+                      </DescriptionCollection>
+                    </UserMetadata>
+                  </UserMetadataDoc>
+                </Xml>
+              </ContentNode>
+              <ContentNode name="Description.html" nodeType="UserMetadataDescription" displayName="Description.html" />
+              <ContentNode name="Resources.locreslst" nodeType="LocalResourcesListDocument" displayName="Ressourcen" />
+              <ContentNode name="Variables.var.locres" nodeType="LocalResources" displayName="Ressourcen">
+                <Xml xmlns="">
+                  <ResourcesDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+                    <Languages ID="0" Name="Default" />
+                  </ResourcesDocument>
+                </Xml>
+              </ContentNode>
+              <VariableGroup name="Input" id="19a1b1db-f2ed-4e92-90fc-c8f085749273" />
+              <VariableGroup name="" id="bde1fcae-5ff1-4981-b278-de6747d635fe" />
+            </PouData>
+          </Data>
+        </AddData>
+        <Parameters>
+          <InoutVars>
+            <Variable name="Log" orderWithinParamSet="2">
+              <Documentation xsi:type="SimpleText">10-slot rolling error log to append to</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fc4f59e5-b84c-4abf-9531-e073e525835e</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'19a1b1db-f2ed-4e92-90fc-c8f085749273'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_ERROR_LOG_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Count" orderWithinParamSet="3">
+              <Documentation xsi:type="SimpleText">Total number of entries ever logged; also selects the write slot (Count MOD 10) and is incremented by one on every call</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>118b7c41-db1b-441f-8eb9-cdefc7f5b3cb</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'19a1b1db-f2ed-4e92-90fc-c8f085749273'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+          </InoutVars>
+          <InputVars>
+            <Variable name="Rtc" orderWithinParamSet="0">
+              <Documentation xsi:type="SimpleText">Wall-clock time to stamp this entry with</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>652d2910-e4cd-46fe-8708-e4c12e8f36ad</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'19a1b1db-f2ed-4e92-90fc-c8f085749273'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_RTC</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="Msg" orderWithinParamSet="1">
+              <Documentation xsi:type="SimpleText">Diagnostic text for this entry, e.g. "connection closed by remote host"</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>aa1a5ca4-9795-4b79-8347-3350a3a94d06</Id>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'19a1b1db-f2ed-4e92-90fc-c8f085749273'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>STRING[80]</TypeName>
+              </Type>
+            </Variable>
+          </InputVars>
+        </Parameters>
+        <MainBody>
+          <AddData>
+            <Data name="worksheetData" handleUnknown="preserve">
+              <WorksheetData>
+                <Name>Code</Name>
+              </WorksheetData>
+            </Data>
+          </AddData>
+          <BodyContent xsi:type="ST">
+            <ST>(* Appends one entry to a fixed-size 10-slot rolling log. Count is never
+   reset or capped -- it keeps counting every entry ever logged, so a caller
+   can tell how many errors have happened in total and, via Count MOD 10,
+   which slot holds the newest entry / will be overwritten next. *)
+Log[Count MOD 10].Timestamp := Rtc;
+Log[Count MOD 10].Message := Msg;
+Count := Count + 1;</ST>
+          </BodyContent>
+        </MainBody>
+      </FunctionBlock>
       <Function name="F_GetREAL_LE">
         <AddData>
           <Data name="pouData" handleUnknown="preserve">

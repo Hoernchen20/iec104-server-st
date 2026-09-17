@@ -3382,7 +3382,8 @@ Conn1(
     Whitelist := Whitelist,
     T1_ms := T1_ms, T2_ms := T2_ms, T3_ms := T3_ms, K := K, W := W,
     SetActive := (ActiveSlot = 1),
-    Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf);
+    Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf,
+    Rtc := Rtc);
 
 ConnectionStatus[0] := Conn1.Status;
 
@@ -3671,7 +3672,8 @@ Conn2(
     Whitelist := Whitelist,
     T1_ms := T1_ms, T2_ms := T2_ms, T3_ms := T3_ms, K := K, W := W,
     SetActive := (ActiveSlot = 2),
-    Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf);
+    Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf,
+    Rtc := Rtc);
 
 ConnectionStatus[1] := Conn2.Status;
 
