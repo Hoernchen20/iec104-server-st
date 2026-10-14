@@ -1106,11 +1106,12 @@
                 <TypeName>ULINT</TypeName>
               </Type>
             </Variable>
-            <Variable name="T1Deadline">
+            <Variable name="IFrameSentAt">
+              <Documentation xsi:type="SimpleText">Per-frame t1 supervision: GET_MICROSECONDS timestamp at which the I-frame with N(S) MOD 256 was handed to TLS_SEND_2; 0 = queued but not yet transmitted</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
-                    <Id>02199e9d-0651-44a7-8375-55d70f179c99</Id>
+                    <Id>7339f392-11d9-4711-8dbc-2d1615c5f68c</Id>
                   <SortOrder>54</SortOrder>
                   </VariableData>
                 </Data>
@@ -1121,14 +1122,15 @@
                 </Data>
               </AddData>
               <Type>
-                <TypeName>ULINT</TypeName>
+                <TypeName>IEC104_ULINT_ARRAY_256</TypeName>
               </Type>
             </Variable>
-            <Variable name="T1Running">
+            <Variable name="TestFrSentAt">
+              <Documentation xsi:type="SimpleText">t1 supervision of our own TESTFR act: timestamp at which it was handed to TLS_SEND_2; 0 = queued but not yet transmitted</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
-                    <Id>c7c6fecc-addc-4b91-bff2-91008829f215</Id>
+                    <Id>12feee18-06cf-4741-b1b8-73712de33ada</Id>
                   <SortOrder>55</SortOrder>
                   </VariableData>
                 </Data>
@@ -1139,7 +1141,7 @@
                 </Data>
               </AddData>
               <Type>
-                <TypeName>BOOL</TypeName>
+                <TypeName>ULINT</TypeName>
               </Type>
             </Variable>
             <Variable name="T2Deadline">
@@ -1399,6 +1401,63 @@
                 <TypeName>FB_LogError</TypeName>
               </Type>
             </Variable>
+            <Variable name="NewUnackedSent">
+              <Documentation xsi:type="SimpleText">Outstanding I-frame count implied by a just-received N(R), validated before it is accepted</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a0c6ad08-bfac-4750-9ea7-cfccda21125c</Id>
+                  <SortOrder>72</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="RecvNr">
+              <Documentation xsi:type="SimpleText">N(R) of the frame just received, before it has been validated against AckedNr..V(S)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c8705036-0690-4680-aa7c-d8af0bed6d3e</Id>
+                  <SortOrder>74</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="OldestNs">
+              <Documentation xsi:type="SimpleText">N(S) of the oldest unacknowledged I-frame (the one t1 supervises)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>6ac6062f-8bd0-48f4-964f-ca3f964cb549</Id>
+                  <SortOrder>73</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
         </Vars>
         <Vars constant="true" accessSpecifier="private">
             <Variable name="CONNSTATE_LISTENING">
@@ -1651,8 +1710,8 @@ IF RejectPending OR CloseRequested THEN
         WhitelistOk := FALSE;
         RxBufLen := 0;
         TxHead := 0; TxTail := 0; TxCount := 0;
-        Vs := 0; Vr := 0; UnackedSent := 0; UnackedRecv := 0;
-        T1Running := FALSE; T2Running := FALSE; WaitTestFrCon := FALSE;
+        Vs := 0; Vr := 0; AckedNr := 0; UnackedSent := 0; UnackedRecv := 0;
+        T2Running := FALSE; WaitTestFrCon := FALSE; TestFrSentAt := 0;
         TxInFlight := FALSE; SendReqPulse := FALSE;
         RcvRearmLow := FALSE;
         RejectPending := FALSE; CloseRequested := FALSE;
@@ -1680,8 +1739,8 @@ IF Socket.ACTIVE AND NOT SocketWasActive THEN
     WhitelistOk := FALSE;
     RxBufLen := 0;
     TxHead := 0; TxTail := 0; TxCount := 0;
-    Vs := 0; Vr := 0; UnackedSent := 0; UnackedRecv := 0;
-    T1Running := FALSE; T2Running := FALSE; WaitTestFrCon := FALSE;
+    Vs := 0; Vr := 0; AckedNr := 0; UnackedSent := 0; UnackedRecv := 0;
+    T2Running := FALSE; WaitTestFrCon := FALSE; TestFrSentAt := 0;
     TxInFlight := FALSE; SendReqPulse := FALSE;
     RcvRearmLow := FALSE;
     LastActivity := Now;
@@ -1792,7 +1851,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
                them (see CONNSTATE_CHECKING entry above). Resetting them
                here desyncs the peer's expected sequence numbering. *)
             UnackedSent := 0; UnackedRecv := 0;
-            T1Running := FALSE; T2Running := FALSE;
+            T2Running := FALSE;
             IF TxCount &lt; 128 THEN
                 FbBuildUFrame(FuncByte := UF_STARTDT_CON, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
                 TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
@@ -1802,7 +1861,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
             (* peer is telling us it's done for now -- stop supervising any
                pre-STOPDT sends it may never bother to ack; otherwise a stale
                t1 deadline silently closes the link while idle in STOPDT *)
-            T1Running := FALSE; WaitTestFrCon := FALSE; UnackedSent := 0;
+            WaitTestFrCon := FALSE; TestFrSentAt := 0; UnackedSent := 0;
             IF TxCount &lt; 128 THEN
                 FbBuildUFrame(FuncByte := UF_STOPDT_CON, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
                 TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
@@ -1828,8 +1887,23 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
     ELSIF FrameType = 1 THEN
         (* ---- S-format: standalone acknowledgement ---- *)
         LastActivity := Now;
-        AckedNr := F_GetRecvSeq(RxFrame);
-        UnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
+        RecvNr := F_GetRecvSeq(RxFrame);
+        IF TO_UINT((RecvNr - AckedNr) MOD 32768) &gt; TO_UINT((Vs - AckedNr) MOD 32768) THEN
+            (* N(R) must lie between the last accepted N(R) and V(S);
+               anything else acknowledges frames we never sent (or goes
+               backwards) -- protocol error, close per standard. Checked
+               against AckedNr rather than UnackedSent because STOPDT /
+               STARTDT drop pending frames from supervision, and the peer
+               may still legitimately acknowledge those afterwards. *)
+            LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('invalid N(R) ', TO_STRING(RecvNr)), ' in S-frame, V(S) is '), TO_STRING(Vs)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+            CloseRequested := TRUE;
+            EXIT;
+        END_IF;
+        AckedNr := RecvNr;
+        NewUnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
+        IF NewUnackedSent &lt; UnackedSent THEN
+            UnackedSent := NewUnackedSent;
+        END_IF;
 
         IF RxBufLen &gt; FrameLen THEN
             FOR i := 0 TO RxBufLen - FrameLen - 1 DO
@@ -1852,8 +1926,18 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
             EXIT; (* deliver the remaining frame(s) next cycle *)
         ELSE
             LastActivity := Now;
-            AckedNr := F_GetRecvSeq(RxFrame);
-            UnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
+            RecvNr := F_GetRecvSeq(RxFrame);
+            IF TO_UINT((RecvNr - AckedNr) MOD 32768) &gt; TO_UINT((Vs - AckedNr) MOD 32768) THEN
+                (* invalid N(R) -- see S-format above *)
+                LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('invalid N(R) ', TO_STRING(RecvNr)), ' in I-frame, V(S) is '), TO_STRING(Vs)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+                CloseRequested := TRUE;
+                EXIT;
+            END_IF;
+            AckedNr := RecvNr;
+            NewUnackedSent := TO_UINT((Vs - AckedNr) MOD 32768);
+            IF NewUnackedSent &lt; UnackedSent THEN
+                UnackedSent := NewUnackedSent;
+            END_IF;
             RecvNs := F_GetSendSeq(RxFrame);
             IF RecvNs &lt;&gt; Vr THEN
                 LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('received sequence number is ', TO_STRING(RecvNs)), ' but expected '), TO_STRING(Vr)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
@@ -1889,17 +1973,27 @@ END_IF;
 (* ------------------------------------------------------------------
    4) t1 / t2 / t3 timers
    ------------------------------------------------------------------ *)
-IF WaitTestFrCon OR (UnackedSent &gt; 0) THEN
-    IF NOT T1Running THEN
-        T1Running := TRUE;
-        T1Deadline := Now + (TO_ULINT(T1_ms) * 1000);
+(* t1 is supervised per frame: it runs from the moment the oldest
+   still-unacknowledged I-frame actually went out on the wire, so a
+   partial ack hands supervision over to the next outstanding frame with
+   its own send time. (A single deadline armed by the first frame of a
+   run and only cleared at UnackedSent = 0 closed busy links even though
+   the peer acked every W frames.) Frames are transmitted in N(S) order,
+   so if the oldest one is still queued (timestamp 0) none of them is
+   on the wire yet and t1 is not running. *)
+IF UnackedSent &gt; 0 THEN
+    OldestNs := TO_UINT((Vs - UnackedSent) MOD 32768);
+    IF (IFrameSentAt[OldestNs MOD 256] &lt;&gt; 0)
+       AND ((Now - IFrameSentAt[OldestNs MOD 256]) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
+        LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT('t1 timeout: I-frame N(S)=', TO_STRING(OldestNs)), ' not acknowledged in time'), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+        CloseRequested := TRUE;
     END_IF;
-ELSE
-    T1Running := FALSE;
 END_IF;
-IF T1Running AND (Now &gt; T1Deadline) THEN
-    LogErr(Rtc := Rtc, Msg := 't1 timeout: peer failed to acknowledge in time', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
-    CloseRequested := TRUE; (* t1 timeout: peer failed to acknowledge in time *)
+(* own TESTFR act gets its own t1, independent of outstanding I-frames *)
+IF WaitTestFrCon AND (TestFrSentAt &lt;&gt; 0)
+   AND ((Now - TestFrSentAt) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
+    LogErr(Rtc := Rtc, Msg := 't1 timeout: no TESTFR con received in time', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+    CloseRequested := TRUE;
 END_IF;
 
 IF UnackedRecv &gt; 0 THEN
@@ -1919,20 +2013,23 @@ IF (UnackedRecv &gt;= W) OR (T2Running AND (Now &gt; T2Deadline)) THEN
     END_IF;
 END_IF;
 
+(* t3 measures idle time since the last frame RECEIVED from the peer --
+   our own transmissions do not prove the peer is still alive *)
 IF (ConnState &lt;&gt; CONNSTATE_LISTENING) AND (NOT WaitTestFrCon)
    AND ((Now - LastActivity) &gt; (TO_ULINT(T3_ms) * 1000)) THEN
     IF TxCount &lt; 128 THEN
         FbBuildUFrame(FuncByte := UF_TESTFR_ACT, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
         TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
         WaitTestFrCon := TRUE;
-        LastActivity := Now;
+        TestFrSentAt := 0; (* t1 starts once it is actually transmitted *)
     END_IF;
 END_IF;
 
 (* ------------------------------------------------------------------
    5) Accept a new outgoing ASDU from IEC104_Server (I-frame submit)
    ------------------------------------------------------------------ *)
-Submit_Busy := (ConnState &lt;&gt; CONNSTATE_STARTED) OR (TxCount &gt;= 128) OR (UnackedSent &gt;= K);
+Submit_Busy := (ConnState &lt;&gt; CONNSTATE_STARTED) OR (TxCount &gt;= 128) OR (UnackedSent &gt;= K)
+               OR (UnackedSent &gt;= 256); (* IFrameSentAt ring size caps the effective k *)
 (* Level-triggered, not edge-triggered: IEC104_Server drives a fresh
    Submit_Data/Submit_Len every cycle it has something to send (e.g. each
    step of a 7-state GI dump, or back-to-back spontaneous changes), often
@@ -1946,11 +2043,11 @@ IF Submit_REQ AND (NOT Submit_Busy) THEN
         END_FOR;
     END_IF;
     FbBuildIFrameHeader(Ns := Vs, Nr := Vr, AsduLen := Submit_Len, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildIFrameHeader.FrameLen;
+    IFrameSentAt[Vs MOD 256] := 0; (* queued, not yet on the wire *)
     Vs := TO_UINT((Vs + 1) MOD 32768);
     UnackedSent := UnackedSent + 1;
     UnackedRecv := 0; T2Running := FALSE;
     TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
-    LastActivity := Now;
     Submit_Done := TRUE;
 END_IF;
 
@@ -1964,6 +2061,14 @@ IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE THEN
         FOR i := 0 TO TxFrameLen - 1 DO
             TxFrame[i] := TxQueue[TxHead].Data[i];
         END_FOR;
+    END_IF;
+    (* stamp the actual transmit time for t1 supervision *)
+    IF TxFrameLen &gt;= 6 THEN
+        IF F_GetFrameType(TxFrame) = 0 THEN
+            IFrameSentAt[F_GetSendSeq(TxFrame) MOD 256] := Now;
+        ELSIF TxFrame[2] = UF_TESTFR_ACT THEN
+            TestFrSentAt := Now;
+        END_IF;
     END_IF;
     TxHead := (TxHead + 1) MOD 128;
     TxCount := TxCount - 1;

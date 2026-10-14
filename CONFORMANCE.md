@@ -44,10 +44,11 @@ Referenced from [README.md](README.md). Line numbers below refer to `IEC104_Serv
 | TESTFR_ACT / TESTFR_CON, station→master | Y — sent autonomously after t3 of link idle time |
 | TESTFR_ACT / TESTFR_CON, master→station | Y — station replies CON on received ACT |
 | Sequence numbers V(S)/V(R) | Y — persist across a STOPDT/STARTDT cycle within the same TCP session; reset only on a new TCP connection |
-| t1 (send/ack timeout) | Y, configurable (`T1_ms`, default 15000); connection is force-closed on expiry |
+| N(R) validation | Y — an N(R) outside last acknowledged N(R)..V(S) closes the connection |
+| t1 (send/ack timeout) | Y, configurable (`T1_ms`, default 15000); supervised per frame from its actual transmit time (oldest unacknowledged I-frame, and own TESTFR act separately); connection is force-closed on expiry |
 | t2 (acknowledge delay) | Y, configurable (`T2_ms`, default 10000) |
-| t3 (idle test frame interval) | Y, configurable (`T3_ms`, default 20000) |
-| k (max outstanding unacked I-frames) | Y, configurable (`K`, default 12) |
+| t3 (idle test frame interval) | Y, configurable (`T3_ms`, default 20000); measured from the last frame received from the master |
+| k (max outstanding unacked I-frames) | Y, configurable (`K`, default 12; effective maximum 256) |
 | w (receive window before forcing an S-frame) | Y, configurable (`W`, default 8) |
 
 ## 5. Application layer — structuring

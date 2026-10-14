@@ -673,6 +673,23 @@
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
+      <DataTypeDecl name="IEC104_ULINT_ARRAY_256">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
+          <BaseType>
+            <TypeName>ULINT</TypeName>
+          </BaseType>
+          <DimensionSpec dimensionNumber="0">
+            <IndexRange lower="0" upper="255" />
+          </DimensionSpec>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
     </GlobalNamespace>
   </Types>
   <Instances />
