@@ -1752,7 +1752,7 @@ IF RejectPending OR CloseRequested THEN
        AND ((Now - CloseStartedAt) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
         (* the slot stays deaf (not listening) until TLS_SOCKET_2 releases
            -- make that visible instead of it looking like a silent hang *)
-        LogErr(Rtc := Rtc, Msg := CONCAT('socket close not completed within t1, STATUS=', TO_STRING(TO_UINT(Socket.STATUS))), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+        LogErr(Rtc := Rtc, Msg := CONCAT('socket close not completed within t1, STATUS=', TO_STRING(TO_UINT(Socket.STATUS), '{0}')), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
         CloseStuckLogged := TRUE;
     END_IF;
     IF NOT Socket.ACTIVE AND NOT Socket.BUSY THEN
@@ -1871,7 +1871,7 @@ IF Rcv.NDR THEN
     END_IF;
 END_IF;
 
-IF (RxBufLen &gt; 0) AND (RxBuf[0] &lt;&gt; 16#68) THEN
+IF (RxBufLen &gt; 0) AND (RxBuf[0] &lt;&gt; BYTE#16#68) THEN
     (* stream desync -- drop the connection rather than loop forever *)
     LogErr(Rtc := Rtc, Msg := 'stream desync: frame does not start with 0x68', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     CloseRequested := TRUE;
@@ -1885,7 +1885,7 @@ END_IF;
       compete for the single Rx_Data slot.
    ------------------------------------------------------------------ *)
 RxBufLenAtSectionStart := RxBufLen;
-WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
+WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = BYTE#16#68) DO
     FrameLen := TO_UINT(RxBuf[1]) + 2;
     IF RxBufLen &lt; FrameLen THEN
         EXIT; (* wait for more bytes *)
@@ -1897,7 +1897,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
 
     FrameType := F_GetFrameType(RxFrame);
 
-    IF FrameType = 2 THEN
+    IF FrameType = BYTE#2 THEN
         (* ---- U-format ---- *)
         CASE TO_UINT(RxFrame[2]) OF
         16#07: (* STARTDT act *)
@@ -1940,7 +1940,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
         END_IF;
         RxBufLen := RxBufLen - FrameLen;
 
-    ELSIF FrameType = 1 THEN
+    ELSIF FrameType = BYTE#1 THEN
         (* ---- S-format: standalone acknowledgement ---- *)
         RecvNr := F_GetRecvSeq(RxFrame);
         IF TO_UINT((RecvNr - AckedNr) MOD 32768) &gt; TO_UINT((Vs - AckedNr) MOD 32768) THEN
@@ -1950,7 +1950,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
                against AckedNr rather than UnackedSent because STOPDT /
                STARTDT drop pending frames from supervision, and the peer
                may still legitimately acknowledge those afterwards. *)
-            LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('invalid N(R) ', TO_STRING(RecvNr)), ' in S-frame, V(S) is '), TO_STRING(Vs)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+            LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('invalid N(R) ', TO_STRING(RecvNr, '{0}')), ' in S-frame, V(S) is '), TO_STRING(Vs, '{0}')), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
             CloseRequested := TRUE;
             EXIT;
         END_IF;
@@ -1983,7 +1983,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
             RecvNr := F_GetRecvSeq(RxFrame);
             IF TO_UINT((RecvNr - AckedNr) MOD 32768) &gt; TO_UINT((Vs - AckedNr) MOD 32768) THEN
                 (* invalid N(R) -- see S-format above *)
-                LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('invalid N(R) ', TO_STRING(RecvNr)), ' in I-frame, V(S) is '), TO_STRING(Vs)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+                LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('invalid N(R) ', TO_STRING(RecvNr, '{0}')), ' in I-frame, V(S) is '), TO_STRING(Vs, '{0}')), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
                 CloseRequested := TRUE;
                 EXIT;
             END_IF;
@@ -1994,7 +1994,7 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
             END_IF;
             RecvNs := F_GetSendSeq(RxFrame);
             IF RecvNs &lt;&gt; Vr THEN
-                LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('received sequence number is ', TO_STRING(RecvNs)), ' but expected '), TO_STRING(Vr)), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+                LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT(CONCAT('received sequence number is ', TO_STRING(RecvNs, '{0}')), ' but expected '), TO_STRING(Vr, '{0}')), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
                 CloseRequested := TRUE; (* sequence number mismatch *)
                 EXIT;
             ELSE
@@ -2044,7 +2044,7 @@ IF (ConnState &lt;&gt; CONNSTATE_LISTENING) AND NOT (CloseRequested OR RejectPen
         OldestNs := TO_UINT((Vs - UnackedSent) MOD 32768);
         IF (IFrameSentAt[OldestNs MOD 256] &lt;&gt; 0)
            AND ((Now - IFrameSentAt[OldestNs MOD 256]) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
-            LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT('t1 timeout: I-frame N(S)=', TO_STRING(OldestNs)), ' not acknowledged in time'), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+            LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT('t1 timeout: I-frame N(S)=', TO_STRING(OldestNs, '{0}')), ' not acknowledged in time'), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
             CloseRequested := TRUE;
         END_IF;
     END_IF;
@@ -2129,7 +2129,7 @@ IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE AND NOT (CloseRequest
     (* stamp the actual transmit time for t1 and t3 supervision *)
     LastTxAt := Now;
     IF TxFrameLen &gt;= 6 THEN
-        IF F_GetFrameType(TxFrame) = 0 THEN
+        IF F_GetFrameType(TxFrame) = BYTE#0 THEN
             IFrameSentAt[F_GetSendSeq(TxFrame) MOD 256] := Now;
         ELSIF TxFrame[2] = UF_TESTFR_ACT THEN
             TestFrSentAt := Now;

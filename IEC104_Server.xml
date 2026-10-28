@@ -3016,10 +3016,10 @@ END_IF;
    connection they originated from.
    ------------------------------------------------------------------ *)
 FOR i := 0 TO MAX(ScCount, DcCount) - 1 DO
-    IF (i &lt;= ScCount - 1) AND (SC_OriginConn[i] &lt;&gt; 0) AND SC_PulseAutoOff[i] AND (Now &gt;= SC_PulseDeadline[i]) THEN
+    IF (i &lt;= ScCount - 1) AND (SC_OriginConn[i] &lt;&gt; BYTE#0) AND SC_PulseAutoOff[i] AND (Now &gt;= SC_PulseDeadline[i]) THEN
         SingleCommands[i].Value := FALSE;
     END_IF;
-    IF (i &lt;= DcCount - 1) AND (DC_OriginConn[i] &lt;&gt; 0) AND DC_PulseAutoOff[i] AND (Now &gt;= DC_PulseDeadline[i]) THEN
+    IF (i &lt;= DcCount - 1) AND (DC_OriginConn[i] &lt;&gt; BYTE#0) AND DC_PulseAutoOff[i] AND (Now &gt;= DC_PulseDeadline[i]) THEN
         DoubleCommands[i].Value := 0;
     END_IF;
 END_FOR;
@@ -3173,13 +3173,13 @@ PrevSecond := Rtc.Seconds;
    also covers CHECKING/STOPPED, and a merely-TCP-connected or STOPDT'd
    peer must not become the data-receiving Active slot.
    ------------------------------------------------------------------ *)
-IF ActiveSlot = 0 THEN
+IF ActiveSlot = BYTE#0 THEN
     IF Conn1.Status.Started THEN
         ActiveSlot := 1;
     ELSIF Conn2.Status.Started THEN
         ActiveSlot := 2;
     END_IF;
-ELSIF ActiveSlot = 1 THEN
+ELSIF ActiveSlot = BYTE#1 THEN
     IF NOT Conn1.Status.Started THEN
         IF Conn2.Status.Started THEN ActiveSlot := 2; ELSE ActiveSlot := 0; END_IF;
     END_IF;
@@ -3201,7 +3201,7 @@ IF Conn1.Rx_NDR THEN
     CASE TO_UINT(TypeId) OF
     100: (* C_IC_NA_1 general interrogation *)
         Qoi := Conn1.Rx_Data[9];
-        IF Qoi = 20 THEN
+        IF Qoi = BYTE#20 THEN
             GiState1 := 1;
         ELSE
             PAC1_Valid := TRUE; PAC1_Kind := 4; PAC1_Negative := TRUE;
@@ -3219,7 +3219,7 @@ IF Conn1.Rx_NDR THEN
         IF Ioa &gt;= SC_IoaBase THEN IoaOfs := Ioa - SC_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
         IF IoaOfs &lt;= TO_UDINT(ScCount - 1) THEN
             j := TO_UINT(IoaOfs);
-            SingleCommands[j].Value := (Sco AND BYTE#1) &lt;&gt; 0;
+            SingleCommands[j].Value := (Sco AND BYTE#1) &lt;&gt; BYTE#0;
             SC_OriginConn[j] := 1;
             SC_EchoIOA[j] := Ioa;
             SC_EchoByte[j] := Sco;
@@ -3295,17 +3295,17 @@ END_IF;
    execution failure, only a routing failure (handled as ACTCON- above) -- *)
 TermFound := FALSE; TermKind := 0; TermIdx := 0;
 FOR i := 0 TO ScCount - 1 DO
-    IF (NOT TermFound) AND (SC_OriginConn[i] = 1) AND (Now &gt;= SC_PulseDeadline[i]) THEN
+    IF (NOT TermFound) AND (SC_OriginConn[i] = BYTE#1) AND (Now &gt;= SC_PulseDeadline[i]) THEN
         TermFound := TRUE; TermKind := 1; TermIdx := i;
     END_IF;
 END_FOR;
 FOR i := 0 TO DcCount - 1 DO
-    IF (NOT TermFound) AND (DC_OriginConn[i] = 1) AND (Now &gt;= DC_PulseDeadline[i]) THEN
+    IF (NOT TermFound) AND (DC_OriginConn[i] = BYTE#1) AND (Now &gt;= DC_PulseDeadline[i]) THEN
         TermFound := TRUE; TermKind := 2; TermIdx := i;
     END_IF;
 END_FOR;
 FOR i := 0 TO SpcCount - 1 DO
-    IF (NOT TermFound) AND (SP_OriginConn[i] = 1) AND (Now &gt;= SP_PulseDeadline[i]) THEN
+    IF (NOT TermFound) AND (SP_OriginConn[i] = BYTE#1) AND (Now &gt;= SP_PulseDeadline[i]) THEN
         TermFound := TRUE; TermKind := 3; TermIdx := i;
     END_IF;
 END_FOR;
@@ -3331,7 +3331,7 @@ IF NOT Conn1.Submit_Busy THEN
         SubReq := TRUE;
         Conn1_EoiPending := FALSE;
 
-    ELSIF PAC1_Valid AND (PAC1_Kind = 5) THEN
+    ELSIF PAC1_Valid AND (PAC1_Kind = BYTE#5) THEN
         (* unknown type identification: received ASDU as-is, only the
            cause changed to 44 with P/N=1 (T bit kept) *)
         SubBuf := PAC1_Mirror;
@@ -3349,7 +3349,7 @@ IF NOT Conn1.Submit_Busy THEN
         END_CASE;
         FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
         IF PAC1_Negative THEN
-            IF PAC1_Kind = 4 THEN
+            IF PAC1_Kind = BYTE#4 THEN
                 FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON OR NEG_BIT); j := FbPutU8.NextIdx;
             ELSE
                 FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_UNKIOA OR NEG_BIT); j := FbPutU8.NextIdx;
@@ -3360,7 +3360,7 @@ IF NOT Conn1.Submit_Busy THEN
         FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
         FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
         FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := PAC1_IOA); WrIdx := FbPutIOA.NextIdx;
-        IF PAC1_Kind = 3 THEN
+        IF PAC1_Kind = BYTE#3 THEN
             FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := PAC1_REAL); WrIdx := FbPutREAL_LE.NextIdx;
         END_IF;
         FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := PAC1_ValByte); WrIdx := FbPutU8.NextIdx;
@@ -3396,7 +3396,7 @@ IF NOT Conn1.Submit_Busy THEN
         ELSE SP_OriginConn[TermIdx] := 0;
         END_CASE;
 
-    ELSIF GiState1 &gt; 0 THEN
+    ELSIF GiState1 &gt; BYTE#0 THEN
         CASE TO_UINT(GiState1) OF
         1: (* ActCon for general interrogation *)
             FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
@@ -3463,9 +3463,9 @@ IF NOT Conn1.Submit_Busy THEN
         END_CASE;
         SubReq := NOT ((TO_UINT(GiState1) = 5) AND (MvCount2 = 0));
         GiState1 := TO_BYTE(TO_UINT(GiState1) + 1);
-        IF GiState1 &gt; 6 THEN GiState1 := 0; END_IF;
+        IF GiState1 &gt; BYTE#6 THEN GiState1 := 0; END_IF;
 
-    ELSIF ActiveSlot = 1 THEN
+    ELSIF ActiveSlot = BYTE#1 THEN
         IF PendItLen &gt; 0 THEN
             SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE;
         ELSIF PendSpLen &gt; 0 THEN
@@ -3492,7 +3492,7 @@ Conn1(
     BindPort  := Port,
     Whitelist := Whitelist,
     T1_ms := T1_ms, T2_ms := T2_ms, T3_ms := T3_ms, K := K, W := W,
-    SetActive := (ActiveSlot = 1),
+    SetActive := (ActiveSlot = BYTE#1),
     Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf,
     Rtc := Rtc);
 
@@ -3510,7 +3510,7 @@ IF Conn2.Rx_NDR THEN
     CASE TO_UINT(TypeId) OF
     100: (* C_IC_NA_1 general interrogation *)
         Qoi := Conn2.Rx_Data[9];
-        IF Qoi = 20 THEN
+        IF Qoi = BYTE#20 THEN
             GiState2 := 1;
         ELSE
             PAC2_Valid := TRUE; PAC2_Kind := 4; PAC2_Negative := TRUE;
@@ -3528,7 +3528,7 @@ IF Conn2.Rx_NDR THEN
         IF Ioa &gt;= SC_IoaBase THEN IoaOfs := Ioa - SC_IoaBase; ELSE IoaOfs := 16#FFFFFFFF; END_IF;
         IF IoaOfs &lt;= TO_UDINT(ScCount - 1) THEN
             j := TO_UINT(IoaOfs);
-            SingleCommands[j].Value := (Sco AND BYTE#1) &lt;&gt; 0;
+            SingleCommands[j].Value := (Sco AND BYTE#1) &lt;&gt; BYTE#0;
             SC_OriginConn[j] := 2;
             SC_EchoIOA[j] := Ioa;
             SC_EchoByte[j] := Sco;
@@ -3602,17 +3602,17 @@ END_IF;
    execution failure, only a routing failure (handled as ACTCON- above) -- *)
 TermFound := FALSE; TermKind := 0; TermIdx := 0;
 FOR i := 0 TO ScCount - 1 DO
-    IF (NOT TermFound) AND (SC_OriginConn[i] = 2) AND (Now &gt;= SC_PulseDeadline[i]) THEN
+    IF (NOT TermFound) AND (SC_OriginConn[i] = BYTE#2) AND (Now &gt;= SC_PulseDeadline[i]) THEN
         TermFound := TRUE; TermKind := 1; TermIdx := i;
     END_IF;
 END_FOR;
 FOR i := 0 TO DcCount - 1 DO
-    IF (NOT TermFound) AND (DC_OriginConn[i] = 2) AND (Now &gt;= DC_PulseDeadline[i]) THEN
+    IF (NOT TermFound) AND (DC_OriginConn[i] = BYTE#2) AND (Now &gt;= DC_PulseDeadline[i]) THEN
         TermFound := TRUE; TermKind := 2; TermIdx := i;
     END_IF;
 END_FOR;
 FOR i := 0 TO SpcCount - 1 DO
-    IF (NOT TermFound) AND (SP_OriginConn[i] = 2) AND (Now &gt;= SP_PulseDeadline[i]) THEN
+    IF (NOT TermFound) AND (SP_OriginConn[i] = BYTE#2) AND (Now &gt;= SP_PulseDeadline[i]) THEN
         TermFound := TRUE; TermKind := 3; TermIdx := i;
     END_IF;
 END_FOR;
@@ -3634,7 +3634,7 @@ IF NOT Conn2.Submit_Busy THEN
         SubReq := TRUE;
         Conn2_EoiPending := FALSE;
 
-    ELSIF PAC2_Valid AND (PAC2_Kind = 5) THEN
+    ELSIF PAC2_Valid AND (PAC2_Kind = BYTE#5) THEN
         (* unknown type identification -- see Connection 1 *)
         SubBuf := PAC2_Mirror;
         SubBuf[2] := (PAC2_Mirror[2] AND BYTE#16#80) OR COT_UNKTYPE OR NEG_BIT;
@@ -3651,7 +3651,7 @@ IF NOT Conn2.Submit_Busy THEN
         END_CASE;
         FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx;
         IF PAC2_Negative THEN
-            IF PAC2_Kind = 4 THEN
+            IF PAC2_Kind = BYTE#4 THEN
                 FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON OR NEG_BIT); j := FbPutU8.NextIdx;
             ELSE
                 FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_UNKIOA OR NEG_BIT); j := FbPutU8.NextIdx;
@@ -3662,7 +3662,7 @@ IF NOT Conn2.Submit_Busy THEN
         FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
         FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
         FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := PAC2_IOA); WrIdx := FbPutIOA.NextIdx;
-        IF PAC2_Kind = 3 THEN
+        IF PAC2_Kind = BYTE#3 THEN
             FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := PAC2_REAL); WrIdx := FbPutREAL_LE.NextIdx;
         END_IF;
         FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := PAC2_ValByte); WrIdx := FbPutU8.NextIdx;
@@ -3698,7 +3698,7 @@ IF NOT Conn2.Submit_Busy THEN
         ELSE SP_OriginConn[TermIdx] := 0;
         END_CASE;
 
-    ELSIF GiState2 &gt; 0 THEN
+    ELSIF GiState2 &gt; BYTE#0 THEN
         CASE TO_UINT(GiState2) OF
         1: (* ActCon for general interrogation *)
             FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
@@ -3765,9 +3765,9 @@ IF NOT Conn2.Submit_Busy THEN
         END_CASE;
         SubReq := NOT ((TO_UINT(GiState2) = 5) AND (MvCount2 = 0));
         GiState2 := TO_BYTE(TO_UINT(GiState2) + 1);
-        IF GiState2 &gt; 6 THEN GiState2 := 0; END_IF;
+        IF GiState2 &gt; BYTE#6 THEN GiState2 := 0; END_IF;
 
-    ELSIF ActiveSlot = 2 THEN
+    ELSIF ActiveSlot = BYTE#2 THEN
         IF PendItLen &gt; 0 THEN
             SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE;
         ELSIF PendSpLen &gt; 0 THEN
@@ -3794,13 +3794,13 @@ Conn2(
     BindPort  := Port,
     Whitelist := Whitelist,
     T1_ms := T1_ms, T2_ms := T2_ms, T3_ms := T3_ms, K := K, W := W,
-    SetActive := (ActiveSlot = 2),
+    SetActive := (ActiveSlot = BYTE#2),
     Submit_REQ := SubReq, Submit_Len := SubLen, Submit_Data := SubBuf,
     Rtc := Rtc);
 
 ConnectionStatus[1] := Conn2.Status;
 
-Error := ((Conn1.Status.LastError AND WORD#16#F000) = 16#C000) OR ((Conn2.Status.LastError AND WORD#16#F000) = 16#C000);
+Error := ((Conn1.Status.LastError AND WORD#16#F000) = WORD#16#C000) OR ((Conn2.Status.LastError AND WORD#16#F000) = WORD#16#C000);
 </ST>
           </BodyContent>
         </MainBody>

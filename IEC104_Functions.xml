@@ -1955,9 +1955,9 @@ F_GetREAL_LE := TO_REAL(TempDW);</ST>
           </AddData>
           <BodyContent xsi:type="ST">
             <ST>(* 0 = I-format, 1 = S-format, 2 = U-format *)
-IF (Buf[2] AND BYTE#16#01) = 0 THEN
+IF (Buf[2] AND BYTE#16#01) = BYTE#0 THEN
     F_GetFrameType := 0;
-ELSIF (Buf[2] AND BYTE#16#03) = 16#01 THEN
+ELSIF (Buf[2] AND BYTE#16#03) = BYTE#16#01 THEN
     F_GetFrameType := 1;
 ELSE
     F_GetFrameType := 2;
