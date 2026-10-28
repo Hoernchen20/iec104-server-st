@@ -47,7 +47,7 @@ Referenced from [README.md](README.md). Line numbers below refer to `IEC104_Serv
 | N(R) validation | Y — an N(R) outside last acknowledged N(R)..V(S) closes the connection |
 | t1 (send/ack timeout) | Y, configurable (`T1_ms`, default 15000); supervised per frame from its actual transmit time (oldest unacknowledged I-frame, and own TESTFR act separately); connection is force-closed on expiry |
 | t2 (acknowledge delay) | Y, configurable (`T2_ms`, default 10000) |
-| t3 (idle test frame interval) | Y, configurable (`T3_ms`, default 20000); measured from the last frame received from the master |
+| t3 (idle test frame interval) | Y, configurable (`T3_ms`, default 20000); measured from the last frame (I, S or U) transmitted by the station, so no TESTFR is sent while the station keeps transmitting |
 | k (max outstanding unacked I-frames) | Y, configurable (`K`, default 12; effective maximum 256) |
 | w (receive window before forcing an S-frame) | Y, configurable (`W`, default 8) |
 
@@ -96,7 +96,7 @@ the station does not filter incoming commands by originator address.
 |---|---|---|---|
 | 70 | M_EI_NA_1 (end of initialization) | Y | sent once per connection as the first ASDU after that connection's STARTDT completes; COT=4, IOA=0, COI = `COI` input (default 0). Not resent on a later reconnect of the same connection unless the station itself restarts |
 | 100 | C_IC_NA_1 (general/station interrogation) | Y | QOI=20 only; other QOI values get a negative confirmation, no data |
-| 101 | C_CI_NA_1 (counter interrogation) | N | **not implemented** — falls through to "unsupported ASDU, ignored"; see §8. Integrated Totals are only ever sent periodically, never on request |
+| 101 | C_CI_NA_1 (counter interrogation) | N | **not implemented** — answered as an unknown type (COT=44, see below); see §8. Integrated Totals are only ever sent periodically, never on request |
 | 102 | C_RD_NA_1 (read command) | N | not implemented |
 | 103 | C_CS_NA_1 (clock synchronization) | N | not implemented — wall-clock time is supplied externally via the `Rtc`/`IsDst` inputs, not synchronized over IEC 104 |
 | 104 | C_TS_NA_1 (test command, application layer) | N | not implemented (distinct from the link-layer U-frame TESTFR, which *is* supported, see §4) |
@@ -104,6 +104,10 @@ the station does not filter incoming commands by originator address.
 | 106 | C_CD_NA_1 (delay acquisition command) | N | not implemented |
 | 110–113 | Parameter loading/activation (P_ME_*, P_AC_NA_1) | N | not implemented |
 | 120–126 | File transfer (F_FR/FA/SC/LS/AF/SG/SR_NA_1) | N | not implemented |
+
+Any received ASDU whose type ID is not marked Y above is mirrored back unchanged except for the
+cause of transmission: COT=44 (unknown type identification) with P/N=1 (the T bit is kept). It
+has no other effect.
 
 ## 7. Basic application functions
 

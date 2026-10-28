@@ -1088,7 +1088,8 @@
                 <TypeName>ULINT</TypeName>
               </Type>
             </Variable>
-            <Variable name="LastActivity">
+            <Variable name="LastTxAt">
+              <Documentation xsi:type="SimpleText">t3 reference: GET_MICROSECONDS timestamp at which the last frame (I, S or U) was handed to TLS_SEND_2</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
@@ -1458,6 +1459,44 @@
                 <TypeName>UINT</TypeName>
               </Type>
             </Variable>
+            <Variable name="CloseStartedAt">
+              <Documentation xsi:type="SimpleText">GET_MICROSECONDS timestamp of the first scan of the current close/reject (ACTIVATE dropped)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>f5c05c06-bbe2-418d-bb95-dc3c4008f81c</Id>
+                  <SortOrder>75</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>ULINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="CloseStuckLogged">
+              <Documentation xsi:type="SimpleText">TRUE once a close that did not complete within t1 has been logged, so it is logged only once per close</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>7795f5ba-23ee-4b96-9c24-018b00d145d6</Id>
+                  <SortOrder>76</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
         </Vars>
         <Vars constant="true" accessSpecifier="private">
             <Variable name="CONNSTATE_LISTENING">
@@ -1703,7 +1742,19 @@ Rx_NDR := FALSE;
       on whitelist rejection or protocol failure (t1 timeout / seq error)
    ------------------------------------------------------------------ *)
 IF RejectPending OR CloseRequested THEN
+    IF SocketActivate THEN
+        (* first scan of this close *)
+        CloseStartedAt := Now;
+        CloseStuckLogged := FALSE;
+    END_IF;
     SocketActivate := FALSE;
+    IF (Socket.ACTIVE OR Socket.BUSY) AND (NOT CloseStuckLogged)
+       AND ((Now - CloseStartedAt) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
+        (* the slot stays deaf (not listening) until TLS_SOCKET_2 releases
+           -- make that visible instead of it looking like a silent hang *)
+        LogErr(Rtc := Rtc, Msg := CONCAT('socket close not completed within t1, STATUS=', TO_STRING(TO_UINT(Socket.STATUS))), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+        CloseStuckLogged := TRUE;
+    END_IF;
     IF NOT Socket.ACTIVE AND NOT Socket.BUSY THEN
         ConnState := CONNSTATE_LISTENING;
         WhitelistChecked := FALSE;
@@ -1743,7 +1794,7 @@ IF Socket.ACTIVE AND NOT SocketWasActive THEN
     T2Running := FALSE; WaitTestFrCon := FALSE; TestFrSentAt := 0;
     TxInFlight := FALSE; SendReqPulse := FALSE;
     RcvRearmLow := FALSE;
-    LastActivity := Now;
+    LastTxAt := Now;
 END_IF;
 IF NOT Socket.ACTIVE AND SocketWasActive THEN
     ConnState := CONNSTATE_LISTENING;
@@ -1752,6 +1803,11 @@ IF NOT Socket.ACTIVE AND SocketWasActive THEN
            the peer (or the network) closed it *)
         LogErr(Rtc := Rtc, Msg := 'connection closed by remote host', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     END_IF;
+    (* the link is gone -- drop its pending t1 supervision too, otherwise a
+       TESTFR or I-frame still waiting for its confirmation times out later
+       against a connection that no longer exists *)
+    WaitTestFrCon := FALSE; TestFrSentAt := 0; UnackedSent := 0;
+    UnackedRecv := 0; T2Running := FALSE;
 END_IF;
 SocketWasActive := Socket.ACTIVE;
 
@@ -1769,12 +1825,14 @@ Status.LastError := Socket.STATUS;
       connect is received fine. RcvRearmLow forces a one-scan-low pulse
       after every fully-drained frame so each new message gets a fresh
       rising edge instead of relying on a continuously-held level.
+      While a close is in progress (SocketActivate low) EN_R is held low
+      as well, so no receive is left armed on the handle being closed.
    ------------------------------------------------------------------ *)
 IF RcvRearmLow THEN
     RcvEnable := FALSE;
     RcvRearmLow := FALSE;
 ELSE
-    RcvEnable := Socket.ACTIVE;
+    RcvEnable := Socket.ACTIVE AND SocketActivate;
 END_IF;
 
 Rcv(
@@ -1810,7 +1868,6 @@ IF Rcv.NDR THEN
                 RxBufLen := RxBufLen + 1;
             END_IF;
         END_FOR;
-        LastActivity := Now;
     END_IF;
 END_IF;
 
@@ -1842,7 +1899,6 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
 
     IF FrameType = 2 THEN
         (* ---- U-format ---- *)
-        LastActivity := Now;
         CASE TO_UINT(RxFrame[2]) OF
         16#07: (* STARTDT act *)
             ConnState := CONNSTATE_STARTED;
@@ -1886,7 +1942,6 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
 
     ELSIF FrameType = 1 THEN
         (* ---- S-format: standalone acknowledgement ---- *)
-        LastActivity := Now;
         RecvNr := F_GetRecvSeq(RxFrame);
         IF TO_UINT((RecvNr - AckedNr) MOD 32768) &gt; TO_UINT((Vs - AckedNr) MOD 32768) THEN
             (* N(R) must lie between the last accepted N(R) and V(S);
@@ -1925,7 +1980,6 @@ WHILE (RxBufLen &gt;= 2) AND (RxBuf[0] = 16#68) DO
         ELSIF IFrameDeliveredThisCycle THEN
             EXIT; (* deliver the remaining frame(s) next cycle *)
         ELSE
-            LastActivity := Now;
             RecvNr := F_GetRecvSeq(RxFrame);
             IF TO_UINT((RecvNr - AckedNr) MOD 32768) &gt; TO_UINT((Vs - AckedNr) MOD 32768) THEN
                 (* invalid N(R) -- see S-format above *)
@@ -1980,20 +2034,26 @@ END_IF;
    run and only cleared at UnackedSent = 0 closed busy links even though
    the peer acked every W frames.) Frames are transmitted in N(S) order,
    so if the oldest one is still queued (timestamp 0) none of them is
-   on the wire yet and t1 is not running. *)
-IF UnackedSent &gt; 0 THEN
-    OldestNs := TO_UINT((Vs - UnackedSent) MOD 32768);
-    IF (IFrameSentAt[OldestNs MOD 256] &lt;&gt; 0)
-       AND ((Now - IFrameSentAt[OldestNs MOD 256]) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
-        LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT('t1 timeout: I-frame N(S)=', TO_STRING(OldestNs)), ' not acknowledged in time'), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+   on the wire yet and t1 is not running.
+   Only supervised on a live link: once a close is under way the timeout
+   has already done its job. (Checking on every scan until TLS_SOCKET_2
+   had released re-logged the same t1 timeout each cycle, flooding the
+   10-entry ErrorLog and pushing out the error that started it.) *)
+IF (ConnState &lt;&gt; CONNSTATE_LISTENING) AND NOT (CloseRequested OR RejectPending) THEN
+    IF UnackedSent &gt; 0 THEN
+        OldestNs := TO_UINT((Vs - UnackedSent) MOD 32768);
+        IF (IFrameSentAt[OldestNs MOD 256] &lt;&gt; 0)
+           AND ((Now - IFrameSentAt[OldestNs MOD 256]) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
+            LogErr(Rtc := Rtc, Msg := CONCAT(CONCAT('t1 timeout: I-frame N(S)=', TO_STRING(OldestNs)), ' not acknowledged in time'), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+            CloseRequested := TRUE;
+        END_IF;
+    END_IF;
+    (* own TESTFR act gets its own t1, independent of outstanding I-frames *)
+    IF WaitTestFrCon AND (TestFrSentAt &lt;&gt; 0) AND (NOT CloseRequested)
+       AND ((Now - TestFrSentAt) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
+        LogErr(Rtc := Rtc, Msg := 't1 timeout: no TESTFR con received in time', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
         CloseRequested := TRUE;
     END_IF;
-END_IF;
-(* own TESTFR act gets its own t1, independent of outstanding I-frames *)
-IF WaitTestFrCon AND (TestFrSentAt &lt;&gt; 0)
-   AND ((Now - TestFrSentAt) &gt; (TO_ULINT(T1_ms) * 1000)) THEN
-    LogErr(Rtc := Rtc, Msg := 't1 timeout: no TESTFR con received in time', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
-    CloseRequested := TRUE;
 END_IF;
 
 IF UnackedRecv &gt; 0 THEN
@@ -2013,10 +2073,14 @@ IF (UnackedRecv &gt;= W) OR (T2Running AND (Now &gt; T2Deadline)) THEN
     END_IF;
 END_IF;
 
-(* t3 measures idle time since the last frame RECEIVED from the peer --
-   our own transmissions do not prove the peer is still alive *)
+(* t3 measures idle time since the last frame we TRANSMITTED (I, S or U),
+   so a TESTFR act only goes out when we have had nothing else to send
+   for t3 -- not on a fixed interval on a link that is busy anyway. Peer
+   liveness is still covered: every I-frame we send is under t1, and the
+   S-frames we send only exist because the peer is sending I-frames. *)
 IF (ConnState &lt;&gt; CONNSTATE_LISTENING) AND (NOT WaitTestFrCon)
-   AND ((Now - LastActivity) &gt; (TO_ULINT(T3_ms) * 1000)) THEN
+   AND NOT (CloseRequested OR RejectPending)
+   AND ((Now - LastTxAt) &gt; (TO_ULINT(T3_ms) * 1000)) THEN
     IF TxCount &lt; 128 THEN
         FbBuildUFrame(FuncByte := UF_TESTFR_ACT, Buf := TxQueue[TxTail].Data); TxQueue[TxTail].Length := FbBuildUFrame.FrameLen;
         TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
@@ -2055,14 +2119,15 @@ END_IF;
    6) Drain the outgoing FIFO through TLS_SEND_2, one frame at a time
    ------------------------------------------------------------------ *)
 SendReqPulse := FALSE;
-IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE THEN
+IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE AND NOT (CloseRequested OR RejectPending) THEN
     TxFrameLen := TxQueue[TxHead].Length;
     IF TxFrameLen &gt; 0 THEN
         FOR i := 0 TO TxFrameLen - 1 DO
             TxFrame[i] := TxQueue[TxHead].Data[i];
         END_FOR;
     END_IF;
-    (* stamp the actual transmit time for t1 supervision *)
+    (* stamp the actual transmit time for t1 and t3 supervision *)
+    LastTxAt := Now;
     IF TxFrameLen &gt;= 6 THEN
         IF F_GetFrameType(TxFrame) = 0 THEN
             IFrameSentAt[F_GetSendSeq(TxFrame) MOD 256] := Now;
@@ -2106,7 +2171,7 @@ END_IF;
    link goes silently deaf -- nothing more is ever transmitted, including
    TESTFR_CON replies -- until the peer gives up on its own t1 and
    disconnects. Force a clean reconnect instead of waiting on that. *)
-IF TxInFlight AND (Now &gt; TxSendDeadline) THEN
+IF TxInFlight AND (Now &gt; TxSendDeadline) AND NOT (CloseRequested OR RejectPending) THEN
     LogErr(Rtc := Rtc, Msg := 'send watchdog timeout: TLS_SEND_2 did not complete', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     CloseRequested := TRUE;
 END_IF;

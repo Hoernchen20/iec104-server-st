@@ -1650,6 +1650,80 @@
                 <TypeName>REAL</TypeName>
               </Type>
             </Variable>
+            <Variable name="PAC1_Mirror">
+              <Documentation xsi:type="SimpleText">PAC kind 5 (unknown type identification): copy of the received ASDU, sent back with COT=44 and P/N=1</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a11af320-843e-454a-a726-fc91481e7e42</Id>
+                  <SortOrder>130</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC1_MirrorLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c3209a46-276d-403a-86ab-ce94dc7b647d</Id>
+                  <SortOrder>131</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_Mirror">
+              <Documentation xsi:type="SimpleText">PAC kind 5 (unknown type identification): copy of the received ASDU, sent back with COT=44 and P/N=1</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>74790056-35c6-46de-8b10-d573f143d00b</Id>
+                  <SortOrder>132</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_BYTE_APDU_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="PAC2_MirrorLen">
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>2bd20ecb-eab0-48e0-ba5d-cce6b47308bd</Id>
+                  <SortOrder>133</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
             <Variable name="SubBuf">
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
@@ -2814,6 +2888,28 @@
                 <SimpleValue value="47" />
               </InitialValue>
             </Variable>
+            <Variable name="COT_UNKTYPE">
+              <Documentation xsi:type="SimpleText">Cause of transmission 44, "unknown type identification", used when mirroring an unsupported ASDU back to the master</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>bd44d7c2-3c5e-47fa-9896-b8b48d760ebf</Id>
+                  <SortOrder>134</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BYTE</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="44" />
+              </InitialValue>
+            </Variable>
             <Variable name="COT_INIT">
               <Documentation xsi:type="SimpleText">Cause of transmission for M_EI_NA_1 (always 4, "initialized", per IEC 60870-5-101/104)</Documentation>
               <AddData>
@@ -3184,7 +3280,13 @@ IF Conn1.Rx_NDR THEN
             PAC1_IOA := Ioa; PAC1_REAL := SetpointVal; PAC1_ValByte := Qos;
         END_IF;
     ELSE
-        ; (* unsupported ASDU type -- ignore *)
+        (* unknown / unsupported type identification: mirror the ASDU back
+           with COT=44 and P/N=1 so the master gets a definite negative
+           answer instead of waiting for an ACTCON that never comes *)
+        IF Conn1.Rx_Len &gt;= 6 THEN
+            PAC1_Mirror := Conn1.Rx_Data; PAC1_MirrorLen := Conn1.Rx_Len;
+            PAC1_Valid := TRUE; PAC1_Kind := 5; PAC1_Negative := TRUE;
+        END_IF;
     END_CASE;
 END_IF;
 
@@ -3228,6 +3330,15 @@ IF NOT Conn1.Submit_Busy THEN
         SubLen := WrIdx;
         SubReq := TRUE;
         Conn1_EoiPending := FALSE;
+
+    ELSIF PAC1_Valid AND (PAC1_Kind = 5) THEN
+        (* unknown type identification: received ASDU as-is, only the
+           cause changed to 44 with P/N=1 (T bit kept) *)
+        SubBuf := PAC1_Mirror;
+        SubBuf[2] := (PAC1_Mirror[2] AND BYTE#16#80) OR COT_UNKTYPE OR NEG_BIT;
+        SubLen := PAC1_MirrorLen;
+        SubReq := TRUE;
+        PAC1_Valid := FALSE;
 
     ELSIF PAC1_Valid THEN
         CASE TO_UINT(PAC1_Kind) OF
@@ -3478,7 +3589,11 @@ IF Conn2.Rx_NDR THEN
             PAC2_IOA := Ioa; PAC2_REAL := SetpointVal; PAC2_ValByte := Qos;
         END_IF;
     ELSE
-        ; (* unsupported ASDU type -- ignore *)
+        (* unknown / unsupported type identification -- see Connection 1 *)
+        IF Conn2.Rx_Len &gt;= 6 THEN
+            PAC2_Mirror := Conn2.Rx_Data; PAC2_MirrorLen := Conn2.Rx_Len;
+            PAC2_Valid := TRUE; PAC2_Kind := 5; PAC2_Negative := TRUE;
+        END_IF;
     END_CASE;
 END_IF;
 
@@ -3518,6 +3633,14 @@ IF NOT Conn2.Submit_Busy THEN
         SubLen := WrIdx;
         SubReq := TRUE;
         Conn2_EoiPending := FALSE;
+
+    ELSIF PAC2_Valid AND (PAC2_Kind = 5) THEN
+        (* unknown type identification -- see Connection 1 *)
+        SubBuf := PAC2_Mirror;
+        SubBuf[2] := (PAC2_Mirror[2] AND BYTE#16#80) OR COT_UNKTYPE OR NEG_BIT;
+        SubLen := PAC2_MirrorLen;
+        SubReq := TRUE;
+        PAC2_Valid := FALSE;
 
     ELSIF PAC2_Valid THEN
         CASE TO_UINT(PAC2_Kind) OF

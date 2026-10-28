@@ -37,7 +37,7 @@ correctly, then set Server IP + port 2404, CA = 1.
 | 1.2 | PC's IP is **not** in `Whitelist` (or entry `Enabled=FALSE`) | Connect | TCP connection is closed by the PLC within ~1 s of the first bytes being exchanged; retrying reconnects and is rejected again |
 | 1.3 | Two whitelisted PCs/IPs available | Connect both simultaneously | Both TCP connections stay open (redundancy group) |
 | 1.4 | Both connection slots already occupied by whitelisted clients | Attempt a 3rd connection from any IP | Connection is refused (nothing listening — both `TLS_SOCKET_2` instances are already `ACTIVE`) |
-| 1.5 | Connected client | Physically break the link (disable NIC / block port) without a clean TCP close | Within t1 (15 s) `ConnectionStatus[x].Connected` goes FALSE and the slot returns to listening |
+| 1.5 | Connected client | Physically break the link (disable NIC / block port) without a clean TCP close | Within t3 + t1 (35 s) `ConnectionStatus[x].Connected` goes FALSE and the slot returns to listening; `ErrorLogCount` rises by exactly one ("t1 timeout: no TESTFR con received in time"), plus at most one "socket close not completed within t1", and does not keep climbing; after restoring the link the client reconnects without a PLC restart |
 
 ## 2. Link layer (STARTDT / STOPDT / TESTFR)
 
@@ -45,7 +45,8 @@ correctly, then set Server IP + port 2404, CA = 1.
 |---|---|---|
 | 2.1 | Connect, do **not** send STARTDT yet | No monitoring data is sent by the PLC (station is in "stopped" state) |
 | 2.2 | Send STARTDT_ACT | STARTDT_CON received; `ConnectionStatus[x].Connected` becomes TRUE |
-| 2.3 | After STARTDT, stay idle (no commands, no PLC data changes) for > 20 s | PLC sends TESTFR_ACT; WinPP104 should auto-reply TESTFR_CON (check trace) |
+| 2.3 | After STARTDT, stay idle (no commands, no PLC data changes) for > 20 s | PLC sends TESTFR_ACT 20 s after the last frame it transmitted; WinPP104 should auto-reply TESTFR_CON (check trace) |
+| 2.3a | Keep a measured value changing at least every few seconds (Active connection) | No TESTFR_ACT from the PLC while it keeps sending I-frames, even if WinPP104 only acks every w frames; the first TESTFR_ACT follows 20 s after the last PLC transmission once the value stops changing |
 | 2.4 | Manually send TESTFR_ACT from WinPP104 | TESTFR_CON received immediately |
 | 2.5 | Send STOPDT_ACT | STOPDT_CON received; spontaneous/periodic data stops even if PLC values keep changing |
 | 2.6 | Watch the frame trace during steps 3–9 below | I-frame send/receive sequence numbers increment by 1 each frame, no gaps, S-frame acks appear periodically |
@@ -116,6 +117,7 @@ positive always follows ACTCON positive automatically, one PLC cycle later.
 | 8.2 | Wait one PLC cycle | ACTTERM positive received, echoing IOA + the same float value |
 | 8.3 | Out-of-range IOA | ACTCON negative, COT=47; no ACTTERM |
 | 8.4 | Try a few edge-case float values (0.0, negative, very small/large) | Value round-trips exactly through the float encode/decode path |
+| 8.5 | Send an unsupported type, e.g. normalized setpoint C_SE_NA_1 (48) or counter interrogation C_CI_NA_1 (101) | The ASDU is mirrored back unchanged except COT=44 (unknown type identification), P/N=1; no array write, no ACTTERM; both connections stay up |
 
 ## 9. Redundancy / failover
 
