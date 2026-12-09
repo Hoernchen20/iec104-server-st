@@ -524,7 +524,7 @@
             <TypeName>IEC104_IT_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="9" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>

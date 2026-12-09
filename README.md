@@ -69,18 +69,20 @@ ConnectionStatus := IEC104Srv.ConnectionStatus;
 
 The point and command arrays hold 200 elements each (index 0–199). To change that, edit only the
 upper bound of the array type in `IEC104_DataTypes.xml`; the server derives the element counts
-itself and splits the General Interrogation response into as many ASDUs as needed.
+itself and splits the General Interrogation response and the periodic Integrated Totals report
+into as many ASDUs as needed.
 
 | Array | Type to edit |
 |---|---|
 | `SinglePoints` / `DoublePoints` / `MeasuredValues` | `IEC104_SP_INFO_ARRAY` / `IEC104_DP_INFO_ARRAY` / `IEC104_MV_INFO_ARRAY` |
+| `Totals` | `IEC104_IT_INFO_ARRAY` |
 | `SingleCommands` / `DoubleCommands` / `SetpointCommands` | `IEC104_SC_CMD_ARRAY` / `IEC104_DC_CMD_ARRAY` / `IEC104_SP_CMD_ARRAY` |
 
 Keep in mind:
 
 - The `*_IoaBase` inputs must be spaced so the IOA ranges do not overlap. The defaults leave
   room for 1000 points or commands per type.
-- `Totals` (default 10) must not exceed 16 elements, as it is reported in a single ASDU.
+- All `Totals` elements are reported every minute, used or not, so size that array to what you need.
 - Each command element has a `State` member with the server's own bookkeeping. Use only `.Value`
   in the application.
 - The default `DC_IoaBase` and `SPCMD_IoaBase` used to be 4101 and 4201. To keep an existing
@@ -124,7 +126,8 @@ default IOA map and a step-by-step commissioning procedure against WinPP104.
   intentionally excluded (no counter interrogation support — see `CONFORMANCE.md`).
 - **Spontaneous data**: SP/DP/MV report on value or validity change, CP56Time2a-tagged, batched
   up to the connection's per-cycle ASDU budget; overflow rolls to the next PLC scan.
-- **Periodic data**: Integrated Totals once per minute at `Rtc.Seconds = 0`.
+- **Periodic data**: Integrated Totals once per minute at `Rtc.Seconds = 0`. Values and timestamp
+  are latched at that moment and sent in ASDUs of up to 16 objects.
 - **Commands**: `C_SC_NA_1`/`C_DC_NA_1`/`C_SE_NC_1` execute immediately (no select/execute);
   ACTCON is immediate, ACTTERM follows automatically (after the QU-selected pulse duration for
   SC/DC, or on the next scan for persistent outputs and setpoints).

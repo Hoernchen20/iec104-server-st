@@ -1812,6 +1812,123 @@
                 <TypeName>UINT</TypeName>
               </Type>
             </Variable>
+            <Variable name="ItChunk">
+              <Documentation xsi:type="SimpleText">Max Integrated Totals per periodic report ASDU (protocol frame-size budget, not datamodel size): floor((249-byte ASDU - 6-byte ASDU header) / 15 bytes per object)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>a08b1358-003c-43cd-b338-1ad40bf5dffe</Id>
+                  <SortOrder>141</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+              <InitialValue>
+                <SimpleValue value="16" />
+              </InitialValue>
+            </Variable>
+            <Variable name="ItSnap">
+              <Documentation xsi:type="SimpleText">Totals as latched at the start of the current periodic report</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c4c1bdef-f21e-41d8-b6b5-a54610daf332</Id>
+                  <SortOrder>142</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_IT_INFO_ARRAY</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ItRtc">
+              <Documentation xsi:type="SimpleText">Rtc as latched at the start of the current periodic report</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>fcce3471-1e09-465c-9a8c-63e317ed37a4</Id>
+                  <SortOrder>143</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>IEC104_RTC</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ItIsDst">
+              <Documentation xsi:type="SimpleText">IsDst as latched at the start of the current periodic report</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>4809aa5c-9b66-4f88-afb8-f8758ad9f4e0</Id>
+                  <SortOrder>144</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ItOfs">
+              <Documentation xsi:type="SimpleText">Index of the next Integrated Total to put into PendItAsdu; = ItCount when no report is in progress</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>58627e9f-1be4-4b49-8155-312c7329e140</Id>
+                  <SortOrder>145</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="ItCnt">
+              <Documentation xsi:type="SimpleText">Number of Integrated Totals in the ASDU currently being built</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>21bba3ff-c620-425f-ab1f-99bba654b742</Id>
+                  <SortOrder>146</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
             <Variable name="i">
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
@@ -2827,11 +2944,10 @@ Now := GET_MICROSECONDS(TRUE);
    or ASDU object-count literal in this code needs editing.
    The bookkeeping for a pending ACTTERM is kept in the command elements
    themselves (State member), so it always has the matching size.
-   SinglePoints/DoublePoints/MeasuredValues may be any size: the GI dump
-   sends each array in as many ASDUs as needed (SpChunk/MvChunk objects
+   The arrays may be any size: the GI dump and the periodic totals report
+   send them in as many ASDUs as needed (SpChunk/MvChunk/ItChunk objects
    each). Keep the *_IoaBase inputs far enough apart that the IOA ranges
-   do not overlap. Totals is limited to 16 elements: its periodic report
-   is a single ASDU (15 bytes/object).
+   do not overlap.
    ------------------------------------------------------------------ *)
 IF FirstScan THEN
     SpCount  := TO_UINT(SIZEOF(SinglePoints)     / SIZEOF(SinglePoints[0]));
@@ -2841,6 +2957,7 @@ IF FirstScan THEN
     ScCount  := TO_UINT(SIZEOF(SingleCommands)   / SIZEOF(SingleCommands[0]));
     DcCount  := TO_UINT(SIZEOF(DoubleCommands)   / SIZEOF(DoubleCommands[0]));
     SpcCount := TO_UINT(SIZEOF(SetpointCommands) / SIZEOF(SetpointCommands[0]));
+    ItOfs := ItCount; (* no totals report in progress *)
 END_IF;
 
 (* ------------------------------------------------------------------
@@ -2985,33 +3102,47 @@ END_IF;
 FirstScan := FALSE;
 
 (* ------------------------------------------------------------------
-   Periodic Integrated Totals: all 10 points in one ASDU, COT=spontaneous,
-   CP56Time2a-tagged (M_IT_TB_1), transmitted once per minute when
-   Rtc.Seconds transitions to 0. Not sent as part of General Interrogation
-   and not available on request -- counter interrogation (C_CI_NA_1) is
-   not implemented, so this periodic report is the only way totals are
-   ever transmitted. The ASDU is held (PendItLen &gt; 0) until it could be
-   submitted, so a running GI or a full k window delays it instead of
-   dropping it; without an Active connection it is discarded.
+   Periodic Integrated Totals: COT=spontaneous, CP56Time2a-tagged
+   (M_IT_TB_1), transmitted once per minute when Rtc.Seconds transitions
+   to 0. Not sent as part of General Interrogation and not available on
+   request -- counter interrogation (C_CI_NA_1) is not implemented, so
+   this periodic report is the only way totals are ever transmitted.
+   Values and time are latched at second 0 and then sent in as many ASDUs
+   as needed (ItChunk objects each, one ASDU per scan), so all totals of a
+   report belong to the same instant. Each ASDU is held (PendItLen &gt; 0)
+   until it could be submitted, so a running GI or a full k window delays
+   the report instead of dropping it; without an Active connection it is
+   discarded. A report still unfinished at the next minute is replaced by
+   the new one.
    ------------------------------------------------------------------ *)
 IF (Rtc.Seconds = 0) AND (PrevSecond &lt;&gt; 0) THEN
+    ItSnap := Totals;
+    ItRtc := Rtc;
+    ItIsDst := IsDst;
+    ItOfs := 0;
+    PendItLen := 0;
+END_IF;
+PrevSecond := Rtc.Seconds;
+
+IF (PendItLen = 0) AND (ItOfs &lt; ItCount) THEN
+    ItCnt := MIN(ItChunk, ItCount - ItOfs);
     WrIdx := 6;
-    FOR i := 0 TO ItCount - 1 DO
+    FOR i := ItOfs TO ItOfs + ItCnt - 1 DO
         FbPutIOA(Buf := PendItAsdu, Idx := WrIdx, Ioa := IT_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
-        FbPutDINT_LE(Buf := PendItAsdu, Idx := WrIdx, Value := Totals[i].Value); WrIdx := FbPutDINT_LE.NextIdx;
+        FbPutDINT_LE(Buf := PendItAsdu, Idx := WrIdx, Value := ItSnap[i].Value); WrIdx := FbPutDINT_LE.NextIdx;
         QualByte := 0;
-        IF Totals[i].Invalid THEN QualByte := BYTE#16#80; END_IF;
+        IF ItSnap[i].Invalid THEN QualByte := BYTE#16#80; END_IF;
         FbPutU8(Buf := PendItAsdu, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
-        FbPutCP56Time2a(Buf := PendItAsdu, Idx := WrIdx, Rtc := Rtc, IsDst := IsDst); WrIdx := FbPutCP56Time2a.NextIdx;
+        FbPutCP56Time2a(Buf := PendItAsdu, Idx := WrIdx, Rtc := ItRtc, IsDst := ItIsDst); WrIdx := FbPutCP56Time2a.NextIdx;
     END_FOR;
     PendItLen := WrIdx;
     FbPutU8(Buf := PendItAsdu, Idx := 0, Value := TID_MIT_TB); j := FbPutU8.NextIdx;
-    FbPutU8(Buf := PendItAsdu, Idx := 1, Value := TO_BYTE(ItCount)); j := FbPutU8.NextIdx;
+    FbPutU8(Buf := PendItAsdu, Idx := 1, Value := TO_BYTE(ItCnt)); j := FbPutU8.NextIdx;
     FbPutU8(Buf := PendItAsdu, Idx := 2, Value := COT_SPONT); j := FbPutU8.NextIdx;
     FbPutU8(Buf := PendItAsdu, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx;
     FbPutU16LE(Buf := PendItAsdu, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
+    ItOfs := ItOfs + ItCnt;
 END_IF;
-PrevSecond := Rtc.Seconds;
 
 (* ------------------------------------------------------------------
    Redundancy arbitration: exactly one connection is Active at a time.
@@ -3039,6 +3170,7 @@ END_IF;
 
 IF ActiveSlot = BYTE#0 THEN
     PendItLen := 0; (* nobody to report the totals to *)
+    ItOfs := ItCount;
 END_IF;
 
 (* ================= Connection 1 ================= *)

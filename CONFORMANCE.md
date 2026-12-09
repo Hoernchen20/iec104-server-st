@@ -74,7 +74,7 @@ the station does not filter incoming commands by originator address.
 | 30 | M_SP_TB_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤22 objects/ASDU |
 | 31 | M_DP_TB_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤22 objects/ASDU |
 | 36 | M_ME_TF_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤16 objects/ASDU |
-| 37 | M_IT_TB_1 | Y | Periodic, once/minute at `Rtc.Seconds = 0`; coded with **COT=3 (spontaneous)**, not COT=1/2 (periodic/background) — known, intentional deviation (see §8); not part of GI |
+| 37 | M_IT_TB_1 | Y | Periodic, once/minute at `Rtc.Seconds = 0`, ≤16 objects/ASDU, as many ASDUs as needed; coded with **COT=3 (spontaneous)**, not COT=1/2 (periodic/background) — known, intentional deviation (see §8); not part of GI |
 | others (M_SP_NA_1 w/o GI, M_ME_NA/NB_1, M_ST_NA_1, M_BO_NA_1, M_IT_NA_1, M_EP_*, M_ME_ND_1, …) | | N | not implemented |
 
 ### Process information in control direction
@@ -140,8 +140,5 @@ has no other effect.
   immediately regardless of the S/E bit in the qualifier; there is no separate select step.
 - **No counter interrogation.** `C_CI_NA_1` is not handled; Integrated Totals can only be
   observed via the once-a-minute spontaneous report, never re-requested on demand.
-- **Integrated Totals object-count ceiling.** The periodic totals report is a single ASDU, so
-  `Totals` must not be resized beyond 16 elements (15 bytes/object). `SinglePoints`,
-  `DoublePoints` and `MeasuredValues` have no such limit.
 - **Single Common Address per station.** There is one `CommonAddress` for the whole station;
   no per-sector addressing.

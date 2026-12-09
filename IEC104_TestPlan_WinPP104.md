@@ -20,7 +20,7 @@ earlier ones pass.
 | Single Point | 1 – 200 | 200 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4200 |
 | Double Point | 1001 – 1200 | 200 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 5001–5200 |
 | Measured Value (float) | 2001 – 2200 | 200 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 6001–6200 |
-| Integrated Totals | 3001 – 3010 | 10 | not sent (see §3.1) | M_IT_TB_1 (37), CP56Time2a-tagged | — |
+| Integrated Totals | 3001 – 3200 | 200 | not sent (see §3.1) | M_IT_TB_1 (37), CP56Time2a-tagged | — |
 
 CP56Time2a timestamps are built from the `Rtc` input (wire it from the Controller node's RTC, e.g.
 `Devices.Controller.RTC`); milliseconds are `RTC.SECONDS * 1000` since the controller RTC has no
@@ -77,11 +77,13 @@ correctly, then set Server IP + port 2404, CA = 1.
 
 | ID | Steps | Expected result |
 |---|---|---|
-| 5.1 | Wait across a minute boundary while `Rtc.Seconds` reaches 0 | M_IT_TB_1, COT=3 (spontaneous — note: not COT=1, see below), 10 objects, IOA 3001–3010, CP56Time2a timestamp present, arrives once at/near second 0 |
-| 5.2 | Observe for several consecutive minutes | Exactly one totals ASDU per minute, no duplicates, no misses |
+| 5.1 | Wait across a minute boundary while `Rtc.Seconds` reaches 0 | M_IT_TB_1, COT=3 (spontaneous — note: not COT=1, see below) ×13 ASDUs (12 × 16 + 8 objects), IOA 3001–3200 each exactly once, all with the same CP56Time2a timestamp (second 0), starting at/near second 0 |
+| 5.2 | Observe for several consecutive minutes | Exactly one totals report (13 ASDUs) per minute, no duplicates, no misses |
 | 5.3 | Set `Totals[i].Invalid := TRUE` | Next periodic report shows IV bit set for that point |
+| 5.4 | Set `Totals[0].Value` and `Totals[199].Value` to distinct values | Next periodic report shows them at IOA 3001 and 3200 |
+| 5.5 | Trigger a station interrogation just before second 0, with totals that keep counting | GI completes first, then the full totals report follows; all values and timestamps are those of second 0 |
 
-Note: the periodic totals ASDU is coded with COT=3 (spontaneous) rather than COT=1 (periodic/cyclic);
+Note: the periodic totals report is coded with COT=3 (spontaneous) rather than COT=1 (periodic/cyclic);
 this is a known, intentional deviation kept as-is — flag it if a controlling station's driver
 insists on COT=1 for cyclic data.
 
