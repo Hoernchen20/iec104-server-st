@@ -17,9 +17,9 @@ earlier ones pass.
 
 | Point type | IOA range | Count | ASDU type (GI, COT=20) | ASDU type (spontaneous/periodic, COT=3/1) | ASDU type (command) |
 |---|---|---|---|---|---|
-| Single Point | 1 – 200 | 200 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4020 |
-| Double Point | 1001 – 1200 | 200 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 4101–4120 |
-| Measured Value (float) | 2001 – 2200 | 200 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 4201–4220 |
+| Single Point | 1 – 200 | 200 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4200 |
+| Double Point | 1001 – 1200 | 200 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 5001–5200 |
+| Measured Value (float) | 2001 – 2200 | 200 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 6001–6200 |
 | Integrated Totals | 3001 – 3010 | 10 | not sent (see §3.1) | M_IT_TB_1 (37), CP56Time2a-tagged | — |
 
 CP56Time2a timestamps are built from the `Rtc` input (wire it from the Controller node's RTC, e.g.
@@ -85,7 +85,7 @@ Note: the periodic totals ASDU is coded with COT=3 (spontaneous) rather than COT
 this is a known, intentional deviation kept as-is — flag it if a controlling station's driver
 insists on COT=1 for cyclic data.
 
-## 6. Single Command (C_SC_NA_1, IOA 4001–4020)
+## 6. Single Command (C_SC_NA_1, IOA 4001–4200)
 
 Select/execute (S/E bit) is not supported: every command is applied directly on reception,
 regardless of the S/E bit sent by the master. ACTCON and ACTTERM are both generated automatically
@@ -99,14 +99,15 @@ inputs (defaults 1000 / 5000 ms).
 | 6.3 | Repeat 6.1/6.2 with QU=2 (long pulse) | Same flow, timed to `LongPulseDuration_ms` instead |
 | 6.4 | Repeat 6.1 with OFF value | `.Value=FALSE` for the pulse duration, same ACTCON/ACTTERM flow |
 | 6.5 | Send single command with QU=0 or QU=3 (persistent output) | ACTCON positive immediately; `SingleCommands[i].Value` is set and **held** (no auto-reset); ACTTERM positive follows on the next PLC cycle |
-| 6.6 | Send single command with an out-of-range IOA (e.g. 5000) | ACTCON **negative**, COT=47 (unknown IOA), P/N=1; no array write, no ACTTERM |
+| 6.5a | Repeat 6.1/6.2 on the last element (IOA 4200) | Same flow on `SingleCommands[199]`; no other element changes |
+| 6.6 | Send single command with an out-of-range IOA (e.g. 4201) | ACTCON **negative**, COT=47 (unknown IOA), P/N=1; no array write, no ACTTERM |
 
-## 7. Double Command (C_DC_NA_1, IOA 4101–4120)
+## 7. Double Command (C_DC_NA_1, IOA 5001–5200)
 
-Repeat 6.1–6.6 against `DoubleCommands[]`, using DCS values 1 (Off) and 2 (On); the pulse auto-resets
+Repeat 6.1–6.6 against `DoubleCommands[]` (last element IOA 5200, out of range e.g. 5201), using DCS values 1 (Off) and 2 (On); the pulse auto-resets
 to 0 (Intermediate) instead of FALSE.
 
-## 8. Setpoint Command (C_SE_NC_1, IOA 4201–4220)
+## 8. Setpoint Command (C_SE_NC_1, IOA 6001–6200)
 
 Select/execute is not supported here either. There is no pulse concept for setpoints — ACTTERM
 positive always follows ACTCON positive automatically, one PLC cycle later.
@@ -115,7 +116,8 @@ positive always follows ACTCON positive automatically, one PLC cycle later.
 |---|---|---|
 | 8.1 | Send setpoint command, valid IOA, value e.g. 42.5 | ACTCON positive; `SetpointCommands[i].Value = 42.5` exactly |
 | 8.2 | Wait one PLC cycle | ACTTERM positive received, echoing IOA + the same float value |
-| 8.3 | Out-of-range IOA | ACTCON negative, COT=47; no ACTTERM |
+| 8.2a | Repeat 8.1/8.2 on the last element (IOA 6200) | Same flow on `SetpointCommands[199]` |
+| 8.3 | Out-of-range IOA (e.g. 6201) | ACTCON negative, COT=47; no ACTTERM |
 | 8.4 | Try a few edge-case float values (0.0, negative, very small/large) | Value round-trips exactly through the float encode/decode path |
 | 8.5 | Send an unsupported type, e.g. normalized setpoint C_SE_NA_1 (48) or counter interrogation C_CI_NA_1 (101) | The ASDU is mirrored back unchanged except COT=44 (unknown type identification), P/N=1; no array write, no ACTTERM; both connections stay up |
 
