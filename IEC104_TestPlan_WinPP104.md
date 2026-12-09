@@ -17,10 +17,10 @@ earlier ones pass.
 
 | Point type | IOA range | Count | ASDU type (GI, COT=20) | ASDU type (spontaneous/periodic, COT=3/1) | ASDU type (command) |
 |---|---|---|---|---|---|
-| Single Point | 1 – 50 | 50 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4020 |
-| Double Point | 1001 – 1050 | 50 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 4101–4120 |
-| Measured Value (float) | 2001 – 2050 | 50 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 4201–4220 |
-| Integrated Totals | 3001 – 3010 | 10 | not sent (see §3.1) | M_IT_TB_1 (37), CP56Time2a-tagged | — |
+| Single Point | 1 – 200 | 200 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4200 |
+| Double Point | 1001 – 1200 | 200 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 5001–5200 |
+| Measured Value (float) | 2001 – 2200 | 200 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 6001–6200 |
+| Integrated Totals | 3001 – 3200 | 200 | not sent (see §3.1) | M_IT_TB_1 (37), CP56Time2a-tagged | — |
 
 CP56Time2a timestamps are built from the `Rtc` input (wire it from the Controller node's RTC, e.g.
 `Devices.Controller.RTC`); milliseconds are `RTC.SECONDS * 1000` since the controller RTC has no
@@ -55,8 +55,8 @@ correctly, then set Server IP + port 2404, CA = 1.
 
 | ID | Steps | Expected result |
 |---|---|---|
-| 3.1 | After STARTDT, send station interrogation (C_IC_NA_1, QOI=20) | Order received: ACTCON (COT=7) → M_SP_NA_1 COT=20 (50 objects) → M_DP_NA_1 COT=20 (50 objects) → M_ME_NC_1 COT=20 ×2 ASDUs (30 + 20 objects) → ACTTERM (COT=10). **No Integrated Totals ASDU is sent** — totals are intentionally excluded from GI (see §5 for how they are reported) |
-| 3.2 | Compare GI values against current PLC input array contents | All 150 points (SP+DP+MV) match live PLC values, correct IOA per the table above |
+| 3.1 | After STARTDT, send station interrogation (C_IC_NA_1, QOI=20) | Order received: ACTCON (COT=7) → M_SP_NA_1 COT=20 ×4 ASDUs (60 + 60 + 60 + 20 objects) → M_DP_NA_1 COT=20 ×4 ASDUs (60 + 60 + 60 + 20 objects) → M_ME_NC_1 COT=20 ×7 ASDUs (6 × 30 + 20 objects) → ACTTERM (COT=10). **No Integrated Totals ASDU is sent** — totals are intentionally excluded from GI (see §5 for how they are reported) |
+| 3.2 | Compare GI values against current PLC input array contents | All 600 points (SP+DP+MV) match live PLC values, correct IOA per the table above |
 | 3.3 | Send an interrogation with QOI ≠ 20 (e.g. group 1, QOI=21) | Negative ACTCON only (COT=7, P/N=1); no data, no ACTTERM |
 | 3.4 | Trigger GI from each of the two connected clients independently (one after another, or overlapping) | Each connection gets its own independent GI response regardless of which is Active/Standby |
 
@@ -77,15 +77,17 @@ correctly, then set Server IP + port 2404, CA = 1.
 
 | ID | Steps | Expected result |
 |---|---|---|
-| 5.1 | Wait across a minute boundary while `Rtc.Seconds` reaches 0 | M_IT_TB_1, COT=3 (spontaneous — note: not COT=1, see below), 10 objects, IOA 3001–3010, CP56Time2a timestamp present, arrives once at/near second 0 |
-| 5.2 | Observe for several consecutive minutes | Exactly one totals ASDU per minute, no duplicates, no misses |
+| 5.1 | Wait across a minute boundary while `Rtc.Seconds` reaches 0 | M_IT_TB_1, COT=3 (spontaneous — note: not COT=1, see below) ×13 ASDUs (12 × 16 + 8 objects), IOA 3001–3200 each exactly once, all with the same CP56Time2a timestamp (second 0), starting at/near second 0 |
+| 5.2 | Observe for several consecutive minutes | Exactly one totals report (13 ASDUs) per minute, no duplicates, no misses |
 | 5.3 | Set `Totals[i].Invalid := TRUE` | Next periodic report shows IV bit set for that point |
+| 5.4 | Set `Totals[0].Value` and `Totals[199].Value` to distinct values | Next periodic report shows them at IOA 3001 and 3200 |
+| 5.5 | Trigger a station interrogation just before second 0, with totals that keep counting | GI completes first, then the full totals report follows; all values and timestamps are those of second 0 |
 
-Note: the periodic totals ASDU is coded with COT=3 (spontaneous) rather than COT=1 (periodic/cyclic);
+Note: the periodic totals report is coded with COT=3 (spontaneous) rather than COT=1 (periodic/cyclic);
 this is a known, intentional deviation kept as-is — flag it if a controlling station's driver
 insists on COT=1 for cyclic data.
 
-## 6. Single Command (C_SC_NA_1, IOA 4001–4020)
+## 6. Single Command (C_SC_NA_1, IOA 4001–4200)
 
 Select/execute (S/E bit) is not supported: every command is applied directly on reception,
 regardless of the S/E bit sent by the master. ACTCON and ACTTERM are both generated automatically
@@ -99,14 +101,15 @@ inputs (defaults 1000 / 5000 ms).
 | 6.3 | Repeat 6.1/6.2 with QU=2 (long pulse) | Same flow, timed to `LongPulseDuration_ms` instead |
 | 6.4 | Repeat 6.1 with OFF value | `.Value=FALSE` for the pulse duration, same ACTCON/ACTTERM flow |
 | 6.5 | Send single command with QU=0 or QU=3 (persistent output) | ACTCON positive immediately; `SingleCommands[i].Value` is set and **held** (no auto-reset); ACTTERM positive follows on the next PLC cycle |
-| 6.6 | Send single command with an out-of-range IOA (e.g. 5000) | ACTCON **negative**, COT=47 (unknown IOA), P/N=1; no array write, no ACTTERM |
+| 6.5a | Repeat 6.1/6.2 on the last element (IOA 4200) | Same flow on `SingleCommands[199]`; no other element changes |
+| 6.6 | Send single command with an out-of-range IOA (e.g. 4201) | ACTCON **negative**, COT=47 (unknown IOA), P/N=1; no array write, no ACTTERM |
 
-## 7. Double Command (C_DC_NA_1, IOA 4101–4120)
+## 7. Double Command (C_DC_NA_1, IOA 5001–5200)
 
-Repeat 6.1–6.6 against `DoubleCommands[]`, using DCS values 1 (Off) and 2 (On); the pulse auto-resets
+Repeat 6.1–6.6 against `DoubleCommands[]` (last element IOA 5200, out of range e.g. 5201), using DCS values 1 (Off) and 2 (On); the pulse auto-resets
 to 0 (Intermediate) instead of FALSE.
 
-## 8. Setpoint Command (C_SE_NC_1, IOA 4201–4220)
+## 8. Setpoint Command (C_SE_NC_1, IOA 6001–6200)
 
 Select/execute is not supported here either. There is no pulse concept for setpoints — ACTTERM
 positive always follows ACTCON positive automatically, one PLC cycle later.
@@ -115,7 +118,8 @@ positive always follows ACTCON positive automatically, one PLC cycle later.
 |---|---|---|
 | 8.1 | Send setpoint command, valid IOA, value e.g. 42.5 | ACTCON positive; `SetpointCommands[i].Value = 42.5` exactly |
 | 8.2 | Wait one PLC cycle | ACTTERM positive received, echoing IOA + the same float value |
-| 8.3 | Out-of-range IOA | ACTCON negative, COT=47; no ACTTERM |
+| 8.2a | Repeat 8.1/8.2 on the last element (IOA 6200) | Same flow on `SetpointCommands[199]` |
+| 8.3 | Out-of-range IOA (e.g. 6201) | ACTCON negative, COT=47; no ACTTERM |
 | 8.4 | Try a few edge-case float values (0.0, negative, very small/large) | Value round-trips exactly through the float encode/decode path |
 | 8.5 | Send an unsupported type, e.g. normalized setpoint C_SE_NA_1 (48) or counter interrogation C_CI_NA_1 (101) | The ASDU is mirrored back unchanged except COT=44 (unknown type identification), P/N=1; no array write, no ACTTERM; both connections stay up |
 
@@ -133,7 +137,7 @@ positive always follows ACTCON positive automatically, one PLC cycle later.
 
 | ID | Steps | Expected result |
 |---|---|---|
-| 10.1 | Force many simultaneous SP/DP/MV changes in one PLC cycle (e.g. a test routine toggling all 50 SP at once) | All changes eventually delivered in order, none lost, connection stays healthy (watch k/w flow control — no more than 12 unacked I-frames outstanding) |
+| 10.1 | Force many simultaneous SP/DP/MV changes in one PLC cycle (e.g. a test routine toggling all 200 SP at once) | All changes eventually delivered in order, none lost, connection stays healthy (watch k/w flow control — no more than 12 unacked I-frames outstanding) |
 | 10.2 | Issue several commands (mixing SC/DC/SP, mixing pulse durations) back-to-back on the same connection | Each gets its own ACTCON immediately; ACTTERMs are sent automatically as each one's timer elapses, in deadline order, correctly addressed to the connection that issued each one |
 | 10.3 | Run GI while spontaneous changes and commands are also happening | GI steps interleave with (don't block indefinitely) command ACTCON/ACTTERM traffic — command replies take priority over GI progress per cycle |
 | 10.4 | Leave the connection open and idle for an extended period (hours) | TESTFR keeps the link alive indefinitely, no unexpected disconnects |

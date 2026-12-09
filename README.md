@@ -55,7 +55,7 @@ IEC104Srv(
     BindIP := '', Port := 2404,
     CommonAddress := 1, OriginatorAddress := 0,
     SP_IoaBase := 1, DP_IoaBase := 1001, MV_IoaBase := 2001, IT_IoaBase := 3001,
-    SC_IoaBase := 4001, DC_IoaBase := 4101, SPCMD_IoaBase := 4201,
+    SC_IoaBase := 4001, DC_IoaBase := 5001, SPCMD_IoaBase := 6001,
     T1_ms := 15000, T2_ms := 10000, T3_ms := 20000, K := 12, W := 8,
     ShortPulseDuration_ms := 1000, LongPulseDuration_ms := 5000);
 
@@ -64,6 +64,30 @@ DoubleCommands   := IEC104Srv.DoubleCommands;
 SetpointCommands := IEC104Srv.SetpointCommands;
 ConnectionStatus := IEC104Srv.ConnectionStatus;
 ```
+
+### Changing the number of points
+
+The point and command arrays hold 200 elements each (index 0–199). To change that, edit only the
+upper bound of the array type in `IEC104_DataTypes.xml`; the server derives the element counts
+itself and splits the General Interrogation response and the periodic Integrated Totals report
+into as many ASDUs as needed.
+
+| Array | Type to edit |
+|---|---|
+| `SinglePoints` / `DoublePoints` / `MeasuredValues` | `IEC104_SP_INFO_ARRAY` / `IEC104_DP_INFO_ARRAY` / `IEC104_MV_INFO_ARRAY` |
+| `Totals` | `IEC104_IT_INFO_ARRAY` |
+| `SingleCommands` / `DoubleCommands` / `SetpointCommands` | `IEC104_SC_CMD_ARRAY` / `IEC104_DC_CMD_ARRAY` / `IEC104_SP_CMD_ARRAY` |
+
+Keep in mind:
+
+- The `*_IoaBase` inputs must be spaced so the IOA ranges do not overlap. The defaults leave
+  room for 1000 points or commands per type.
+- All `Totals` elements are reported every minute, used or not, so size that array to what you need.
+- Each command element has a `State` member with the server's own bookkeeping. Use only `.Value`
+  in the application.
+- The default `DC_IoaBase` and `SPCMD_IoaBase` used to be 4101 and 4201. To keep an existing
+  master configuration, set these inputs to the old values and limit `IEC104_SC_CMD_ARRAY` and
+  `IEC104_DC_CMD_ARRAY` to 100 elements each.
 
 Populate `Whitelist[i].IPAddress`/`.Enabled` with up to 8 allowed client IPv4 addresses. IOA for
 any point is `<Type>_IoaBase + array index`. See `IEC104_TestPlan_WinPP104.md` for the full
@@ -102,7 +126,8 @@ default IOA map and a step-by-step commissioning procedure against WinPP104.
   intentionally excluded (no counter interrogation support — see `CONFORMANCE.md`).
 - **Spontaneous data**: SP/DP/MV report on value or validity change, CP56Time2a-tagged, batched
   up to the connection's per-cycle ASDU budget; overflow rolls to the next PLC scan.
-- **Periodic data**: Integrated Totals once per minute at `Rtc.Seconds = 0`.
+- **Periodic data**: Integrated Totals once per minute at `Rtc.Seconds = 0`. Values and timestamp
+  are latched at that moment and sent in ASDUs of up to 16 objects.
 - **Commands**: `C_SC_NA_1`/`C_DC_NA_1`/`C_SE_NC_1` execute immediately (no select/execute);
   ACTCON is immediate, ACTTERM follows automatically (after the QU-selected pulse duration for
   SC/DC, or on the next scan for persistent outputs and setpoints).

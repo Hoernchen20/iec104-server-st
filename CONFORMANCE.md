@@ -68,13 +68,13 @@ the station does not filter incoming commands by originator address.
 
 | Type ID | Name | Supported | Notes |
 |---|---|---|---|
-| 1 | M_SP_NA_1 | Y | GI response only (COT=20) |
-| 3 | M_DP_NA_1 | Y | GI response only (COT=20) |
-| 13 | M_ME_NC_1 | Y | GI response only (COT=20), split across up to 2 ASDUs |
+| 1 | M_SP_NA_1 | Y | GI response only (COT=20), ≤60 objects/ASDU, as many ASDUs as needed |
+| 3 | M_DP_NA_1 | Y | GI response only (COT=20), ≤60 objects/ASDU, as many ASDUs as needed |
+| 13 | M_ME_NC_1 | Y | GI response only (COT=20), ≤30 objects/ASDU, as many ASDUs as needed |
 | 30 | M_SP_TB_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤22 objects/ASDU |
 | 31 | M_DP_TB_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤22 objects/ASDU |
 | 36 | M_ME_TF_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤16 objects/ASDU |
-| 37 | M_IT_TB_1 | Y | Periodic, once/minute at `Rtc.Seconds = 0`; coded with **COT=3 (spontaneous)**, not COT=1/2 (periodic/background) — known, intentional deviation (see §8); not part of GI |
+| 37 | M_IT_TB_1 | Y | Periodic, once/minute at `Rtc.Seconds = 0`, ≤16 objects/ASDU, as many ASDUs as needed; coded with **COT=3 (spontaneous)**, not COT=1/2 (periodic/background) — known, intentional deviation (see §8); not part of GI |
 | others (M_SP_NA_1 w/o GI, M_ME_NA/NB_1, M_ST_NA_1, M_BO_NA_1, M_IT_NA_1, M_EP_*, M_ME_ND_1, …) | | N | not implemented |
 
 ### Process information in control direction
@@ -140,9 +140,5 @@ has no other effect.
   immediately regardless of the S/E bit in the qualifier; there is no separate select step.
 - **No counter interrogation.** `C_CI_NA_1` is not handled; Integrated Totals can only be
   observed via the once-a-minute spontaneous report, never re-requested on demand.
-- **GI object-count ceiling.** The General Interrogation dumps of `SinglePoints`/`DoublePoints`
-  are each sent as one ASDU and must fit the 253-byte APDU budget (~61 objects); resizing those
-  arrays beyond that requires re-chunking the GI response, mirroring how `MeasuredValues` is
-  already split across two ASDUs.
 - **Single Common Address per station.** There is one `CommonAddress` for the whole station;
   no per-sector addressing.

@@ -2096,7 +2096,7 @@ Submit_Busy := (ConnState &lt;&gt; CONNSTATE_STARTED) OR (TxCount &gt;= 128) OR 
                OR (UnackedSent &gt;= 256); (* IFrameSentAt ring size caps the effective k *)
 (* Level-triggered, not edge-triggered: IEC104_Server drives a fresh
    Submit_Data/Submit_Len every cycle it has something to send (e.g. each
-   step of a 7-state GI dump, or back-to-back spontaneous changes), often
+   ASDU of a GI dump, or back-to-back spontaneous changes), often
    with Submit_REQ staying TRUE across consecutive scans since nothing
    ever lowers it in between. Requiring a rising edge here silently
    dropped every submission after the first in any such run. *)
@@ -2113,6 +2113,11 @@ IF Submit_REQ AND (NOT Submit_Busy) THEN
     UnackedRecv := 0; T2Running := FALSE;
     TxTail := (TxTail + 1) MOD 128; TxCount := TxCount + 1;
     Submit_Done := TRUE;
+    (* re-evaluate after accepting: IEC104_Server reads Submit_Busy on the
+       next scan before this FB runs again. Left at its pre-accept value it
+       would still read FALSE when this ASDU filled the k window, and the
+       next ASDU would be dropped here although the server counts it sent *)
+    Submit_Busy := (TxCount &gt;= 128) OR (UnackedSent &gt;= K) OR (UnackedSent &gt;= 256);
 END_IF;
 
 (* ------------------------------------------------------------------

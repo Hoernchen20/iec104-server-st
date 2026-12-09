@@ -211,6 +211,47 @@
           </Member>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
+      <DataTypeDecl name="IEC104_CMD_STATE">
+        <AddData>
+          <Data name="worksheetData" handleUnknown="preserve">
+            <WorksheetData>
+              <Name>DataTypes</Name>
+            </WorksheetData>
+          </Data>
+        </AddData>
+        <UserDefinedTypeSpec xsi:type="StructTypeSpec">
+          <Member name="Deadline">
+            <Documentation xsi:type="SimpleText">GET_MICROSECONDS value at/after which ACTTERM+ is sent: end of the pulse for QU=short/long pulse, otherwise reception time</Documentation>
+            <Type>
+              <TypeName>ULINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="EchoIOA">
+            <Documentation xsi:type="SimpleText">IOA of the received command, echoed in ACTTERM</Documentation>
+            <Type>
+              <TypeName>UDINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="EchoByte">
+            <Documentation xsi:type="SimpleText">SCO/DCO/QOS byte of the received command, echoed in ACTTERM</Documentation>
+            <Type>
+              <TypeName>BYTE</TypeName>
+            </Type>
+          </Member>
+          <Member name="OriginConn">
+            <Documentation xsi:type="SimpleText">Connection the command came from and ACTTERM is still owed to: 0=none, 1=Conn1, 2=Conn2</Documentation>
+            <Type>
+              <TypeName>BYTE</TypeName>
+            </Type>
+          </Member>
+          <Member name="PulseAutoOff">
+            <Documentation xsi:type="SimpleText">TRUE = QU was short/long pulse, so Value is auto-reset when Deadline elapses; FALSE = persistent output, held as commanded (always FALSE for setpoints)</Documentation>
+            <Type>
+              <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+        </UserDefinedTypeSpec>
+      </DataTypeDecl>
       <DataTypeDecl name="IEC104_SC_CMD">
         <AddData>
           <Data name="worksheetData" handleUnknown="preserve">
@@ -224,6 +265,12 @@
             <Documentation xsi:type="SimpleText">Commanded state (IEC104 SCS). Applied directly on reception (no select/execute); for QU=short/long pulse, held for ShortPulseDuration_ms/LongPulseDuration_ms and then auto-reset to FALSE</Documentation>
             <Type>
               <TypeName>BOOL</TypeName>
+            </Type>
+          </Member>
+          <Member name="State">
+            <Documentation xsi:type="SimpleText">Internal bookkeeping of IEC104_Server, not for use by the application</Documentation>
+            <Type>
+              <TypeName>IEC104_CMD_STATE</TypeName>
             </Type>
           </Member>
         </UserDefinedTypeSpec>
@@ -243,6 +290,12 @@
               <TypeName>BYTE</TypeName>
             </Type>
           </Member>
+          <Member name="State">
+            <Documentation xsi:type="SimpleText">Internal bookkeeping of IEC104_Server, not for use by the application</Documentation>
+            <Type>
+              <TypeName>IEC104_CMD_STATE</TypeName>
+            </Type>
+          </Member>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
       <DataTypeDecl name="IEC104_SP_CMD">
@@ -258,6 +311,12 @@
             <Documentation xsi:type="SimpleText">Commanded setpoint value. Applied directly on reception (no select/execute)</Documentation>
             <Type>
               <TypeName>REAL</TypeName>
+            </Type>
+          </Member>
+          <Member name="State">
+            <Documentation xsi:type="SimpleText">Internal bookkeeping of IEC104_Server, not for use by the application</Documentation>
+            <Type>
+              <TypeName>IEC104_CMD_STATE</TypeName>
             </Type>
           </Member>
         </UserDefinedTypeSpec>
@@ -414,7 +473,7 @@
             <TypeName>IEC104_SP_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="49" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -431,7 +490,7 @@
             <TypeName>IEC104_DP_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="49" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -448,7 +507,7 @@
             <TypeName>IEC104_MV_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="49" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -465,7 +524,7 @@
             <TypeName>IEC104_IT_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="9" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -482,7 +541,7 @@
             <TypeName>IEC104_SC_CMD</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -499,7 +558,7 @@
             <TypeName>IEC104_DC_CMD</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -516,7 +575,7 @@
             <TypeName>IEC104_SP_CMD</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -585,91 +644,6 @@
           </BaseType>
           <DimensionSpec dimensionNumber="0">
             <IndexRange lower="0" upper="49" />
-          </DimensionSpec>
-        </UserDefinedTypeSpec>
-      </DataTypeDecl>
-      <DataTypeDecl name="IEC104_UDINT_ARRAY_20">
-        <AddData>
-          <Data name="worksheetData" handleUnknown="preserve">
-            <WorksheetData>
-              <Name>DataTypes</Name>
-            </WorksheetData>
-          </Data>
-        </AddData>
-        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
-          <BaseType>
-            <TypeName>UDINT</TypeName>
-          </BaseType>
-          <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
-          </DimensionSpec>
-        </UserDefinedTypeSpec>
-      </DataTypeDecl>
-      <DataTypeDecl name="IEC104_REAL_ARRAY_20">
-        <AddData>
-          <Data name="worksheetData" handleUnknown="preserve">
-            <WorksheetData>
-              <Name>DataTypes</Name>
-            </WorksheetData>
-          </Data>
-        </AddData>
-        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
-          <BaseType>
-            <TypeName>REAL</TypeName>
-          </BaseType>
-          <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
-          </DimensionSpec>
-        </UserDefinedTypeSpec>
-      </DataTypeDecl>
-      <DataTypeDecl name="IEC104_BYTE_ARRAY_20">
-        <AddData>
-          <Data name="worksheetData" handleUnknown="preserve">
-            <WorksheetData>
-              <Name>DataTypes</Name>
-            </WorksheetData>
-          </Data>
-        </AddData>
-        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
-          <BaseType>
-            <TypeName>BYTE</TypeName>
-          </BaseType>
-          <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
-          </DimensionSpec>
-        </UserDefinedTypeSpec>
-      </DataTypeDecl>
-      <DataTypeDecl name="IEC104_BOOL_ARRAY_20">
-        <AddData>
-          <Data name="worksheetData" handleUnknown="preserve">
-            <WorksheetData>
-              <Name>DataTypes</Name>
-            </WorksheetData>
-          </Data>
-        </AddData>
-        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
-          <BaseType>
-            <TypeName>BOOL</TypeName>
-          </BaseType>
-          <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
-          </DimensionSpec>
-        </UserDefinedTypeSpec>
-      </DataTypeDecl>
-      <DataTypeDecl name="IEC104_ULINT_ARRAY_20">
-        <AddData>
-          <Data name="worksheetData" handleUnknown="preserve">
-            <WorksheetData>
-              <Name>DataTypes</Name>
-            </WorksheetData>
-          </Data>
-        </AddData>
-        <UserDefinedTypeSpec xsi:type="ArrayTypeSpec">
-          <BaseType>
-            <TypeName>ULINT</TypeName>
-          </BaseType>
-          <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="19" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
