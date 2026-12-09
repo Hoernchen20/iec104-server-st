@@ -1086,7 +1086,7 @@
               </Type>
             </Variable>
             <Variable name="GiState1">
-              <Documentation xsi:type="SimpleText">0=idle 1=ActCon 2=SP 3=DP 4=MVpart1 5=MVpart2 6=IT 7=ActTerm</Documentation>
+              <Documentation xsi:type="SimpleText">0=idle 1=ActCon 2=SP 3=DP 4=MV 5=ActTerm (2..4 repeat until the whole array is sent)</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
@@ -1912,7 +1912,7 @@
               </Type>
             </Variable>
             <Variable name="MvChunk">
-              <Documentation xsi:type="SimpleText">Max Measured Values per GI dump ASDU (protocol frame-size budget, not datamodel size: floor((253-byte APDU - 6-byte APCI - 6-byte ASDU header) / 8 bytes-per-object)); the full MV dump is split across two ASDUs (GiState 4/5) of up to MvChunk elements each, so GI dump supports up to 2*MvChunk MeasuredValues -- growing beyond that needs a third GI state</Documentation>
+              <Documentation xsi:type="SimpleText">Max Measured Values per GI dump ASDU (protocol frame-size budget, not datamodel size): floor((249-byte ASDU - 6-byte ASDU header) / 8 bytes per object)</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
@@ -1933,12 +1933,12 @@
                 <SimpleValue value="30" />
               </InitialValue>
             </Variable>
-            <Variable name="MvCount1">
-              <Documentation xsi:type="SimpleText">MeasuredValues sent in GI dump part 1 (index 0..MvCount1-1): MIN(MvChunk, MvCount)</Documentation>
+            <Variable name="SpChunk">
+              <Documentation xsi:type="SimpleText">Max Single/Double Points per GI dump ASDU (protocol frame-size budget, not datamodel size): floor((249-byte ASDU - 6-byte ASDU header) / 4 bytes per object)</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
-                    <Id>e6db9cd4-6c3d-41f9-a783-02d4d597e1b1</Id>
+                    <Id>af47c011-c183-48fb-8e69-4091193bc430</Id>
                   <SortOrder>128</SortOrder>
                   </VariableData>
                 </Data>
@@ -1951,14 +1951,131 @@
               <Type>
                 <TypeName>UINT</TypeName>
               </Type>
+              <InitialValue>
+                <SimpleValue value="60" />
+              </InitialValue>
             </Variable>
-            <Variable name="MvCount2">
-              <Documentation xsi:type="SimpleText">MeasuredValues sent in GI dump part 2 (index MvChunk..MvCount-1): MvCount - MvCount1, zero if MvCount &lt;= MvChunk</Documentation>
+            <Variable name="GiOfs1">
+              <Documentation xsi:type="SimpleText">Connection 1 GI dump: index of the next point to send within the array selected by GiState1</Documentation>
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
                   <VariableData>
-                    <Id>7b45fcf8-c18a-4c9d-969f-3ea9f78c8dd5</Id>
+                    <Id>7d042796-aa19-4ddd-8acf-6ca0315b9ddf</Id>
                   <SortOrder>129</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="GiOfs2">
+              <Documentation xsi:type="SimpleText">Connection 2 GI dump: index of the next point to send within the array selected by GiState2</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>83cf87af-c750-4557-89f5-76caeca177a3</Id>
+                  <SortOrder>135</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="GiCnt">
+              <Documentation xsi:type="SimpleText">Number of points in the GI dump ASDU currently being built</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>562cc999-670e-42d0-a1fe-97ef61f0280d</Id>
+                  <SortOrder>136</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="GiMore">
+              <Documentation xsi:type="SimpleText">TRUE while the array currently being dumped needs at least one more GI ASDU</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>3f8dca99-5dbf-4dfb-9bcc-bd05c1ae7fe7</Id>
+                  <SortOrder>137</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SpScan">
+              <Documentation xsi:type="SimpleText">Index at which the next Single Point change scan starts (round robin)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>8d8fcdeb-0fe2-4462-b650-bcbb3d553dfc</Id>
+                  <SortOrder>138</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="DpScan">
+              <Documentation xsi:type="SimpleText">Index at which the next Double Point change scan starts (round robin)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>47978a46-cc8c-4188-acc7-9697332dd59c</Id>
+                  <SortOrder>139</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'a4f54641-9284-4e6c-9ef4-1757acf27165'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>UINT</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="MvScan">
+              <Documentation xsi:type="SimpleText">Index at which the next Measured Value change scan starts (round robin)</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>441f2de1-9f6e-4955-97e8-bc54d9005d00</Id>
+                  <SortOrder>140</SortOrder>
                   </VariableData>
                 </Data>
                 <Data name="pragmasData" handleUnknown="preserve">
@@ -2987,11 +3104,11 @@ Now := GET_MICROSECONDS(TRUE);
    NOTE: the SC_/DC_/SP_ bookkeeping arrays (OriginConn, EchoIOA, ...)
    are separate fixed-size types (IEC104_*_ARRAY_20) that must still be
    resized by hand to match SingleCommands/DoubleCommands/SetpointCommands.
-   GI full dumps of SinglePoints/DoublePoints go out as a single ASDU
-   and must stay within the 253-byte APDU budget (~61 objects max);
-   MeasuredValues GI dump is split across two ASDUs of up to MvChunk
-   objects each, supporting up to 2*MvChunk (60) MeasuredValues -- a
-   third GI state would be needed beyond that.
+   SinglePoints/DoublePoints/MeasuredValues may be any size: the GI dump
+   sends each array in as many ASDUs as needed (SpChunk/MvChunk objects
+   each). Keep the *_IoaBase inputs far enough apart that the IOA ranges
+   do not overlap. Totals is limited to 16 elements: its periodic report
+   is a single ASDU (15 bytes/object).
    ------------------------------------------------------------------ *)
 IF FirstScan THEN
     SpCount  := TO_UINT(SIZEOF(SinglePoints)     / SIZEOF(SinglePoints[0]));
@@ -3001,8 +3118,6 @@ IF FirstScan THEN
     ScCount  := TO_UINT(SIZEOF(SingleCommands)   / SIZEOF(SingleCommands[0]));
     DcCount  := TO_UINT(SIZEOF(DoubleCommands)   / SIZEOF(DoubleCommands[0]));
     SpcCount := TO_UINT(SIZEOF(SetpointCommands) / SIZEOF(SetpointCommands[0]));
-    MvCount1 := MIN(MvChunk, MvCount);
-    MvCount2 := MvCount - MvCount1;
 END_IF;
 
 (* ------------------------------------------------------------------
@@ -3029,11 +3144,16 @@ END_FOR;
    Capped at 22 objects/ASDU (11 bytes/object incl. timestamp fits the
    253-byte APDU budget); any overflow is simply picked up on the next
    scan since PrevSP is only updated for the points actually included.
+   The scan starts behind the last point sent (round robin), so points
+   that change constantly cannot starve the ones at higher indexes.
+   (Same for Double Points and Measured Values below.)
    ------------------------------------------------------------------ *)
 PendSpCount := 0;
 WrIdx := 6;
 IF NOT FirstScan THEN
-    FOR i := 0 TO SpCount - 1 DO
+    FOR kIdx := 0 TO SpCount - 1 DO
+        i := SpScan + kIdx;
+        IF i &gt;= SpCount THEN i := i - SpCount; END_IF;
         IF PendSpCount &lt; 22 THEN
             IF (SinglePoints[i].Value &lt;&gt; PrevSP[i].Value) OR (SinglePoints[i].Invalid &lt;&gt; PrevSP[i].Invalid) THEN
                 FbPutIOA(Buf := PendSpAsdu, Idx := WrIdx, Ioa := SP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
@@ -3070,7 +3190,9 @@ END_IF;
 PendDpCount := 0;
 WrIdx := 6;
 IF NOT FirstScan THEN
-    FOR i := 0 TO DpCount - 1 DO
+    FOR kIdx := 0 TO DpCount - 1 DO
+        i := DpScan + kIdx;
+        IF i &gt;= DpCount THEN i := i - DpCount; END_IF;
         IF PendDpCount &lt; 22 THEN
             IF (DoublePoints[i].Value &lt;&gt; PrevDP[i].Value) OR (DoublePoints[i].Invalid &lt;&gt; PrevDP[i].Invalid) THEN
                 FbPutIOA(Buf := PendDpAsdu, Idx := WrIdx, Ioa := DP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
@@ -3107,7 +3229,9 @@ END_IF;
 PendMvCount := 0;
 WrIdx := 6;
 IF NOT FirstScan THEN
-    FOR i := 0 TO MvCount - 1 DO
+    FOR kIdx := 0 TO MvCount - 1 DO
+        i := MvScan + kIdx;
+        IF i &gt;= MvCount THEN i := i - MvCount; END_IF;
         IF PendMvCount &lt; 16 THEN
             IF (MeasuredValues[i].Value &lt;&gt; PrevMV[i].Value) OR (MeasuredValues[i].Invalid &lt;&gt; PrevMV[i].Invalid) OR (MeasuredValues[i].Overflow &lt;&gt; PrevMV[i].Overflow) THEN
                 FbPutIOA(Buf := PendMvAsdu, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
@@ -3143,9 +3267,10 @@ FirstScan := FALSE;
    Rtc.Seconds transitions to 0. Not sent as part of General Interrogation
    and not available on request -- counter interrogation (C_CI_NA_1) is
    not implemented, so this periodic report is the only way totals are
-   ever transmitted.
+   ever transmitted. The ASDU is held (PendItLen &gt; 0) until it could be
+   submitted, so a running GI or a full k window delays it instead of
+   dropping it; without an Active connection it is discarded.
    ------------------------------------------------------------------ *)
-PendItLen := 0;
 IF (Rtc.Seconds = 0) AND (PrevSecond &lt;&gt; 0) THEN
     WrIdx := 6;
     FOR i := 0 TO ItCount - 1 DO
@@ -3187,6 +3312,10 @@ ELSE
     IF NOT Conn2.Status.Started THEN
         IF Conn1.Status.Started THEN ActiveSlot := 1; ELSE ActiveSlot := 0; END_IF;
     END_IF;
+END_IF;
+
+IF ActiveSlot = BYTE#0 THEN
+    PendItLen := 0; (* nobody to report the totals to *)
 END_IF;
 
 (* ================= Connection 1 ================= *)
@@ -3397,38 +3526,48 @@ IF NOT Conn1.Submit_Busy THEN
         END_CASE;
 
     ELSIF GiState1 &gt; BYTE#0 THEN
+        (* the dump states (2..4) repeat, one ASDU per scan, until the whole
+           array has been sent; GiOfs1 is the next index to send *)
+        GiMore := FALSE;
         CASE TO_UINT(GiState1) OF
         1: (* ActCon for general interrogation *)
             FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
             SubLen := WrIdx;
-        2: (* full Single Point dump *)
+        2: (* Single Point dump *)
+            GiCnt := MIN(SpChunk, SpCount - GiOfs1);
             WrIdx := 6;
-            FOR i := 0 TO SpCount - 1 DO
+            FOR i := GiOfs1 TO GiOfs1 + GiCnt - 1 DO
                 FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := SP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
                 QualByte := 0;
                 IF SinglePoints[i].Value THEN QualByte := 1; END_IF;
                 IF SinglePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
                 FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
             END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MSP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(SpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MSP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(GiCnt)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             SubLen := WrIdx;
-        3: (* full Double Point dump *)
+            GiOfs1 := GiOfs1 + GiCnt;
+            GiMore := GiOfs1 &lt; SpCount;
+        3: (* Double Point dump *)
+            GiCnt := MIN(SpChunk, DpCount - GiOfs1);
             WrIdx := 6;
-            FOR i := 0 TO DpCount - 1 DO
+            FOR i := GiOfs1 TO GiOfs1 + GiCnt - 1 DO
                 FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := DP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
                 QualByte := DoublePoints[i].Value AND BYTE#16#03;
                 IF DoublePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
                 FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
             END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MDP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(DpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MDP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(GiCnt)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             SubLen := WrIdx;
-        4: (* Measured Value dump, part 1: index 0..MvCount1-1 *)
+            GiOfs1 := GiOfs1 + GiCnt;
+            GiMore := GiOfs1 &lt; DpCount;
+        4: (* Measured Value dump *)
+            GiCnt := MIN(MvChunk, MvCount - GiOfs1);
             WrIdx := 6;
-            FOR i := 0 TO MvCount1 - 1 DO
+            FOR i := GiOfs1 TO GiOfs1 + GiCnt - 1 DO
                 FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
                 FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
                 QualByte := 0;
@@ -3436,23 +3575,12 @@ IF NOT Conn1.Submit_Busy THEN
                 IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
                 FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
             END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount1)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(GiCnt)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             SubLen := WrIdx;
-        5: (* Measured Value dump, part 2: index MvChunk..MvCount-1 (empty if MvCount &lt;= MvChunk) *)
-            WrIdx := 6;
-            FOR i := MvChunk TO MvCount - 1 DO
-                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
-                FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
-                QualByte := 0;
-                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
-                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
-                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
-            END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount2)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
-            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
-            SubLen := WrIdx;
-        ELSE (* 6: ActTerm for general interrogation -- Integrated Totals are
+            GiOfs1 := GiOfs1 + GiCnt;
+            GiMore := GiOfs1 &lt; MvCount;
+        ELSE (* 5: ActTerm for general interrogation -- Integrated Totals are
                 deliberately not part of the GI response and cannot be
                 requested on demand (no counter interrogation support);
                 see the periodic Integrated Totals report instead *)
@@ -3461,28 +3589,34 @@ IF NOT Conn1.Submit_Busy THEN
             FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
             SubLen := WrIdx;
         END_CASE;
-        SubReq := NOT ((TO_UINT(GiState1) = 5) AND (MvCount2 = 0));
-        GiState1 := TO_BYTE(TO_UINT(GiState1) + 1);
-        IF GiState1 &gt; BYTE#6 THEN GiState1 := 0; END_IF;
+        SubReq := TRUE;
+        IF NOT GiMore THEN
+            GiOfs1 := 0;
+            GiState1 := TO_BYTE(TO_UINT(GiState1) + 1);
+            IF GiState1 &gt; BYTE#5 THEN GiState1 := 0; END_IF;
+        END_IF;
 
     ELSIF ActiveSlot = BYTE#1 THEN
         IF PendItLen &gt; 0 THEN
-            SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE;
+            SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE; PendItLen := 0;
         ELSIF PendSpLen &gt; 0 THEN
             SubBuf := PendSpAsdu; SubLen := PendSpLen; SubReq := TRUE;
             FOR kIdx := 0 TO PendSpCount - 1 DO
                 PrevSP[PendSpIdx[kIdx]] := SinglePoints[PendSpIdx[kIdx]];
             END_FOR;
+            SpScan := (PendSpIdx[PendSpCount - 1] + 1) MOD SpCount;
         ELSIF PendDpLen &gt; 0 THEN
             SubBuf := PendDpAsdu; SubLen := PendDpLen; SubReq := TRUE;
             FOR kIdx := 0 TO PendDpCount - 1 DO
                 PrevDP[PendDpIdx[kIdx]] := DoublePoints[PendDpIdx[kIdx]];
             END_FOR;
+            DpScan := (PendDpIdx[PendDpCount - 1] + 1) MOD DpCount;
         ELSIF PendMvLen &gt; 0 THEN
             SubBuf := PendMvAsdu; SubLen := PendMvLen; SubReq := TRUE;
             FOR kIdx := 0 TO PendMvCount - 1 DO
                 PrevMV[PendMvIdx[kIdx]] := MeasuredValues[PendMvIdx[kIdx]];
             END_FOR;
+            MvScan := (PendMvIdx[PendMvCount - 1] + 1) MOD MvCount;
         END_IF;
     END_IF;
 END_IF;
@@ -3699,38 +3833,48 @@ IF NOT Conn2.Submit_Busy THEN
         END_CASE;
 
     ELSIF GiState2 &gt; BYTE#0 THEN
+        (* the dump states (2..4) repeat, one ASDU per scan, until the whole
+           array has been sent; GiOfs2 is the next index to send *)
+        GiMore := FALSE;
         CASE TO_UINT(GiState2) OF
         1: (* ActCon for general interrogation *)
             FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_CIC); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := 1); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_ACTCON); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
             SubLen := WrIdx;
-        2: (* full Single Point dump *)
+        2: (* Single Point dump *)
+            GiCnt := MIN(SpChunk, SpCount - GiOfs2);
             WrIdx := 6;
-            FOR i := 0 TO SpCount - 1 DO
+            FOR i := GiOfs2 TO GiOfs2 + GiCnt - 1 DO
                 FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := SP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
                 QualByte := 0;
                 IF SinglePoints[i].Value THEN QualByte := 1; END_IF;
                 IF SinglePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
                 FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
             END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MSP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(SpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MSP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(GiCnt)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             SubLen := WrIdx;
-        3: (* full Double Point dump *)
+            GiOfs2 := GiOfs2 + GiCnt;
+            GiMore := GiOfs2 &lt; SpCount;
+        3: (* Double Point dump *)
+            GiCnt := MIN(SpChunk, DpCount - GiOfs2);
             WrIdx := 6;
-            FOR i := 0 TO DpCount - 1 DO
+            FOR i := GiOfs2 TO GiOfs2 + GiCnt - 1 DO
                 FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := DP_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
                 QualByte := DoublePoints[i].Value AND BYTE#16#03;
                 IF DoublePoints[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
                 FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
             END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MDP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(DpCount)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MDP); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(GiCnt)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             SubLen := WrIdx;
-        4: (* Measured Value dump, part 1: index 0..MvCount1-1 *)
+            GiOfs2 := GiOfs2 + GiCnt;
+            GiMore := GiOfs2 &lt; DpCount;
+        4: (* Measured Value dump *)
+            GiCnt := MIN(MvChunk, MvCount - GiOfs2);
             WrIdx := 6;
-            FOR i := 0 TO MvCount1 - 1 DO
+            FOR i := GiOfs2 TO GiOfs2 + GiCnt - 1 DO
                 FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
                 FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
                 QualByte := 0;
@@ -3738,23 +3882,12 @@ IF NOT Conn2.Submit_Busy THEN
                 IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
                 FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
             END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount1)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
+            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(GiCnt)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
             FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
             SubLen := WrIdx;
-        5: (* Measured Value dump, part 2: index MvChunk..MvCount-1 (empty if MvCount &lt;= MvChunk) *)
-            WrIdx := 6;
-            FOR i := MvChunk TO MvCount - 1 DO
-                FbPutIOA(Buf := SubBuf, Idx := WrIdx, Ioa := MV_IoaBase + TO_UDINT(i)); WrIdx := FbPutIOA.NextIdx;
-                FbPutREAL_LE(Buf := SubBuf, Idx := WrIdx, Value := MeasuredValues[i].Value); WrIdx := FbPutREAL_LE.NextIdx;
-                QualByte := 0;
-                IF MeasuredValues[i].Invalid THEN QualByte := QualByte OR BYTE#16#80; END_IF;
-                IF MeasuredValues[i].Overflow THEN QualByte := QualByte OR BYTE#16#01; END_IF;
-                FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := QualByte); WrIdx := FbPutU8.NextIdx;
-            END_FOR;
-            FbPutU8(Buf := SubBuf, Idx := 0, Value := TID_MME); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 1, Value := TO_BYTE(MvCount2)); j := FbPutU8.NextIdx; FbPutU8(Buf := SubBuf, Idx := 2, Value := COT_GI); j := FbPutU8.NextIdx;
-            FbPutU8(Buf := SubBuf, Idx := 3, Value := OriginatorAddress); j := FbPutU8.NextIdx; FbPutU16LE(Buf := SubBuf, Idx := 4, Value := CommonAddress); j := FbPutU16LE.NextIdx;
-            SubLen := WrIdx;
-        ELSE (* 6: ActTerm for general interrogation -- Integrated Totals are
+            GiOfs2 := GiOfs2 + GiCnt;
+            GiMore := GiOfs2 &lt; MvCount;
+        ELSE (* 5: ActTerm for general interrogation -- Integrated Totals are
                 deliberately not part of the GI response and cannot be
                 requested on demand (no counter interrogation support);
                 see the periodic Integrated Totals report instead *)
@@ -3763,28 +3896,34 @@ IF NOT Conn2.Submit_Busy THEN
             FbPutIOA(Buf := SubBuf, Idx := 6, Ioa := 0); WrIdx := FbPutIOA.NextIdx; FbPutU8(Buf := SubBuf, Idx := WrIdx, Value := 20); WrIdx := FbPutU8.NextIdx;
             SubLen := WrIdx;
         END_CASE;
-        SubReq := NOT ((TO_UINT(GiState2) = 5) AND (MvCount2 = 0));
-        GiState2 := TO_BYTE(TO_UINT(GiState2) + 1);
-        IF GiState2 &gt; BYTE#6 THEN GiState2 := 0; END_IF;
+        SubReq := TRUE;
+        IF NOT GiMore THEN
+            GiOfs2 := 0;
+            GiState2 := TO_BYTE(TO_UINT(GiState2) + 1);
+            IF GiState2 &gt; BYTE#5 THEN GiState2 := 0; END_IF;
+        END_IF;
 
     ELSIF ActiveSlot = BYTE#2 THEN
         IF PendItLen &gt; 0 THEN
-            SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE;
+            SubBuf := PendItAsdu; SubLen := PendItLen; SubReq := TRUE; PendItLen := 0;
         ELSIF PendSpLen &gt; 0 THEN
             SubBuf := PendSpAsdu; SubLen := PendSpLen; SubReq := TRUE;
             FOR kIdx := 0 TO PendSpCount - 1 DO
                 PrevSP[PendSpIdx[kIdx]] := SinglePoints[PendSpIdx[kIdx]];
             END_FOR;
+            SpScan := (PendSpIdx[PendSpCount - 1] + 1) MOD SpCount;
         ELSIF PendDpLen &gt; 0 THEN
             SubBuf := PendDpAsdu; SubLen := PendDpLen; SubReq := TRUE;
             FOR kIdx := 0 TO PendDpCount - 1 DO
                 PrevDP[PendDpIdx[kIdx]] := DoublePoints[PendDpIdx[kIdx]];
             END_FOR;
+            DpScan := (PendDpIdx[PendDpCount - 1] + 1) MOD DpCount;
         ELSIF PendMvLen &gt; 0 THEN
             SubBuf := PendMvAsdu; SubLen := PendMvLen; SubReq := TRUE;
             FOR kIdx := 0 TO PendMvCount - 1 DO
                 PrevMV[PendMvIdx[kIdx]] := MeasuredValues[PendMvIdx[kIdx]];
             END_FOR;
+            MvScan := (PendMvIdx[PendMvCount - 1] + 1) MOD MvCount;
         END_IF;
     END_IF;
 END_IF;

@@ -65,6 +65,19 @@ SetpointCommands := IEC104Srv.SetpointCommands;
 ConnectionStatus := IEC104Srv.ConnectionStatus;
 ```
 
+### Changing the number of points
+
+`SinglePoints`, `DoublePoints` and `MeasuredValues` hold 200 elements each (index 0–199). To
+change that, edit only the upper bound of `IEC104_SP_INFO_ARRAY`, `IEC104_DP_INFO_ARRAY` or
+`IEC104_MV_INFO_ARRAY` in the data types; the server derives the element counts itself and
+splits the General Interrogation response into as many ASDUs as needed. Keep in mind:
+
+- The `*_IoaBase` inputs must be spaced so the IOA ranges do not overlap. The defaults leave
+  room for 1000 points per type.
+- `Totals` (default 10) must not exceed 16 elements, as it is reported in a single ASDU.
+- The command arrays (default 20) also need the matching `IEC104_*_ARRAY_20` bookkeeping types
+  resized, and their default IOA bases are only 100 apart.
+
 Populate `Whitelist[i].IPAddress`/`.Enabled` with up to 8 allowed client IPv4 addresses. IOA for
 any point is `<Type>_IoaBase + array index`. See `IEC104_TestPlan_WinPP104.md` for the full
 default IOA map and a step-by-step commissioning procedure against WinPP104.

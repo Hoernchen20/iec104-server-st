@@ -414,7 +414,7 @@
             <TypeName>IEC104_SP_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="49" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -431,7 +431,7 @@
             <TypeName>IEC104_DP_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="49" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
@@ -448,7 +448,7 @@
             <TypeName>IEC104_MV_INFO</TypeName>
           </BaseType>
           <DimensionSpec dimensionNumber="0">
-            <IndexRange lower="0" upper="49" />
+            <IndexRange lower="0" upper="199" />
           </DimensionSpec>
         </UserDefinedTypeSpec>
       </DataTypeDecl>

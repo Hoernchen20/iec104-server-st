@@ -68,9 +68,9 @@ the station does not filter incoming commands by originator address.
 
 | Type ID | Name | Supported | Notes |
 |---|---|---|---|
-| 1 | M_SP_NA_1 | Y | GI response only (COT=20) |
-| 3 | M_DP_NA_1 | Y | GI response only (COT=20) |
-| 13 | M_ME_NC_1 | Y | GI response only (COT=20), split across up to 2 ASDUs |
+| 1 | M_SP_NA_1 | Y | GI response only (COT=20), ≤60 objects/ASDU, as many ASDUs as needed |
+| 3 | M_DP_NA_1 | Y | GI response only (COT=20), ≤60 objects/ASDU, as many ASDUs as needed |
+| 13 | M_ME_NC_1 | Y | GI response only (COT=20), ≤30 objects/ASDU, as many ASDUs as needed |
 | 30 | M_SP_TB_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤22 objects/ASDU |
 | 31 | M_DP_TB_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤22 objects/ASDU |
 | 36 | M_ME_TF_1 | Y | Spontaneous (COT=3), CP56Time2a, ≤16 objects/ASDU |
@@ -140,9 +140,8 @@ has no other effect.
   immediately regardless of the S/E bit in the qualifier; there is no separate select step.
 - **No counter interrogation.** `C_CI_NA_1` is not handled; Integrated Totals can only be
   observed via the once-a-minute spontaneous report, never re-requested on demand.
-- **GI object-count ceiling.** The General Interrogation dumps of `SinglePoints`/`DoublePoints`
-  are each sent as one ASDU and must fit the 253-byte APDU budget (~61 objects); resizing those
-  arrays beyond that requires re-chunking the GI response, mirroring how `MeasuredValues` is
-  already split across two ASDUs.
+- **Integrated Totals object-count ceiling.** The periodic totals report is a single ASDU, so
+  `Totals` must not be resized beyond 16 elements (15 bytes/object). `SinglePoints`,
+  `DoublePoints` and `MeasuredValues` have no such limit.
 - **Single Common Address per station.** There is one `CommonAddress` for the whole station;
   no per-sector addressing.

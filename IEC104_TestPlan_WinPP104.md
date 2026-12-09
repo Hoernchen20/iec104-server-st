@@ -17,9 +17,9 @@ earlier ones pass.
 
 | Point type | IOA range | Count | ASDU type (GI, COT=20) | ASDU type (spontaneous/periodic, COT=3/1) | ASDU type (command) |
 |---|---|---|---|---|---|
-| Single Point | 1 – 50 | 50 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4020 |
-| Double Point | 1001 – 1050 | 50 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 4101–4120 |
-| Measured Value (float) | 2001 – 2050 | 50 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 4201–4220 |
+| Single Point | 1 – 200 | 200 | M_SP_NA_1 (1) | M_SP_TB_1 (30), CP56Time2a-tagged | C_SC_NA_1 (45) → IOA 4001–4020 |
+| Double Point | 1001 – 1200 | 200 | M_DP_NA_1 (3) | M_DP_TB_1 (31), CP56Time2a-tagged | C_DC_NA_1 (46) → IOA 4101–4120 |
+| Measured Value (float) | 2001 – 2200 | 200 | M_ME_NC_1 (13) | M_ME_TF_1 (36), CP56Time2a-tagged | C_SE_NC_1 (50) → IOA 4201–4220 |
 | Integrated Totals | 3001 – 3010 | 10 | not sent (see §3.1) | M_IT_TB_1 (37), CP56Time2a-tagged | — |
 
 CP56Time2a timestamps are built from the `Rtc` input (wire it from the Controller node's RTC, e.g.
@@ -55,8 +55,8 @@ correctly, then set Server IP + port 2404, CA = 1.
 
 | ID | Steps | Expected result |
 |---|---|---|
-| 3.1 | After STARTDT, send station interrogation (C_IC_NA_1, QOI=20) | Order received: ACTCON (COT=7) → M_SP_NA_1 COT=20 (50 objects) → M_DP_NA_1 COT=20 (50 objects) → M_ME_NC_1 COT=20 ×2 ASDUs (30 + 20 objects) → ACTTERM (COT=10). **No Integrated Totals ASDU is sent** — totals are intentionally excluded from GI (see §5 for how they are reported) |
-| 3.2 | Compare GI values against current PLC input array contents | All 150 points (SP+DP+MV) match live PLC values, correct IOA per the table above |
+| 3.1 | After STARTDT, send station interrogation (C_IC_NA_1, QOI=20) | Order received: ACTCON (COT=7) → M_SP_NA_1 COT=20 ×4 ASDUs (60 + 60 + 60 + 20 objects) → M_DP_NA_1 COT=20 ×4 ASDUs (60 + 60 + 60 + 20 objects) → M_ME_NC_1 COT=20 ×7 ASDUs (6 × 30 + 20 objects) → ACTTERM (COT=10). **No Integrated Totals ASDU is sent** — totals are intentionally excluded from GI (see §5 for how they are reported) |
+| 3.2 | Compare GI values against current PLC input array contents | All 600 points (SP+DP+MV) match live PLC values, correct IOA per the table above |
 | 3.3 | Send an interrogation with QOI ≠ 20 (e.g. group 1, QOI=21) | Negative ACTCON only (COT=7, P/N=1); no data, no ACTTERM |
 | 3.4 | Trigger GI from each of the two connected clients independently (one after another, or overlapping) | Each connection gets its own independent GI response regardless of which is Active/Standby |
 
@@ -133,7 +133,7 @@ positive always follows ACTCON positive automatically, one PLC cycle later.
 
 | ID | Steps | Expected result |
 |---|---|---|
-| 10.1 | Force many simultaneous SP/DP/MV changes in one PLC cycle (e.g. a test routine toggling all 50 SP at once) | All changes eventually delivered in order, none lost, connection stays healthy (watch k/w flow control — no more than 12 unacked I-frames outstanding) |
+| 10.1 | Force many simultaneous SP/DP/MV changes in one PLC cycle (e.g. a test routine toggling all 200 SP at once) | All changes eventually delivered in order, none lost, connection stays healthy (watch k/w flow control — no more than 12 unacked I-frames outstanding) |
 | 10.2 | Issue several commands (mixing SC/DC/SP, mixing pulse durations) back-to-back on the same connection | Each gets its own ACTCON immediately; ACTTERMs are sent automatically as each one's timer elapses, in deadline order, correctly addressed to the connection that issued each one |
 | 10.3 | Run GI while spontaneous changes and commands are also happening | GI steps interleave with (don't block indefinitely) command ACTCON/ACTTERM traffic — command replies take priority over GI progress per cycle |
 | 10.4 | Leave the connection open and idle for an extended period (hours) | TESTFR keeps the link alive indefinitely, no unexpected disconnects |
