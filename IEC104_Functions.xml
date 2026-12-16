@@ -2614,8 +2614,8 @@ Y := TO_DINT(Year);
 YTerm := Y + Y / 4 - Y / 100 + Y / 400;
 DowMar := TO_USINT((YTerm + 2 + 31) MOD 7);
 DowOct := TO_USINT((YTerm + 6 + 31) MOD 7);
-LastSunMar := 31 - USINT#DowMar;
-LastSunOct := 31 - USINT#DowOct;
+LastSunMar := USINT#31 - DowMar;
+LastSunOct := USINT#31 - DowOct;
 
 IsDst := FALSE;
 IF (Month &gt; 3) AND (Month &lt; 10) THEN
