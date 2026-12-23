@@ -141,6 +141,7 @@ positive always follows ACTCON positive automatically, one PLC cycle later.
 | 10.2 | Issue several commands (mixing SC/DC/SP, mixing pulse durations) back-to-back on the same connection | Each gets its own ACTCON immediately; ACTTERMs are sent automatically as each one's timer elapses, in deadline order, correctly addressed to the connection that issued each one |
 | 10.3 | Run GI while spontaneous changes and commands are also happening | GI steps interleave with (don't block indefinitely) command ACTCON/ACTTERM traffic — command replies take priority over GI progress per cycle |
 | 10.4 | Leave the connection open and idle for an extended period (hours) | TESTFR keeps the link alive indefinitely, no unexpected disconnects |
+| 10.5 | Two clients connected, spontaneous changes about every second plus an occasional GI, for at least one hour with a Wireshark capture | No disconnects; N(S) of the server increases without gaps. `SendRetryCount` (send errors, reason in `LastSendError`) and `SendIgnoredCount` (requests TLS_SEND_2 did not react to) may rise, these frames were repeated. Note all send counters of both slots |
 
 ## What to capture when something fails
 

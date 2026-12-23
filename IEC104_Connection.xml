@@ -793,6 +793,44 @@
                 <TypeName>BOOL</TypeName>
               </Type>
             </Variable>
+            <Variable name="TxRetry">
+              <Documentation xsi:type="SimpleText">TLS_SEND_2 reported ERROR for the frame in TxFrame or did not react to the request: send that same frame again before taking the next one from the queue</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>c3a57a5e-55d6-44a9-a862-ed86689b8839</Id>
+                  <SortOrder>77</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
+            <Variable name="SendBusySeen">
+              <Documentation xsi:type="SimpleText">TLS_SEND_2 went BUSY for the current request, i.e. it did accept it</Documentation>
+              <AddData>
+                <Data name="variableData" handleUnknown="preserve">
+                  <VariableData>
+                    <Id>ffade6fe-ac20-43f5-8718-d33d0c2dd250</Id>
+                  <SortOrder>78</SortOrder>
+                  </VariableData>
+                </Data>
+                <Data name="pragmasData" handleUnknown="preserve">
+                  <PragmasData>
+                    <CustomGroupReference>'8452834e-9b72-40d7-be21-c61abf5a9050'</CustomGroupReference>
+                  </PragmasData>
+                </Data>
+              </AddData>
+              <Type>
+                <TypeName>BOOL</TypeName>
+              </Type>
+            </Variable>
             <Variable name="SubmitReqPrev">
               <AddData>
                 <Data name="variableData" handleUnknown="preserve">
@@ -1763,7 +1801,7 @@ IF RejectPending OR CloseRequested THEN
         TxHead := 0; TxTail := 0; TxCount := 0;
         Vs := 0; Vr := 0; AckedNr := 0; UnackedSent := 0; UnackedRecv := 0;
         T2Running := FALSE; WaitTestFrCon := FALSE; TestFrSentAt := 0;
-        TxInFlight := FALSE; SendReqPulse := FALSE;
+        TxInFlight := FALSE; TxRetry := FALSE; SendReqPulse := FALSE;
         RcvRearmLow := FALSE;
         RejectPending := FALSE; CloseRequested := FALSE;
         SocketActivate := TRUE;
@@ -1792,7 +1830,7 @@ IF Socket.ACTIVE AND NOT SocketWasActive THEN
     TxHead := 0; TxTail := 0; TxCount := 0;
     Vs := 0; Vr := 0; AckedNr := 0; UnackedSent := 0; UnackedRecv := 0;
     T2Running := FALSE; WaitTestFrCon := FALSE; TestFrSentAt := 0;
-    TxInFlight := FALSE; SendReqPulse := FALSE;
+    TxInFlight := FALSE; TxRetry := FALSE; SendReqPulse := FALSE;
     RcvRearmLow := FALSE;
     LastTxAt := Now;
 END_IF;
@@ -1808,6 +1846,7 @@ IF NOT Socket.ACTIVE AND SocketWasActive THEN
        against a connection that no longer exists *)
     WaitTestFrCon := FALSE; TestFrSentAt := 0; UnackedSent := 0;
     UnackedRecv := 0; T2Running := FALSE;
+    TxInFlight := FALSE; TxRetry := FALSE;
 END_IF;
 SocketWasActive := Socket.ACTIVE;
 
@@ -2123,13 +2162,23 @@ END_IF;
 (* ------------------------------------------------------------------
    6) Drain the outgoing FIFO through TLS_SEND_2, one frame at a time
    ------------------------------------------------------------------ *)
-SendReqPulse := FALSE;
-IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE AND NOT (CloseRequested OR RejectPending) THEN
-    TxFrameLen := TxQueue[TxHead].Length;
-    IF TxFrameLen &gt; 0 THEN
-        FOR i := 0 TO TxFrameLen - 1 DO
-            TxFrame[i] := TxQueue[TxHead].Data[i];
-        END_FOR;
+(* TLS_SEND_2 starts on a rising edge of REQ. REQ stays TRUE until the send
+   has ended, then goes FALSE for one call to allow the next rising edge. *)
+IF SendReqPulse AND (NOT TxInFlight) THEN
+    SendReqPulse := FALSE;
+ELSIF (NOT TxInFlight) AND (TxRetry OR (TxCount &gt; 0)) AND Socket.ACTIVE AND NOT (CloseRequested OR RejectPending) THEN
+    IF NOT TxRetry THEN
+        TxFrameLen := TxQueue[TxHead].Length;
+        IF TxFrameLen &gt; 0 THEN
+            FOR i := 0 TO TxFrameLen - 1 DO
+                TxFrame[i] := TxQueue[TxHead].Data[i];
+            END_FOR;
+        END_IF;
+        TxHead := (TxHead + 1) MOD 128;
+        TxCount := TxCount - 1;
+        (* covers all attempts for this frame, so it is not extended by a
+           retry. 2s: a real TCP send completes in ms, not seconds *)
+        TxSendDeadline := Now + 2000000;
     END_IF;
     (* stamp the actual transmit time for t1 and t3 supervision *)
     LastTxAt := Now;
@@ -2140,11 +2189,10 @@ IF (NOT TxInFlight) AND (TxCount &gt; 0) AND Socket.ACTIVE AND NOT (CloseRequest
             TestFrSentAt := Now;
         END_IF;
     END_IF;
-    TxHead := (TxHead + 1) MOD 128;
-    TxCount := TxCount - 1;
+    TxRetry := FALSE;
     TxInFlight := TRUE;
     SendReqPulse := TRUE;
-    TxSendDeadline := Now + 2000000; (* 2s: a real TCP send completes in ms, not seconds *)
+    SendBusySeen := FALSE;
 END_IF;
 
 Snd(
@@ -2154,30 +2202,51 @@ Snd(
     SEND_SECURE := FALSE,
     DATA        := TxFrame);
 
-IF Snd.DONE OR Snd.ERROR THEN
-    TxInFlight := FALSE;
-    IF Snd.ERROR THEN
-        Status.LastError := Snd.STATUS;
-    END_IF;
-ELSIF TxInFlight AND (NOT SendReqPulse) AND (NOT Snd.BUSY) THEN
-    (* Confirmed on the wire: TLS_SEND_2's DONE/ERROR pulse does not
-       reliably fire even after the frame has genuinely been transmitted
-       (capture showed the peer ACK the bytes, yet DONE never came,
-       wedging TxInFlight forever). BUSY dropping back to FALSE is a
-       level signal, not a one-shot pulse that can be missed -- use it
-       as the authoritative "send finished" indicator. Guarded by
-       NOT SendReqPulse so we never sample BUSY on the very same scan
-       we just raised REQ, before the FB has had a chance to go BUSY. *)
-    TxInFlight := FALSE;
+IF Snd.BUSY THEN
+    SendBusySeen := TRUE;
 END_IF;
 
-(* watchdog: belt-and-braces in case neither of the above ever clears
+IF Snd.ERROR THEN
+    Status.LastError := Snd.STATUS;
+    IF TxInFlight THEN
+        (* The frame did not go out. It already carries its N(S), so it must
+           not be skipped: the peer would see a gap in the sequence numbers
+           with the next I-frame and close the connection (a lost TESTFR act
+           likewise ends in our own t1 timeout). Keep it in TxFrame and send
+           it again; the watchdog below limits how long. *)
+        TxInFlight := FALSE;
+        TxRetry := TRUE;
+        Status.LastSendError := Snd.STATUS;
+        Status.SendRetryCount := Status.SendRetryCount + 1;
+    END_IF;
+ELSIF Snd.DONE THEN
+    TxInFlight := FALSE;
+ELSIF TxInFlight AND (NOT Snd.BUSY) AND ((Now - LastTxAt) &gt; 100000) THEN
+    (* Neither DONE nor ERROR nor BUSY, 100ms after the request. This must
+       not be decided on the very next scan: captures showed single frames
+       that were handed to TLS_SEND_2 but never reached the TCP stream,
+       without any ERROR, while this FB went on with the next N(S). *)
+    TxInFlight := FALSE;
+    IF SendBusySeen THEN
+        (* request was accepted and has ended, only DONE is missing: take
+           the frame as sent, a repetition would duplicate its N(S) *)
+        Status.SendUnconfirmedCount := Status.SendUnconfirmedCount + 1;
+    ELSE
+        (* no reaction at all: the request was never accepted, so the frame
+           is not on the wire -- send the same frame again *)
+        TxRetry := TRUE;
+        Status.SendIgnoredCount := Status.SendIgnoredCount + 1;
+    END_IF;
+END_IF;
+
+(* watchdog: the frame could not be sent within 2s, either because every
+   attempt failed or because none of the above ever clears
    TxInFlight. If it never does (frame stuck "in flight" forever), the
    link goes silently deaf -- nothing more is ever transmitted, including
    TESTFR_CON replies -- until the peer gives up on its own t1 and
    disconnects. Force a clean reconnect instead of waiting on that. *)
-IF TxInFlight AND (Now &gt; TxSendDeadline) AND NOT (CloseRequested OR RejectPending) THEN
-    LogErr(Rtc := Rtc, Msg := 'send watchdog timeout: TLS_SEND_2 did not complete', Log := Status.ErrorLog, Count := Status.ErrorLogCount);
+IF (TxInFlight OR TxRetry) AND (Now &gt; TxSendDeadline) AND NOT (CloseRequested OR RejectPending) THEN
+    LogErr(Rtc := Rtc, Msg := CONCAT('send watchdog timeout: TLS_SEND_2 did not complete, last send error ', TO_STRING(TO_UINT(Status.LastSendError), '{0}')), Log := Status.ErrorLog, Count := Status.ErrorLogCount);
     CloseRequested := TRUE;
 END_IF;
 </ST>

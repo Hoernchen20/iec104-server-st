@@ -435,6 +435,30 @@
               <TypeName>UINT</TypeName>
             </Type>
           </Member>
+          <Member name="SendRetryCount">
+            <Documentation xsi:type="SimpleText">Number of times TLS_SEND_2 reported ERROR for a frame and the frame was sent again, since station startup. See LastSendError for the cause.</Documentation>
+            <Type>
+              <TypeName>UDINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="LastSendError">
+            <Documentation xsi:type="SimpleText">STATUS of TLS_SEND_2 at its most recent ERROR. Unlike LastError it is kept until the next send error. 16#C210 = socket not connected: normal for a frame that was still being sent when the peer closed the connection, not the cause of the disconnect.</Documentation>
+            <Type>
+              <TypeName>WORD</TypeName>
+            </Type>
+          </Member>
+          <Member name="SendUnconfirmedCount">
+            <Documentation xsi:type="SimpleText">Number of frames that TLS_SEND_2 accepted (BUSY = TRUE) but ended without DONE or ERROR, since station startup. These are taken as sent.</Documentation>
+            <Type>
+              <TypeName>UDINT</TypeName>
+            </Type>
+          </Member>
+          <Member name="SendIgnoredCount">
+            <Documentation xsi:type="SimpleText">Number of send requests to which TLS_SEND_2 did not react within 100 ms (no BUSY, DONE or ERROR), since station startup. The frame was sent again.</Documentation>
+            <Type>
+              <TypeName>UDINT</TypeName>
+            </Type>
+          </Member>
         </UserDefinedTypeSpec>
       </DataTypeDecl>
       <DataTypeDecl name="IEC104_TX_FRAME">
